@@ -1524,20 +1524,30 @@ function addLineupRow(containerId, existingUrl = '') {
                 const logoFile = document.getElementById('editOrganizerLogoFile').files[0];
                 if (logoFile) finalOrganizerLogoUrl = await uploadToSupabase(logoFile);
 
-                let finalLineupUrls = [];
-                const lineupRows = document.querySelectorAll('#editLineups .lineup-row');
-// Hapus file lineup lama di Supabase jika ditimpa dengan gambar baru
-                for (let row of lineupRows) {
-                    const fileInput = row.querySelector('.lineup-file');
-                    const hiddenUrl = row.querySelector('.lineup-existing-url').value;
-                    if (fileInput && fileInput.files[0] && hiddenUrl) {
-                        await fetch('/api/delete-image', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ imageUrl: hiddenUrl })
-                        }).catch(() => {});
-                    }
-                }
+let finalLineupUrls = [];
+const lineupRows = document.querySelectorAll('#editLineups .lineup-row');
+for (let row of lineupRows) {
+    const fileInput = row.querySelector('.lineup-file');
+    const hiddenUrl = row.querySelector('.lineup-existing-url').value;
+    
+    if (fileInput && fileInput.files[0]) {
+        // 1. Upload file baru ke Supabase & masukkan ke daftar simpan
+        const url = await uploadToSupabase(fileInput.files[0]);
+        finalLineupUrls.push(url);
+
+        // 2. Jika menimpa file lama, hapus file lama dari Supabase
+        if (hiddenUrl) {
+            await fetch('/api/delete-image', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ imageUrl: hiddenUrl })
+            }).catch(() => {});
+        }
+    } else if (hiddenUrl) {
+        // Pertahankan URL lama jika tidak diganti
+        finalLineupUrls.push(hiddenUrl);
+    }
+}
 
                 const data = { 
                     name: document.getElementById('editName').value, category: document.getElementById('editCategory').value, date: document.getElementById('editDate').value, endDate: document.getElementById('editEndDate').value || null, 
