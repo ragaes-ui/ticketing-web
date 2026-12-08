@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Checkout | RCELLFEST</title>
-    <!-- 👇 PENGATURAN PWA & KHUSUS APPLE iOS 👇 -->
+    <!-- PENGATURAN PWA & KHUSUS APPLE iOS -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#1d4ed8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RCELLFEST">
@@ -22,7 +22,7 @@
         }
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
     <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-server-bJeyNsEecyuBT4Lm6KC55-zg"></script>
@@ -31,60 +31,220 @@
     <link rel="icon" href="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" type="image/png">
 
     <style>
+        /* =========================================
+           DESIGN TOKENS (CLEAN EDITORIAL)
+           ========================================= */
         :root {
-            --bg-body: #f8fafc;
-            --bg-nav: #ffffff;
+            --bg-body: #f9fafb;
+            --bg-section: #f3f4f6;
+            --bg-nav: rgba(255, 255, 255, 0.94);
             --bg-card: #ffffff;
             --bg-input: #ffffff;
-            --bg-section: #f1f5f9;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --shadow-color: rgba(15, 23, 42, 0.08);
-            --primary: #2563eb;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --border-strong: #d1d5db;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
             --primary-light: #eff6ff;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.08);
         }
 
         [data-theme="dark"] {
             color-scheme: dark;
-            --bg-body: #121212;
-            --bg-nav: #1e1e1e;
-            --bg-card: #1e1e1e;
-            --bg-input: #2d2d2d;
-            --bg-section: #181818;
-            --text-main: #f8f9fa;
+            --bg-body: #09090b;
+            --bg-section: #18181b;
+            --bg-nav: rgba(18, 18, 21, 0.94);
+            --bg-card: #121215;
+            --bg-input: #18181b;
+            --text-main: #fafafa;
+            --text-secondary: #d4d4d8;
             --text-muted: #a1a1aa;
-            --border-color: #333333; 
-            --shadow-color: rgba(0, 0, 0, 0.4);
+            --border-color: #27272a;
+            --border-strong: #3f3f46;
             --primary: #3b82f6;
-            --primary-light: rgba(59, 130, 246, 0.15);
+            --primary-hover: #2563eb;
+            --primary-light: rgba(59, 130, 246, 0.12);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
         }
 
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-main); padding-top: 60px; transition: background-color 0.2s, color 0.2s; }
-        
-        .navbar { background-color: var(--bg-nav) !important; border-bottom: 1px solid var(--border-color) !important; box-shadow: 0 2px 10px var(--shadow-color) !important; }
-        .navbar-brand { font-weight: 800; color: var(--primary) !important; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding-top: 64px;
+            -webkit-font-smoothing: antialiased;
+        }
 
-        .glass-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; box-shadow: 0 4px 15px var(--shadow-color); margin-bottom: 20px; }
-        
-        .form-control, .form-select { background-color: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); border-radius: 8px; padding: 12px 15px; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-        .form-control:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); background-color: var(--bg-input); color: var(--text-main); }
-        .form-control:read-only { background-color: var(--bg-section); opacity: 0.7; color: var(--text-muted); }
+        .checkout-container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
 
-        /* LIVE VALIDATION STATES */
+        /* =========================================
+           NAVBAR & BREADCRUMB
+           ========================================= */
+        .navbar {
+            background-color: var(--bg-nav) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color) !important;
+            height: 64px;
+            padding: 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--text-main) !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-brand i {
+            color: var(--text-muted);
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .navbar-brand:hover i {
+            color: var(--primary);
+            transform: translateX(-2px);
+        }
+
+        .secure-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: var(--bg-section);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+        }
+
+        .secure-badge i {
+            color: #10b981;
+        }
+
+        #breadcrumb-container {
+            background-color: var(--bg-card);
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breadcrumb {
+            flex-wrap: nowrap !important;
+            align-items: center;
+            margin-bottom: 0;
+        }
+
+        .breadcrumb-item {
+            white-space: nowrap;
+            font-size: 0.82rem;
+        }
+
+        .breadcrumb-item.active {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 300px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* =========================================
+           PANELS & TYPOGRAPHY
+           ========================================= */
+        .page-title {
+            font-weight: 800;
+            font-size: 1.55rem;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .glass-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-main);
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* =========================================
+           FORM & LIVE VALIDATION
+           ========================================= */
+        .form-label-clean {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 10px 13px;
+            font-size: 0.9rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+            background-color: var(--bg-input);
+            color: var(--text-main);
+        }
+
+        .form-control:read-only {
+            background-color: var(--bg-section);
+            border-color: var(--border-color);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
         .form-control.is-valid {
             border-color: #10b981 !important;
             background-image: none !important;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12) !important;
         }
+
         .form-control.is-invalid {
             border-color: #ef4444 !important;
             background-image: none !important;
-            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12) !important;
         }
+
         .live-feedback {
-            font-size: 0.78rem;
-            font-weight: 600;
+            font-size: 0.75rem;
+            font-weight: 500;
             display: flex;
             align-items: center;
             gap: 5px;
@@ -92,43 +252,183 @@
             margin-top: 5px;
             transition: color 0.15s ease;
         }
-        .live-feedback.text-valid { color: #10b981 !important; }
-        .live-feedback.text-invalid { color: #ef4444 !important; }
 
-        .payment-card { border: 2px solid var(--border-color); border-radius: 10px; padding: 15px; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s; background: var(--bg-card); margin-bottom: 12px; }
-        .payment-card:hover { border-color: var(--primary); background: var(--primary-light); }
-        .payment-card.selected { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 4px 15px var(--primary-light); }
-        .payment-icon { font-size: 1.5rem; color: var(--primary); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; background: var(--primary-light); border-radius: 8px; }
-        
-        .btn-primary { background-color: var(--primary); border: none; border-radius: 8px; padding: 12px; font-weight: 600; color: white;}
-        .btn-secondary { border-radius: 8px; }
-        .input-group .btn { border-radius: 8px; }
+        .live-feedback.text-valid { color: #10b981 !important; font-weight: 600; }
+        .live-feedback.text-invalid { color: #ef4444 !important; font-weight: 600; }
 
-        /* TICKET LIST ITEM */
-        .ticket-item { background: var(--bg-section); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        /* =========================================
+           PAYMENT METHOD CARDS
+           ========================================= */
+        .payment-card {
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+            background: var(--bg-card);
+            margin-bottom: 10px;
+        }
 
+        .payment-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .payment-card:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-section);
+        }
+
+        .payment-card.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .payment-icon {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-section);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .payment-card.selected .payment-icon {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .payment-radio {
+            margin-left: auto;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--border-strong);
+            position: relative;
+            flex-shrink: 0;
+            transition: border-color 0.15s ease;
+        }
+
+        .payment-card.selected .payment-radio {
+            border-color: var(--primary);
+        }
+
+        .payment-card.selected .payment-radio::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        /* =========================================
+           ORDER SUMMARY & BUTTONS
+           ========================================= */
+        .ticket-item {
+            background: var(--bg-section);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-promo-check {
+            background-color: var(--text-main);
+            color: var(--bg-card);
+            border: none;
+            border-radius: 0 8px 8px 0 !important;
+            padding: 0 18px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn-promo-check:hover {
+            opacity: 0.9;
+            color: var(--bg-card);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+
+        .summary-divider {
+            border: 0;
+            border-top: 1px dashed var(--border-strong);
+            margin: 14px 0;
+        }
+
+        .early-entry-box {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        [data-theme="dark"] .early-entry-box {
+            background-color: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.35);
+            color: #fcd34d;
+        }
+
+        .btn-pay-primary {
+            background-color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            padding: 13px 20px;
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: #ffffff;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-pay-primary:hover {
+            background-color: var(--primary-hover);
+            color: #ffffff;
+        }
+
+        /* =========================================
+           DARK MODE & SWEETALERT OVERRIDES
+           ========================================= */
         [data-theme="dark"] .text-dark { color: var(--text-main) !important; }
-        [data-theme="dark"] .bg-light { background-color: var(--bg-section) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
-        [data-theme="dark"] .bg-white { background-color: var(--bg-card) !important; color: var(--text-main) !important; }
         [data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
-        [data-theme="dark"] .form-control, [data-theme="dark"] .form-select { color: var(--text-main) !important; background-color: var(--bg-input) !important; border-color: var(--border-color) !important; }
         [data-theme="dark"] .form-control::placeholder { color: var(--text-muted) !important; opacity: 0.8; }
-        [data-theme="dark"] .fw-bold { color: var(--text-main) !important; }
-        [data-theme="dark"] .btn-outline-secondary { color: var(--text-main) !important; border-color: var(--border-color) !important; }
-        [data-theme="dark"] .btn-outline-secondary:hover { background-color: var(--bg-section) !important; }
 
-        .swal2-popup { border-radius: 12px !important; background: var(--bg-card) !important; color: var(--text-main) !important; border: 1px solid var(--border-color) !important; }
+        .swal2-popup {
+            border-radius: 14px !important;
+            background: var(--bg-card) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border-color) !important;
+        }
         .swal2-title, .swal2-html-container { color: var(--text-main) !important; }
-        
-        .breadcrumb { flex-wrap: nowrap !important; align-items: center; margin-bottom: 0; }
-        .breadcrumb-item { white-space: nowrap; font-size: 0.85rem; }
-        .breadcrumb-item.active { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; display: inline-block; vertical-align: middle; }
-        @media (max-width: 576px) { .breadcrumb-item.active { max-width: 140px; } }
-        
-        /* === TOAST SLIDE DARI SAMPING & PROGRESS BAR BERJALAN === */
+
+        /* =========================================
+           TOAST SLIDE NOTIFICATIONS
+           ========================================= */
         #rc-toast-container {
             position: fixed;
-            top: 20px;
+            top: 76px;
             right: 20px;
             z-index: 99999;
             display: flex;
@@ -144,161 +444,105 @@
             overflow: hidden;
             width: 340px;
             max-width: 100%;
-            background: var(--bg-card, #ffffff);
-            color: var(--text-main, #0f172a);
-            border: 1px solid var(--border-color, #e2e8f0);
-            border-radius: 14px;
-            padding: 14px 16px 16px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 13px 15px 15px;
+            box-shadow: var(--shadow-md);
             display: flex;
             align-items: center;
             gap: 12px;
             transform: translateX(calc(100% + 32px));
             opacity: 0;
-            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
         }
 
-        .rc-side-toast.show {
-            transform: translateX(0);
-            opacity: 1;
-        }
-
-        .rc-toast-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            font-weight: 800;
-        }
-
-        .rc-toast-info .rc-toast-icon    { background: rgba(59, 130, 246, 0.14); color: #2563eb; }
-        .rc-toast-info .rc-toast-bar     { background: #2563eb; }
-
+        .rc-side-toast.show { transform: translateX(0); opacity: 1; }
+        .rc-toast-icon { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 700; }
+        .rc-toast-info .rc-toast-icon    { background: rgba(59, 130, 246, 0.14); color: #3b82f6; }
+        .rc-toast-info .rc-toast-bar     { background: #3b82f6; }
         .rc-toast-success .rc-toast-icon { background: rgba(16, 185, 129, 0.14); color: #10b981; }
         .rc-toast-success .rc-toast-bar  { background: #10b981; }
+        .rc-toast-error .rc-toast-icon   { background: rgba(239, 68, 68, 0.14); color: #ef4444; }
+        .rc-toast-error .rc-toast-bar    { background: #ef4444; }
+        .rc-toast-warning .rc-toast-icon { background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
+        .rc-toast-warning .rc-toast-bar  { background: #f59e0b; }
+        .rc-toast-body { flex: 1; min-width: 0; }
+        .rc-toast-title { font-size: 0.88rem; font-weight: 700; line-height: 1.25; margin-bottom: 2px; }
+        .rc-toast-msg { font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; word-break: break-word; }
+        .rc-toast-close { background: transparent; border: none; color: var(--text-muted); font-size: 1.2rem; line-height: 1; padding: 2px 4px; cursor: pointer; align-self: flex-start; }
+        .rc-toast-close:hover { color: var(--text-main); }
+        .rc-toast-bar { position: absolute; left: 0; bottom: 0; height: 2.5px; width: 100%; transform-origin: left center; animation: rcToastProgress linear forwards; }
+        .rc-side-toast:hover .rc-toast-bar { animation-play-state: paused; }
+        @keyframes rcToastProgress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
-        .rc-toast-error .rc-toast-icon   { background: rgba(239, 68, 68, 0.14); color: #dc2626; }
-        .rc-toast-error .rc-toast-bar    { background: #dc2626; }
-
-        .rc-toast-warning .rc-toast-icon { background: rgba(245, 158, 11, 0.16); color: #d97706; }
-        .rc-toast-warning .rc-toast-bar  { background: #d97706; }
-
-        .rc-toast-body {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .rc-toast-title {
-            font-size: 0.92rem;
-            font-weight: 700;
-            line-height: 1.25;
-            margin-bottom: 2px;
-        }
-
-        .rc-toast-msg {
-            font-size: 0.82rem;
-            color: var(--text-muted, #64748b);
-            line-height: 1.35;
-            word-break: break-word;
-        }
-
-        .rc-toast-close {
-            background: transparent;
-            border: none;
-            color: var(--text-muted, #64748b);
-            font-size: 1.25rem;
-            line-height: 1;
-            padding: 2px 4px;
-            cursor: pointer;
-            align-self: flex-start;
-            transition: color 0.15s ease;
-        }
-
-        .rc-toast-close:hover {
-            color: var(--text-main, #0f172a);
-        }
-
-        .rc-toast-bar {
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            height: 3.5px;
-            width: 100%;
-            transform-origin: left center;
-            animation: rcToastProgress linear forwards;
-        }
-
-        .rc-side-toast:hover .rc-toast-bar {
-            animation-play-state: paused;
-        }
-
-        @keyframes rcToastProgress {
-            from { transform: scaleX(1); }
-            to   { transform: scaleX(0); }
-        }
-
-        @media (max-width: 480px) {
-            #rc-toast-container {
-                top: 14px;
-                right: 12px;
-                left: 12px;
-            }
-            .rc-side-toast {
-                width: 100%;
-            }
+        @media (max-width: 576px) {
+            .page-title { font-size: 1.3rem; }
+            .glass-panel { padding: 18px; }
+            .breadcrumb-item.active { max-width: 140px; }
+            #rc-toast-container { top: 72px; right: 12px; left: 12px; }
+            .rc-side-toast { width: 100%; }
         }
     </style>
 </head>
 <body>
 
+    <!-- NAVBAR -->
     <nav class="navbar fixed-top">
-        <div class="container">
+        <div class="container checkout-container">
             <a class="navbar-brand text-decoration-none" href="javascript:history.back()">
-                <i class="bi bi-arrow-left me-2"></i> Kembali
+                <i class="bi bi-arrow-left"></i>
+                <span>Kembali</span>
             </a>
-            <div class="fw-bold text-muted d-none d-md-block">Secure Checkout <i class="bi bi-lock-fill"></i></div>
+            <div class="secure-badge">
+                <i class="bi bi-shield-lock-fill"></i>
+                <span>Secure Checkout</span>
+            </div>
         </div>
     </nav>
     
-    <div id="breadcrumb-container" style="padding: 12px 0; border-bottom: 1px solid var(--border-color);"></div>
+    <!-- BREADCRUMB -->
+    <div id="breadcrumb-container"></div>
     
-    <div class="container pb-5 mt-4">
-        <h2 class="fw-bold mb-4">Selesaikan Pembayaran</h2>
+    <!-- MAIN CHECKOUT -->
+    <div class="container checkout-container pb-5 mt-4">
+        <h1 class="page-title">Selesaikan Pembayaran</h1>
+        <p class="page-subtitle">Pastikan data diri sesuai identitas untuk kelancaran penukaran e-ticket di lokasi.</p>
         
         <div class="row g-4">
             <!-- Kiri: Data Pemesan & Pembayaran -->
             <div class="col-lg-7">
                 <div class="glass-panel">
-                    <h5 class="fw-bold mb-3"><i class="bi bi-person-badge text-primary me-2"></i>Detail Pemesan</h5>
+                    <h6 class="panel-heading">
+                        <i class="bi bi-person-vcard text-primary"></i>
+                        <span>Detail Pemesan</span>
+                    </h6>
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="small fw-bold text-muted mb-1">Nama Lengkap (Sesuai KTP)</label>
+                            <label class="form-label-clean" for="chkName">Nama Lengkap (Sesuai KTP)</label>
                             <input type="text" id="chkName" class="form-control" placeholder="Masukkan nama lengkap">
                         </div>
                         <div class="col-md-6">
-                            <label class="small fw-bold text-muted mb-1">NIK (16 Digit KTP)</label>
+                            <label class="form-label-clean" for="chkNik">NIK (16 Digit KTP)</label>
                             <input type="text" id="chkNik" class="form-control" inputmode="numeric" maxlength="16" placeholder="Masukkan 16 digit NIK" oninput="validateNik()" onblur="validateNik(true)">
                             <div id="nikFeedback" class="live-feedback text-muted">16 digit angka sesuai KTP</div>
                         </div>
                         <div class="col-md-6">
-                            <label class="small fw-bold text-muted mb-1">Email</label>
+                            <label class="form-label-clean" for="chkEmail">Email Pengiriman Tiket</label>
                             <input type="email" id="chkEmail" class="form-control" readonly>
                         </div>
                         <div class="col-md-6">
-                            <label class="small fw-bold text-muted mb-1">No. WhatsApp</label>
+                            <label class="form-label-clean" for="chkPhone">No. WhatsApp</label>
                             <input type="tel" id="chkPhone" class="form-control" inputmode="tel" maxlength="15" placeholder="0812xxxx" oninput="validatePhone()" onblur="validatePhone(true)">
                             <div id="phoneFeedback" class="live-feedback text-muted">Contoh: 081234567890</div>
                         </div>
                         <div class="col-md-6">
-                            <label class="small fw-bold text-muted mb-1">Tanggal Lahir</label>
+                            <label class="form-label-clean" for="chkBirthDate">Tanggal Lahir</label>
                             <input type="date" id="chkBirthDate" class="form-control">
                         </div>
                         <div class="col-md-6">
-                            <label class="small fw-bold text-muted mb-1">Jenis Kelamin</label>
+                            <label class="form-label-clean" for="chkGender">Jenis Kelamin</label>
                             <select id="chkGender" class="form-select">
                                 <option value="">-- Pilih Jenis Kelamin --</option>
                                 <option value="Laki-laki">Laki-laki</option>
@@ -306,88 +550,100 @@
                             </select>
                         </div>
                     </div>
-                    <div class="mt-4">
+                    <div class="mt-4 pt-3 border-top" style="border-color: var(--border-color) !important;">
                         <div class="cf-turnstile" data-sitekey="0x4AAAAAAEvyKuO5Sym6aaSm" data-theme="light"></div>
                     </div>
                 </div>
 
                 <div class="glass-panel">
-                    <h5 class="fw-bold mb-3"><i class="bi bi-credit-card-2-front text-primary me-2"></i>Metode Pembayaran</h5>
+                    <h6 class="panel-heading">
+                        <i class="bi bi-credit-card text-primary"></i>
+                        <span>Metode Pembayaran</span>
+                    </h6>
                     
                     <div class="payment-card" id="paySaldo" onclick="selectPayment('saldo')">
                         <div class="payment-icon"><i class="bi bi-wallet2"></i></div>
                         <div>
-                            <h6 class="mb-0 fw-bold">Potong Saldo RCPAY</h6>
-                            <p class="mb-0 small text-muted">Sisa Saldo: <span class="text-success fw-bold" id="txtSaldo">Rp 0</span></p>
+                            <div class="fw-bold" style="font-size: 0.92rem;">Potong Saldo RCPAY</div>
+                            <div class="small text-muted">Sisa Saldo: <span class="text-success fw-bold" id="txtSaldo">Rp 0</span></div>
                         </div>
+                        <div class="payment-radio"></div>
                     </div>
 
                     <div class="payment-card" id="payMidtrans" onclick="selectPayment('midtrans')">
                         <div class="payment-icon"><i class="bi bi-qr-code-scan"></i></div>
                         <div>
-                            <h6 class="mb-0 fw-bold">QRIS / E-Wallet / VA</h6>
-                            <p class="mb-0 small text-muted">Otomatis & Instan</p>
+                            <div class="fw-bold" style="font-size: 0.92rem;">QRIS / E-Wallet / Virtual Account</div>
+                            <div class="small text-muted">Verifikasi otomatis & instan via Midtrans</div>
                         </div>
+                        <div class="payment-radio"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Kanan: Ringkasan -->
             <div class="col-lg-5">
-                <div class="glass-panel position-sticky" style="top: 100px;">
-                    <h5 class="fw-bold mb-3 border-bottom pb-2">Ringkasan Pesanan</h5>
+                <div class="glass-panel position-sticky" style="top: 88px;">
+                    <h6 class="panel-heading">
+                        <i class="bi bi-receipt text-primary"></i>
+                        <span>Ringkasan Pesanan</span>
+                    </h6>
                     
-                    <h6 class="fw-bold mb-3 text-primary" id="sumEventName">Memuat...</h6>
+                    <div class="fw-bold mb-3" style="font-size: 0.98rem; color: var(--text-main);" id="sumEventName">Memuat...</div>
 
-                    <!-- 👇 DAFTAR TIKET YANG DIPILIH DARI DETAIL 👇 -->
+                    <!-- DAFTAR TIKET YANG DIPILIH DARI DETAIL -->
                     <div id="ticketSummaryList" class="mb-3">
-                        <div class="text-center text-muted small"><span class="spinner-border spinner-border-sm"></span> Memuat tiket...</div>
+                        <div class="text-center text-muted small py-2"><span class="spinner-border spinner-border-sm me-1"></span> Memuat tiket...</div>
                     </div>
 
                     <div class="mb-3">
                         <div class="input-group">
-                            <input type="text" id="inputPromo" class="form-control text-uppercase" placeholder="Masukkan Kode Promo" style="font-size: 0.9rem;">
-                            <button class="btn btn-secondary px-3 fw-bold" type="button" onclick="cekPromoLuar()" style="font-size: 0.9rem;">Cek</button>
+                            <input type="text" id="inputPromo" class="form-control text-uppercase" placeholder="Kode promo (opsional)" style="font-size: 0.86rem;">
+                            <button class="btn btn-promo-check" type="button" onclick="cekPromoLuar()">Terapkan</button>
                         </div>
                         <div id="promoStatus" class="small mt-2"></div>
                     </div>
 
-                    <div class="d-flex justify-content-between mb-2">
-                        <span class="text-muted small">SubTotal</span>
-                        <span class="fw-bold small" id="sumPrice">Rp 0</span>
+                    <div class="summary-row">
+                        <span class="text-muted">Subtotal</span>
+                        <span class="fw-semibold" id="sumPrice">Rp 0</span>
                     </div>
                     
-                    <div class="d-flex justify-content-between mb-2 d-none" id="rowDiskon">
-                        <span class="text-success small"><i class="bi bi-tags-fill me-1"></i> Diskon Promo</span>
-                        <span class="fw-bold text-success small" id="sumDiskon">- Rp 0</span>
+                    <div class="summary-row d-none" id="rowDiskon">
+                        <span class="text-success"><i class="bi bi-tag me-1"></i> Diskon Promo</span>
+                        <span class="fw-semibold text-success" id="sumDiskon">- Rp 0</span>
                     </div>
 
-                    <div class="d-flex justify-content-between mb-2 text-danger d-none" id="rowPajak">
-                        <span class="small"><i class="bi bi-bank me-1"></i> <span id="lblPajak">Pajak</span></span>
-                        <span class="fw-bold small" id="sumPajak">+ Rp 0</span>
+                    <div class="summary-row d-none" id="rowPajak">
+                        <span class="text-muted"><span id="lblPajak">Pajak</span></span>
+                        <span class="fw-semibold" id="sumPajak">+ Rp 0</span>
                     </div>
 
-                    <hr>
+                    <hr class="summary-divider">
 
-                    <!-- 👇 WADAH PERINGATAN EARLY ENTRY (MUNCUL OTOMATIS) 👇 -->
-                    <div id="earlyEntryWarningBox" class="alert alert-warning border-warning d-none mb-3 rounded-4" style="background: rgba(245, 158, 11, 0.1); color: #fbbf24; font-size: 0.82rem;">
+                    <!-- PERINGATAN EARLY ENTRY (MUNCUL OTOMATIS) -->
+                    <div id="earlyEntryWarningBox" class="early-entry-box d-none">
                         <div class="d-flex gap-2 align-items-start">
-                            <i class="bi bi-exclamation-triangle-fill fs-5 text-warning"></i>
+                            <i class="bi bi-exclamation-triangle-fill fs-6 mt-1 flex-shrink-0"></i>
                             <div>
-                                <b class="d-block text-warning">Ketentuan Tiket Early Entry</b>
+                                <div class="fw-bold mb-1">Ketentuan Tiket Early Entry</div>
                                 <span id="earlyEntryWarningText"></span>
                             </div>
                         </div>
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center mb-4">
-                        <span class="fw-bold">Total Tagihan</span>
-                        <h3 class="fw-bold text-primary mb-0" id="sumTotal">Rp 0</h3>
+                        <span class="fw-bold" style="font-size: 0.95rem;">Total Tagihan</span>
+                        <h4 class="fw-bold mb-0" style="color: var(--primary);" id="sumTotal">Rp 0</h4>
                     </div>
 
-                    <button class="btn btn-primary w-100 shadow" id="btnProses" onclick="prosesBayar()">
+                    <button class="btn btn-pay-primary w-100" id="btnProses" onclick="prosesBayar()">
                         Bayar Sekarang <i class="bi bi-lock-fill ms-1"></i>
                     </button>
+
+                    <div class="text-center text-muted mt-3" style="font-size: 0.74rem;">
+                        <i class="bi bi-shield-check me-1"></i> Transaksi terenkripsi & e-ticket dikirim langsung ke akun Anda.
+                    </div>
                 </div>
             </div>
         </div>
@@ -406,9 +662,6 @@
         let kodePromoAktif = ""; 
         let diskonPromo = 0;
 
-        // ==========================================
-        // 🔥 NOTIFIKASI TOAST DARI SAMPING + PROGRESS BAR
-        // ==========================================
         function showSideAlert(title, message, type = 'warning', duration = 3500) {
             let container = document.getElementById('rc-toast-container');
             if (!container) {
@@ -444,7 +697,7 @@
 
             const closeToast = () => {
                 toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 380);
+                setTimeout(() => toast.remove(), 350);
             };
 
             toast.querySelector('.rc-toast-close').addEventListener('click', closeToast);
@@ -591,11 +844,11 @@
 
                 summaryHtml += `
                     <div class="ticket-item">
-                        <div>
-                            <div class="fw-bold small mb-1">${tiket.tierName}</div>
-                            <div class="text-muted" style="font-size: 0.75rem;">${tiket.qty} x Rp ${tiket.price.toLocaleString('id-ID')}</div>
+                        <div class="min-w-0">
+                            <div class="fw-bold text-truncate" style="font-size: 0.86rem; color: var(--text-main);">${tiket.tierName}</div>
+                            <div class="text-muted" style="font-size: 0.76rem;">${tiket.qty} &times; Rp ${tiket.price.toLocaleString('id-ID')}</div>
                         </div>
-                        <div class="fw-bold small text-primary">Rp ${hargaItem.toLocaleString('id-ID')}</div>
+                        <div class="fw-bold flex-shrink-0" style="font-size: 0.88rem; color: var(--text-main);">Rp ${hargaItem.toLocaleString('id-ID')}</div>
                     </div>
                 `;
 
@@ -623,12 +876,12 @@
             const breadcrumbContainer = document.getElementById('breadcrumb-container');
             if (breadcrumbContainer && checkoutData) {
                 breadcrumbContainer.innerHTML = `
-                    <div class="container">
-                        <nav aria-label="breadcrumb" style="--bs-breadcrumb-divider: '>';">
-                            <ol class="breadcrumb mb-0" style="font-size: 15px; font-weight: 500;">
+                    <div class="container checkout-container">
+                        <nav aria-label="breadcrumb" style="--bs-breadcrumb-divider: '/';">
+                            <ol class="breadcrumb mb-0">
                                 <li class="breadcrumb-item"><a href="/" style="color: var(--text-muted); text-decoration: none;">Beranda</a></li>
                                 <li class="breadcrumb-item"><a href="/detail?id=${checkoutData.eventId}" style="color: var(--text-muted); text-decoration: none;">${checkoutData.eventName}</a></li>
-                                <li class="breadcrumb-item active" aria-current="page" style="color: var(--text-main); font-weight: 700;">Checkout</li>
+                                <li class="breadcrumb-item active" aria-current="page" style="color: var(--text-main); font-weight: 600;">Checkout</li>
                             </ol>
                         </nav>
                     </div>
@@ -670,7 +923,7 @@
             if(!code) {
                 return showSideAlert('Kode Kosong', 'Masukkan kode promo terlebih dahulu.', 'warning');
             }
-            statusEl.innerHTML = '<span class="text-info spinner-border spinner-border-sm me-1"></span> <span class="text-info small">Mengecek...</span>';
+            statusEl.innerHTML = '<span class="text-primary spinner-border spinner-border-sm me-1"></span> <span class="text-muted small">Mengecek...</span>';
             
             try {
                 const res = await fetch('/api/check-promo', { 
@@ -688,14 +941,14 @@
                     kodePromoAktif = code.toUpperCase(); 
                     diskonPromo = data.discount; 
                     
-                    statusEl.innerHTML = `<span class="text-success fw-bold">✅ ${data.message}</span>`; 
+                    statusEl.innerHTML = `<span class="text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i>${data.message}</span>`; 
                     document.getElementById('sumDiskon').innerText = `- Rp ${diskonPromo.toLocaleString('id-ID')}`; 
                     rowDiskon.classList.remove('d-none'); 
                     showSideAlert('Promo Diterapkan', data.message, 'success');
                 } else { 
                     kodePromoAktif = ""; 
                     diskonPromo = 0; 
-                    statusEl.innerHTML = `<span class="text-danger fw-bold">❌ ${data.message}</span>`; 
+                    statusEl.innerHTML = `<span class="text-danger fw-semibold"><i class="bi bi-x-circle-fill me-1"></i>${data.message}</span>`; 
                     rowDiskon.classList.add('d-none'); 
                     showSideAlert('Promo Gagal', data.message, 'error');
                 }
@@ -765,7 +1018,7 @@
                     title: 'Konfirmasi PIN', 
                     html: `<input id="swal-input-pin" type="password" class="form-control text-center fw-bold fs-4" maxlength="6" style="letter-spacing: 10px; background:var(--bg-input); color:var(--text-main);" placeholder="******">`, 
                     showCancelButton: true, 
-                    confirmButtonText: 'Bayar', confirmButtonColor: '#0049CC', background: 'var(--bg-card)', color: 'var(--text-main)',
+                    confirmButtonText: 'Bayar', confirmButtonColor: '#1d4ed8', background: 'var(--bg-card)', color: 'var(--text-main)',
                     preConfirm: () => document.getElementById('swal-input-pin').value
                 });
 
