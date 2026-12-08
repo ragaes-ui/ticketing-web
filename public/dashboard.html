@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="page_title">Dashboard Saya | RCELLFEST</title>
-    <!-- 👇 PENGATURAN PWA & KHUSUS APPLE iOS 👇 -->
+    <!-- PENGATURAN PWA & KHUSUS APPLE iOS -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#1d4ed8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RCELLFEST">
@@ -22,289 +22,432 @@
             });
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
-    
     <script type="text/javascript" src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-client-B0QVtPjOdqXMklFX"></script>
     <link rel="icon" href="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" type="image/png">
 
     <style>
+        /* =========================================
+           DESIGN TOKENS (CLEAN EDITORIAL)
+           ========================================= */
         :root {
-            --bg-body: #f8fafc; --bg-nav: #ffffff; --bg-card: #ffffff; --bg-input: #ffffff;
-            --bg-section: #f1f5f9; --text-main: #0f172a; --text-muted: #64748b;
-            --border-color: #e2e8f0; --shadow-color: rgba(15, 23, 42, 0.08);
-            --primary: #2563eb; --primary-light: #eff6ff;
+            --bg-body: #ffffff;
+            --bg-section: #f9fafb;
+            --bg-nav: rgba(255, 255, 255, 0.92);
+            --bg-card: #ffffff;
+            --bg-input: #f3f4f6;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --border-strong: #d1d5db;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --primary-light: #eff6ff;
+            --shadow-color: rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.08);
         }
 
         [data-theme="dark"] {
-            --bg-body: #121212; --bg-nav: #1e1e1e; --bg-card: #1e1e1e; --bg-input: #2d2d2d;
-            --bg-section: #181818; --text-main: #f8f9fa; --text-muted: #a1a1aa;
-            --border-color: #333333; --shadow-color: rgba(0, 0, 0, 0.4);
-            --primary: #3b82f6; --primary-light: rgba(59, 130, 246, 0.15);
+            --bg-body: #09090b;
+            --bg-section: #121215;
+            --bg-nav: rgba(18, 18, 21, 0.92);
+            --bg-card: #121215;
+            --bg-input: #1c1c21;
+            --text-main: #fafafa;
+            --text-secondary: #d4d4d8;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+            --border-strong: #3f3f46;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-light: rgba(59, 130, 246, 0.12);
+            --shadow-color: rgba(0, 0, 0, 0.45);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
         }
 
-        body { background-color: var(--bg-body); color: var(--text-main); font-family: 'Inter', sans-serif; min-height: 100vh; padding-top: 80px; transition: 0.2s; }
-        .blob { display: none !important; }
-
-        .navbar { background-color: var(--bg-nav) !important; border-bottom: 1px solid var(--border-color) !important; box-shadow: 0 2px 10px var(--shadow-color) !important; padding: 15px 0; }
-        .navbar-brand { 
-            font-size: 1.6rem; 
-            letter-spacing: 1px; 
-            transition: all 0.3s ease;
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            padding-top: 84px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .rcellfest-gradient-text {
-            background: linear-gradient(90deg, #ff007f, #7928ca, #ff007f);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-family: 'Inter', sans-serif;
-            font-style: italic;
-            font-weight: 900;
-            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-            animation: shineGradient 3s linear infinite;
+        /* =========================================
+           NAVBAR
+           ========================================= */
+        .navbar {
+            background-color: var(--bg-nav) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color) !important;
+            height: 68px;
+            padding: 0;
         }
 
-        @keyframes shineGradient {
-            to {
-                background-position: 200% center;
-            }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
         }
 
-        .glass-card, .modal-content, .ticket-card, .custom-search-box {
-            background-color: var(--bg-card) !important; border: 1px solid var(--border-color) !important; border-radius: 12px !important; box-shadow: 0 4px 15px var(--shadow-color) !important; padding: 25px; color: var(--text-main);
+        .brand-wordmark {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
         }
 
-        .profile-img { width: 60px; height: 60px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; }
+        .brand-wordmark span {
+            color: var(--primary);
+        }
 
-        .ticket-card { padding: 0 !important; overflow: hidden; transition: 0.2s; }
-        .ticket-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px var(--shadow-color) !important; }
-        .ticket-header { background: var(--primary) !important; padding: 15px 20px; color: white; }
-        .ticket-header.streaming { background: #059669 !important; }
-        .ticket-body { padding: 20px; text-align: center; color: var(--text-main); }
+        .nav-icon-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
 
-        .ticket-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: var(--bg-section) !important; border: 1px solid var(--border-color) !important; padding: 15px; border-radius: 8px !important; text-align: left; margin: 15px 0; }
-        .info-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-bottom: 2px; }
-        .info-value { font-size: 0.9rem; font-weight: 600; color: var(--text-main); margin: 0; }
+        .nav-icon-btn:hover {
+            background: var(--bg-input);
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
 
-        .account-box { background: rgba(5, 150, 105, 0.1) !important; border: 1px dashed #059669 !important; color: #059669 !important; padding: 12px; border-radius: 8px !important; text-align: left; margin-bottom: 15px; word-break: break-all; font-family: monospace; }
-        .ticket-code { background: var(--bg-section) !important; border: 1px dashed var(--border-color) !important; padding: 6px 14px; border-radius: 6px !important; font-family: monospace; letter-spacing: 2px; display: inline-block; color: var(--text-main); }
+        #theme-icon {
+            color: var(--text-main) !important;
+            font-size: 0.9rem;
+        }
 
-        .btn, .form-control, .saldo-box, .custom-search-box { border-radius: 8px !important; }
-        .btn-glass { background: var(--bg-input) !important; border: 1px solid var(--border-color) !important; color: var(--text-main) !important; padding: 8px 16px; }
-        .btn-glass:hover { background: var(--bg-section) !important; }
-        .nav-pills .btn-glass.active { background: var(--primary) !important; color: white !important; border-color: var(--primary) !important; }
-        .btn-primary-neon { background: var(--primary) !important; border: none; color: white !important; padding: 8px 18px; font-weight: 600; }
-        .btn-primary-neon:hover { background: #1d4ed8 !important; }
-        
-        .saldo-box { background: var(--primary-light) !important; border: 1px solid var(--border-color) !important; padding: 6px 14px; font-weight: 700; color: var(--primary) !important; }
-        .history-item { border-bottom: 1px solid var(--border-color); padding: 12px 0; display: flex; justify-content: space-between; align-items: center; }
+        [data-theme="dark"] #theme-icon {
+            color: #facc15 !important;
+        }
+
+        .btn-jelajahi {
+            background-color: var(--bg-section) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 8px;
+            padding: 0 14px;
+            height: 36px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            position: relative;
+            transition: all 0.15s ease;
+        }
+
+        .btn-jelajahi:hover {
+            background-color: var(--bg-input) !important;
+            border-color: var(--border-strong) !important;
+        }
+
+        .badge-new {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 4px;
+            letter-spacing: 0.3px;
+        }
+
+        /* =========================================
+           CARDS & LAYOUT
+           ========================================= */
+        .glass-card, .modal-content {
+            background-color: var(--bg-card) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 12px !important;
+            box-shadow: none !important;
+            padding: 24px;
+            color: var(--text-main);
+        }
+
+        .modal-content {
+            padding: 0;
+            box-shadow: var(--shadow-md) !important;
+        }
+
+        .profile-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--bg-section);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        .saldo-box {
+            background: var(--bg-section) !important;
+            border: 1px solid var(--border-color) !important;
+            padding: 10px 18px;
+            border-radius: 10px !important;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main) !important;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .saldo-box i {
+            color: var(--primary);
+        }
+
+        /* =========================================
+           BUTTONS & INPUTS
+           ========================================= */
+        .btn-glass {
+            background: transparent !important;
+            border: 1px solid var(--border-color) !important;
+            color: var(--text-secondary) !important;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            border-radius: 8px !important;
+            transition: all 0.15s ease;
+        }
+
+        .btn-glass:hover {
+            background: var(--bg-section) !important;
+            color: var(--text-main) !important;
+            border-color: var(--border-strong) !important;
+        }
+
+        .nav-pills .btn-glass.active {
+            background: var(--text-main) !important;
+            color: var(--bg-body) !important;
+            border-color: var(--text-main) !important;
+        }
+
+        .btn-primary-neon {
+            background: var(--primary) !important;
+            border: none;
+            color: #ffffff !important;
+            padding: 8px 18px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            border-radius: 8px !important;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-primary-neon:hover {
+            background: var(--primary-hover) !important;
+        }
+
+        .custom-search-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 2px 14px;
+            display: flex;
+            align-items: center;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .custom-search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .custom-search-box input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            width: 100%;
+            padding: 10px 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .custom-search-box input::placeholder { color: var(--text-muted); }
+        .custom-search-box i { color: var(--text-muted); font-size: 1rem; margin-right: 4px; }
+
+        /* =========================================
+           TICKET CARDS & HISTORY
+           ========================================= */
+        .ticket-horizontal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ticket-horizontal-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
+        }
+
+        .history-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
         .history-item:last-child { border-bottom: none; }
-        .history-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+        .history-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
 
-        .signal-badge { position: fixed; bottom: 42px; right: 105px; z-index: 9998; background-color: #334155; color: #ffffff; border-radius: 50px; padding: 6px 16px; display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
-        .signal-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-        .dot-kuat { background-color: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
-        .dot-sedang { background-color: #f1c40f; box-shadow: 0 0 8px #f1c40f; }
-        .dot-lemah { background-color: #e74c3c; box-shadow: 0 0 8px #e74c3c; }
+        /* =========================================
+           PROFILE DROPDOWN
+           ========================================= */
+        .custom-profile-menu {
+            border-radius: 12px !important;
+            min-width: 260px;
+            padding: 12px 0 8px 0;
+            background-color: var(--bg-card) !important;
+            border: 1px solid var(--border-color) !important;
+            box-shadow: var(--shadow-md) !important;
+        }
 
+        .btn-lihat-profil {
+            background-color: var(--text-main) !important;
+            color: var(--bg-body) !important;
+            border: none;
+            border-radius: 8px !important;
+            padding: 8px 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .custom-profile-menu .dropdown-item {
+            padding: 10px 18px;
+            color: var(--text-main);
+            transition: background-color 0.15s ease;
+            font-size: 0.88rem;
+        }
+
+        .custom-profile-menu .dropdown-item:hover {
+            background-color: var(--bg-section);
+            color: var(--primary);
+        }
+
+        .custom-profile-menu i {
+            width: 26px;
+            text-align: left;
+            display: inline-block;
+            font-size: 1rem !important;
+        }
+
+        .avatar-pulse-dot {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 11px;
+            height: 11px;
+            background-color: #10b981;
+            border-radius: 50%;
+            border: 2px solid var(--bg-nav);
+        }
+
+        /* =========================================
+           DARK MODE BOOTSTRAP OVERRIDES
+           ========================================= */
         [data-theme="dark"] .btn-close { filter: invert(1); }
         [data-theme="dark"] .text-dark { color: var(--text-main) !important; }
         [data-theme="dark"] .bg-light { background-color: var(--bg-section) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
         [data-theme="dark"] .bg-white { background-color: var(--bg-card) !important; color: var(--text-main) !important; }
         [data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
         [data-theme="dark"] .modal-content, [data-theme="dark"] .modal-body { color: var(--text-main) !important; }
+        [data-theme="dark"] .modal-header, [data-theme="dark"] .modal-footer { border-color: var(--border-color) !important; }
         [data-theme="dark"] .form-control, [data-theme="dark"] .form-select { color: var(--text-main) !important; background-color: var(--bg-input) !important; border-color: var(--border-color) !important; }
         [data-theme="dark"] select option { background-color: var(--bg-input) !important; color: var(--text-main) !important; }
+        [data-theme="dark"] .input-group-text { border-color: var(--border-color) !important; }
 
-        .swal2-popup { border-radius: 16px !important; background: var(--bg-card) !important; color: var(--text-main) !important; border: 1px solid var(--border-color) !important; }
+        .swal2-popup { border-radius: 14px !important; background: var(--bg-card) !important; color: var(--text-main) !important; border: 1px solid var(--border-color) !important; }
         .swal2-title, .swal2-html-container { color: var(--text-main) !important; }
 
-        .custom-profile-menu { border-radius: 20px !important; min-width: 270px; padding: 15px 0 10px 0; background-color: var(--bg-card) !important; border: 1px solid var(--border-color) !important; }
-        .btn-lihat-profil { background-color: #0d9488 !important; color: #ffffff !important; border: none; border-radius: 50px !important; padding: 10px; font-size: 1rem; }
-        .custom-profile-menu .dropdown-item { padding: 12px 20px; color: var(--text-main); transition: all 0.2s ease; font-size: 0.95rem; }
-        .custom-profile-menu .dropdown-item:hover { background-color: var(--bg-section); color: var(--primary); padding-left: 25px; }
-        .custom-profile-menu i { width: 30px; text-align: left; display: inline-block; }
-
-        .btn-jelajahi { background-color: var(--bg-section) !important; color: var(--text-main) !important; border: 1px solid var(--border-color) !important; border-radius: 50px; padding: 6px 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; position: relative; transition: 0.2s; }
-        .btn-jelajahi:hover { background-color: var(--border-color) !important; }
-        .badge-new { position: absolute; top: -5px; right: -10px; background-color: #d90429; color: white; font-size: 0.6rem; padding: 3px 6px; border-radius: 10px; }
-        
-        .custom-search-box { background: var(--bg-section); border: 1px solid var(--border-color); border-radius: 50px; padding: 4px 20px; display: flex; align-items: center; transition: 0.3s; }
-        .custom-search-box input { background: transparent; border: none; color: var(--text-main); width: 100%; padding: 12px 10px; outline: none; }
-        .custom-search-box input::placeholder { color: var(--text-muted); }
-        .custom-search-box i { color: var(--text-muted); font-size: 1.2rem; margin-right: 5px; }
-
-        /* ========================================= */
-        /* 🔥 TITIK DENYUT NOTIFIKASI DI AVATAR 🔥 */
-        /* ========================================= */
-        @keyframes pulse-avatar-dot {
-            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.8); }
-            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
-            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
-        }
-        .avatar-pulse-dot {
-            position: absolute;
-            bottom: 0px;
-            right: 0px;
-            width: 14px;
-            height: 14px;
-            background-color: var(--primary);
-            border-radius: 50%;
-            border: 2px solid var(--bg-nav);
-            animation: pulse-avatar-dot 2s infinite;
+        /* =========================================
+           SIGNAL BADGE & PRELOADER
+           ========================================= */
+        .signal-badge {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9998;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            border: 1px solid var(--border-color);
         }
 
-        /* ========================================= */
-        /* 🔥 FIX MENU PROFIL KEPOTONG DI HP 🔥 */
-        /* ========================================= */
-        @media (max-width: 576px) {
-            .dropdown-menu.custom-profile-menu {
-                transform: none !important;
-                top: 110% !important;
-                right: -5px !important;
-                left: auto !important;
-                min-width: 240px !important;
-            }
-            
-            .custom-profile-menu .dropdown-item {
-                font-size: 0.85rem !important;
-                padding: 10px 15px !important;
-            }
+        .signal-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+        .dot-kuat { background-color: #10b981; }
+        .dot-sedang { background-color: #f59e0b; }
+        .dot-lemah { background-color: #ef4444; }
 
-            .navbar .navbar-brand { font-size: 1.05rem !important; letter-spacing: 0.5px; }
-            .navbar #navAvatarDisplay { width: 34px !important; height: 34px !important; }
-            .navbar .btn-jelajahi { padding: 0 9px !important; }
-            .navbar .badge-new { font-size: 0.5rem; padding: 2px 4px; top: -4px; right: -4px; }
-        }
-
-        .navbar #langText { display: none !important; } 
-        .navbar #btnLang { padding: 0 10px !important; height: 34px !important; }
-        .navbar #theme-btn { width: 34px !important; height: 34px !important; }
-        .navbar #theme-btn i { font-size: 0.85rem !important; }
-        .btn-jelajahi { padding: 4px 12px; font-size: 0.85rem; height: 34px !important; }
-
-        /* ========================================= */
-        /* 🔥 FLOATING BOTTOM NAVBAR (LIQUID GLASS) 🔥 */
-        /* ========================================= */
-        .mobile-bottom-nav { 
-            display: none; 
-            position: fixed; 
-            bottom: 25px; 
-            left: 50%; 
-            transform: translateX(-50%); 
-            width: 90%; 
-            max-width: 400px; 
-            background: rgba(255, 255, 255, 0.4) !important; 
-            backdrop-filter: blur(16px) saturate(180%);
-            -webkit-backdrop-filter: blur(16px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.6) !important; 
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); 
-            border-radius: 50px; 
-            padding: 8px 12px; 
-            z-index: 9999; 
-            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1) !important; 
-        }
-
-        [data-theme="dark"] .mobile-bottom-nav { 
-            background: rgba(24, 24, 27, 0.45) !important; 
-            border-color: rgba(255, 255, 255, 0.1) !important; 
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); 
-        }
-
-        .mobile-bottom-nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: space-between; align-items: center; width: 100%; }
-        .mobile-bottom-nav li { display: flex; justify-content: center; }
-        .mobile-bottom-nav a { text-decoration: none; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 50px; font-size: 1.3rem; transition: all 0.3s ease; }
-        .mobile-bottom-nav a.active { background-color: var(--primary); color: #ffffff; padding: 10px 20px; }
-        .mobile-bottom-nav a .nav-text { display: none; font-size: 0.9rem; font-weight: 700; }
-        .mobile-bottom-nav a.active .nav-text { display: block; }
-
-        .mobile-bottom-nav.shrink {
-            width: 68% !important;
-            max-width: 260px !important;
-            padding: 5px 10px !important;
-            bottom: 16px !important;
-        }
-
-        .mobile-bottom-nav.shrink a {
-            padding: 7px 10px !important;
-            font-size: 1.1rem !important;
-        }
-
-        .mobile-bottom-nav.shrink a.active {
-            padding: 7px 12px !important;
-        }
-
-        .mobile-bottom-nav.shrink a.active .nav-text {
-            display: none !important;
-        }
-
-        @media (max-width: 768px) {
-            .mobile-bottom-nav { display: block; }
-            body { padding-bottom: 100px !important; }
-            .signal-badge { display: none !important; }
-        }
-
-        /* ========================================= */
-        /* 🔥 AESTHETIC PRELOADER RCELLFEST 🔥 */
-        /* ========================================= */
         #aesthetic-preloader {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background-color: var(--bg-body);
             z-index: 99999;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
         }
-        
+
         .preloader-brand {
-            font-size: 2.5rem;
-            font-weight: 900;
-            letter-spacing: 3px;
-            color: var(--primary);
-            text-transform: uppercase;
-            animation: pulse-glow 1.5s infinite alternate;
-            margin-bottom: 25px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            margin-bottom: 14px;
         }
 
         .preloader-ring {
-            width: 50px;
-            height: 50px;
-            border: 4px solid var(--border-color);
+            width: 32px;
+            height: 32px;
+            border: 2.5px solid var(--border-color);
             border-top-color: var(--primary);
             border-radius: 50%;
-            animation: spin-smooth 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+            animation: spin-smooth 0.75s linear infinite;
         }
 
-        @keyframes pulse-glow {
-            0% { text-shadow: 0 0 10px rgba(59,130,246,0.1); transform: scale(1); }
-            100% { text-shadow: 0 0 30px rgba(59,130,246,0.8); transform: scale(1.05); }
-        }
+        @keyframes spin-smooth { to { transform: rotate(360deg); } }
+        .hide-preloader { opacity: 0; visibility: hidden; }
 
-        @keyframes spin-smooth {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .hide-preloader {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        /* === TOAST SLIDE DARI SAMPING & PROGRESS BAR BERJALAN === */
+        /* =========================================
+           TOAST SLIDE NOTIFICATIONS
+           ========================================= */
         #rc-toast-container {
             position: fixed;
-            top: 84px;
+            top: 80px;
             right: 20px;
             z-index: 99999;
             display: flex;
@@ -320,196 +463,172 @@
             overflow: hidden;
             width: 340px;
             max-width: 100%;
-            background: var(--bg-card, #1e1e1e);
-            color: var(--text-main, #f8f9fa);
-            border: 1px solid var(--border-color, #333333);
-            border-radius: 14px;
-            padding: 14px 16px 16px;
-            box-shadow: 0 12px 30px var(--shadow-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 13px 15px 15px;
+            box-shadow: var(--shadow-md);
             display: flex;
             align-items: center;
             gap: 12px;
             transform: translateX(calc(100% + 32px));
             opacity: 0;
-            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
         }
 
-        .rc-side-toast.show {
-            transform: translateX(0);
-            opacity: 1;
-        }
-
-        .rc-toast-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            font-weight: 800;
-        }
-
-        .rc-toast-info .rc-toast-icon    { background: rgba(59, 130, 246, 0.16); color: #3b82f6; }
+        .rc-side-toast.show { transform: translateX(0); opacity: 1; }
+        .rc-toast-icon { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 700; }
+        .rc-toast-info .rc-toast-icon    { background: rgba(59, 130, 246, 0.14); color: #3b82f6; }
         .rc-toast-info .rc-toast-bar     { background: #3b82f6; }
-
-        .rc-toast-success .rc-toast-icon { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+        .rc-toast-success .rc-toast-icon { background: rgba(16, 185, 129, 0.14); color: #10b981; }
         .rc-toast-success .rc-toast-bar  { background: #10b981; }
-
-        .rc-toast-error .rc-toast-icon   { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+        .rc-toast-error .rc-toast-icon   { background: rgba(239, 68, 68, 0.14); color: #ef4444; }
         .rc-toast-error .rc-toast-bar    { background: #ef4444; }
-
-        .rc-toast-warning .rc-toast-icon { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+        .rc-toast-warning .rc-toast-icon { background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
         .rc-toast-warning .rc-toast-bar  { background: #f59e0b; }
+        .rc-toast-body { flex: 1; min-width: 0; }
+        .rc-toast-title { font-size: 0.88rem; font-weight: 700; line-height: 1.25; margin-bottom: 2px; }
+        .rc-toast-msg { font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; word-break: break-word; }
+        .rc-toast-close { background: transparent; border: none; color: var(--text-muted); font-size: 1.2rem; line-height: 1; padding: 2px 4px; cursor: pointer; align-self: flex-start; }
+        .rc-toast-close:hover { color: var(--text-main); }
+        .rc-toast-bar { position: absolute; left: 0; bottom: 0; height: 2.5px; width: 100%; transform-origin: left center; animation: rcToastProgress linear forwards; }
+        .rc-side-toast:hover .rc-toast-bar { animation-play-state: paused; }
+        @keyframes rcToastProgress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
-        .rc-toast-body {
-            flex: 1;
-            min-width: 0;
+        /* =========================================
+           MOBILE BOTTOM NAV & RESPONSIVE
+           ========================================= */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 380px;
+            background: var(--bg-nav);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            border-radius: 999px;
+            padding: 6px 8px;
+            z-index: 9999;
+            transition: all 0.25s ease;
         }
 
-        .rc-toast-title {
-            font-size: 0.92rem;
-            font-weight: 700;
-            line-height: 1.25;
-            margin-bottom: 2px;
+        .mobile-bottom-nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .mobile-bottom-nav a { text-decoration: none; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 1.15rem; transition: all 0.2s ease; }
+        .mobile-bottom-nav a.active { background-color: var(--text-main); color: var(--bg-body); padding: 8px 16px; }
+        .mobile-bottom-nav a .nav-text { display: none; font-size: 0.8rem; font-weight: 600; }
+        .mobile-bottom-nav a.active .nav-text { display: block; }
+
+        .mobile-bottom-nav.shrink { width: 64%; max-width: 230px; padding: 5px 8px; bottom: 12px; }
+        .mobile-bottom-nav.shrink a { padding: 7px 10px; font-size: 1.05rem; }
+        .mobile-bottom-nav.shrink a.active .nav-text { display: none; }
+
+        @media (max-width: 768px) {
+            .mobile-bottom-nav { display: block; }
+            body { padding-bottom: 92px !important; }
+            .signal-badge { display: none !important; }
         }
 
-        .rc-toast-msg {
-            font-size: 0.82rem;
-            color: var(--text-muted, #a1a1aa);
-            line-height: 1.35;
-            word-break: break-word;
-        }
-
-        .rc-toast-close {
-            background: transparent;
-            border: none;
-            color: var(--text-muted, #a1a1aa);
-            font-size: 1.25rem;
-            line-height: 1;
-            padding: 2px 4px;
-            cursor: pointer;
-            align-self: flex-start;
-            transition: color 0.15s ease;
-        }
-
-        .rc-toast-close:hover {
-            color: var(--text-main, #f8f9fa);
-        }
-
-        .rc-toast-bar {
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            height: 3.5px;
-            width: 100%;
-            transform-origin: left center;
-            animation: rcToastProgress linear forwards;
-        }
-
-        .rc-side-toast:hover .rc-toast-bar {
-            animation-play-state: paused;
-        }
-
-        @keyframes rcToastProgress {
-            from { transform: scaleX(1); }
-            to   { transform: scaleX(0); }
-        }
-
-        @media (max-width: 480px) {
-            #rc-toast-container {
-                top: 76px;
-                right: 12px;
-                left: 12px;
-            }
-            .rc-side-toast {
-                width: 100%;
-            }
+        @media (max-width: 576px) {
+            .dropdown-menu.custom-profile-menu { transform: none !important; top: 110% !important; right: -4px !important; left: auto !important; min-width: 240px !important; }
+            .brand-wordmark { font-size: 1rem; }
+            .navbar #navAvatarDisplay { width: 36px !important; height: 36px !important; }
+            .navbar #langText { display: none !important; }
+            .navbar #btnLang { padding: 0 8px !important; height: 34px !important; }
+            .navbar #theme-btn { width: 34px !important; height: 34px !important; }
+            .btn-jelajahi { padding: 0 10px !important; height: 34px !important; }
+            .btn-jelajahi .badge-new { display: none; }
+            #rc-toast-container { top: 74px; right: 12px; left: 12px; }
+            .rc-side-toast { width: 100%; }
         }
     </style>
 </head>
 <body>
-    <!-- 👇 PRELOADER AESTHETIC 👇 -->
+    <!-- PRELOADER -->
     <div id="aesthetic-preloader">
         <div class="preloader-brand">RCELLFEST</div>
         <div class="preloader-ring"></div>
-        <div class="text-muted small fw-bold mt-3" style="letter-spacing: 1px;">MEMUAT PROFIL...</div>
     </div>
 
+    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container flex-nowrap">
-            <a class="navbar-brand d-flex align-items-center me-0" href="/">
-                <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" alt="Logo RCELLFEST" style="height: 28px; width: 28px; object-fit: contain;" class="me-1 me-sm-2">
-                <span class="rcellfest-gradient-text">RCELLFEST Tix</span>
+            <a class="navbar-brand me-0" href="/">
+                <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" alt="Logo RCELLFEST" style="height: 28px; width: 28px; object-fit: contain;">
+                <span class="brand-wordmark">RCELLFEST <span>Tix</span></span>
             </a>
             
-            <div class="d-flex align-items-center gap-1 gap-sm-2 gap-md-3 ms-auto">
-                <!-- Tombol Tema Baru -->
-                <button class="btn btn-dark rounded-circle d-flex align-items-center justify-content-center border-0 shadow-sm" id="theme-btn" onclick="toggleTheme()" style="width: 38px; height: 38px; background-color: #1e293b;">
-                    <i class="bi bi-sun-fill text-warning" id="theme-icon"></i>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <!-- Tombol Tema -->
+                <button class="btn nav-icon-btn rounded-circle d-flex align-items-center justify-content-center" id="theme-btn" onclick="toggleTheme()" style="width: 36px; height: 36px; padding: 0;">
+                    <i class="bi bi-sun-fill" id="theme-icon"></i>
                 </button>                
                 
-                <!-- Tombol Dropdown Bahasa Bendera -->
+                <!-- Dropdown Bahasa -->
                 <div class="dropdown">
-                    <button class="btn btn-dark rounded-pill d-flex align-items-center gap-2 border-0 shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height: 38px; padding: 0 14px; background-color: #1e293b;" id="btnLang">
-                        <img src="https://flagcdn.com/w20/id.png" id="langFlag" style="width: 18px; height: 18px; object-fit: cover; border-radius: 50%;">
-                        <span class="fw-bold small text-white" id="langText">ID</span>
-                        <i class="bi bi-chevron-down small text-white-50" style="font-size: 0.7rem;"></i>
+                    <button class="btn nav-icon-btn rounded-pill d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height: 36px; padding: 0 12px;" id="btnLang">
+                        <img src="https://flagcdn.com/w20/id.png" id="langFlag" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;">
+                        <span class="fw-semibold small" id="langText">ID</span>
+                        <i class="bi bi-chevron-down" style="font-size: 0.65rem; color: var(--text-muted);"></i>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow border-0 mt-2" style="background-color: #1e293b; min-width: 130px; border-radius: 12px;">
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm mt-2" style="border-radius: 10px; min-width: 130px; border: 1px solid var(--border-color);">
                         <li>
-                            <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-white" href="javascript:void(0)" onclick="changeLang('id')">
-                                <img src="https://flagcdn.com/w20/id.png" style="width: 18px; height: 18px; object-fit: cover; border-radius: 50%;"> Indonesia
+                            <a class="dropdown-item d-flex align-items-center gap-2 py-2 small" href="javascript:void(0)" onclick="changeLang('id')">
+                                <img src="https://flagcdn.com/w20/id.png" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;"> Indonesia
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-white" href="javascript:void(0)" onclick="changeLang('en')">
-                                <img src="https://flagcdn.com/w20/gb.png" style="width: 18px; height: 18px; object-fit: cover; border-radius: 50%;"> English
+                            <a class="dropdown-item d-flex align-items-center gap-2 py-2 small" href="javascript:void(0)" onclick="changeLang('en')">
+                                <img src="https://flagcdn.com/w20/gb.png" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;"> English
                             </a>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Tombol Jelajahi -->
-                <a href="/" class="btn-jelajahi text-decoration-none" style="height: 42px;">
-                    <i class="bi bi-compass-fill fs-5"></i> <span class="d-none d-md-inline">Jelajahi</span>
+                <a href="/" class="btn-jelajahi text-decoration-none">
+                    <i class="bi bi-compass"></i> <span class="d-none d-md-inline">Jelajahi</span>
                     <span class="badge-new">NEW</span>
                 </a>
 
                 <!-- Avatar Dropdown Menu -->
                 <div class="dropdown">
-                    <a href="#" class="d-block" data-bs-toggle="dropdown" aria-expanded="false">
-                        <img src="https://i.ibb.co/W4LQdgGQ/IMG-1283.png" id="navAvatarDisplay" alt="Profile" width="45" height="45" class="rounded-circle border border-2 shadow-sm" style="object-fit: cover; background: var(--bg-card); padding: 2px;">
+                    <a href="#" class="d-block position-relative" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://i.ibb.co/W4LQdgGQ/IMG-1283.png" id="navAvatarDisplay" alt="Profile" width="38" height="38" class="rounded-circle border" style="object-fit: cover; border-color: var(--border-strong) !important;">
                         <span class="avatar-pulse-dot"></span>
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-end custom-profile-menu shadow-lg mt-3">
-                        <li class="px-3 pb-3 border-bottom border-light-subtle mb-2" style="border-color: var(--border-color) !important;">
-                            <button class="btn w-100 fw-bold btn-lihat-profil shadow-sm" onclick="openNameModal()" data-i18n="menu_profile">Lihat Profil</button>
+                    <ul class="dropdown-menu dropdown-menu-end custom-profile-menu mt-2">
+                        <li class="px-3 pb-2 border-bottom mb-2" style="border-color: var(--border-color) !important;">
+                            <button class="btn w-100 btn-lihat-profil" onclick="openNameModal()" data-i18n="menu_profile">Lihat Profil</button>
                         </li>
                         <li id="btnDeleteAvatarMenu" style="display: none;">
                             <a class="dropdown-item d-flex align-items-center text-danger" href="#" onclick="deleteAvatar()">
-                                <i class="bi bi-trash3-fill text-danger fs-5"></i> <span class="fw-medium">Hapus Foto Profil</span>
+                                <i class="bi bi-trash3 text-danger"></i> <span class="fw-medium">Hapus Foto Profil</span>
                             </a>
                         </li>
                         <li><a class="dropdown-item d-flex align-items-center" href="#" onclick="openTopupModal()">
-                            <i class="bi bi-wallet2 text-primary fs-5"></i> <span class="fw-medium" data-i18n="menu_topup">Isi Saldo / Top Up</span>
+                            <i class="bi bi-wallet2 text-primary"></i> <span class="fw-medium" data-i18n="menu_topup">Isi Saldo / Top Up</span>
                         </a></li>
                         <li><a class="dropdown-item d-flex align-items-center" href="#topups-pane" onclick="document.getElementById('topups-tab').click()">
-                            <i class="bi bi-receipt text-primary fs-5"></i> <span class="fw-medium" data-i18n="menu_orders">Pesanan Saya</span>
+                            <i class="bi bi-receipt text-primary"></i> <span class="fw-medium" data-i18n="menu_orders">Pesanan Saya</span>
                         </a></li>
                         <li><a class="dropdown-item d-flex align-items-center" href="#" onclick="openPinModal()">
-                            <i class="bi bi-shield-check text-primary fs-5"></i> <span class="fw-medium" data-i18n="menu_privacy">Privasi & Keamanan (PIN)</span>
+                            <i class="bi bi-shield-check text-primary"></i> <span class="fw-medium" data-i18n="menu_privacy">Privasi & Keamanan (PIN)</span>
                         </a></li>
                         <li><a class="dropdown-item d-flex align-items-center" href="#" onclick="openPassModal()">
-                            <i class="bi bi-key-fill text-primary fs-5"></i> <span class="fw-medium" data-i18n="menu_password">Ubah Kata Sandi</span>
+                            <i class="bi bi-key text-primary"></i> <span class="fw-medium" data-i18n="menu_password">Ubah Kata Sandi</span>
                         </a></li>
                         <li><a class="dropdown-item d-flex align-items-center" href="/history">
-                            <i class="bi bi-pc-display-horizontal text-primary fs-5"></i> <span class="fw-medium" data-i18n="menu_devices">Perangkat Masuk</span>
+                            <i class="bi bi-pc-display-horizontal text-primary"></i> <span class="fw-medium" data-i18n="menu_devices">Perangkat Masuk</span>
                         </a></li>
                         <li><hr class="dropdown-divider mx-3 my-2" style="border-color: var(--border-color);"></li>
                         <li><a class="dropdown-item d-flex align-items-center text-danger" href="#" onclick="logout()">
-                            <i class="bi bi-box-arrow-right fs-5"></i> <span class="fw-medium" data-i18n="nav_logout">Keluar</span>
+                            <i class="bi bi-box-arrow-right"></i> <span class="fw-medium" data-i18n="nav_logout">Keluar</span>
                         </a></li>
                     </ul>
                 </div>
@@ -517,60 +636,63 @@
         </div>
     </nav>
 
-    <div class="container pb-5 mt-4">
+    <div class="container pb-5 mt-3">
+        <!-- PROFIL & SALDO -->
         <div class="glass-card mb-4" id="profileSection">
             <div class="row align-items-center">
                 <div class="col-md-6 mb-3 mb-md-0">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="position-relative d-inline-block" style="cursor: pointer; transition: 0.2s;" onclick="document.getElementById('avatarUpload').click()" title="Ganti Foto Profil">
-                            <div class="profile-img shadow-sm border border-2" style="padding: 0; overflow: hidden; border-color: var(--primary) !important;">
+                        <div class="position-relative d-inline-block" style="cursor: pointer;" onclick="document.getElementById('avatarUpload').click()" title="Ganti Foto Profil">
+                            <div class="profile-img">
                                 <img src="https://i.ibb.co/W4LQdgGQ/IMG-1283.png" id="mainAvatarDisplay" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
-                            <div class="position-absolute shadow" style="bottom: 0px; right: -5px; width: 26px; height: 26px; background-color: var(--primary); border-radius: 50%; border: 3px solid var(--bg-card); display: flex; align-items: center; justify-content: center; z-index: 2;">
-                                <i class="bi bi-camera-fill text-white" style="font-size: 0.75rem;"></i>
+                            <div class="position-absolute" style="bottom: -2px; right: -2px; width: 24px; height: 24px; background-color: var(--text-main); border-radius: 50%; border: 2px solid var(--bg-card); display: flex; align-items: center; justify-content: center; z-index: 2;">
+                                <i class="bi bi-camera-fill" style="font-size: 0.68rem; color: var(--bg-body);"></i>
                             </div>
                         </div>
                         <div>
-                            <h4 class="fw-bold mb-0" id="userNameDisplay">Loading...</h4>
+                            <h5 class="fw-bold mb-0" id="userNameDisplay">Loading...</h5>
                             <small class="text-muted" id="userEmailDisplay">...</small>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6 d-flex justify-content-md-end justify-content-start">
-                    <div class="saldo-box shadow-sm" title="Saldo Saya">
+                    <div class="saldo-box" title="Saldo Saya">
                         <i class="bi bi-wallet2 me-2"></i> Rp <span id="saldoDisplay" class="ms-1">0</span>
                     </div>
                 </div>
             </div>
 
             <div class="mt-3 pt-3 border-top" style="border-color: var(--border-color) !important;">
-                <div class="d-flex align-items-start text-muted" style="font-size: 0.85rem;">
-                    <i class="bi bi-info-circle-fill text-primary me-2 fs-5" style="line-height: 1.2;"></i>
+                <div class="d-flex align-items-start text-muted" style="font-size: 0.82rem;">
+                    <i class="bi bi-info-circle text-primary me-2 mt-1"></i>
                     <span>
-                        <strong style="color: var(--text-main);" data-i18n="banner_title">Pusat Pengaturan Pindah!</strong><br>
-                        <span data-i18n="banner_desc">Menu isi Saldo, ubah PIN, ganti Password, hingga riwayat Perangkat Masuk sekarang bisa diakses dengan mengeklik <strong>Foto Profil (Avatar) di pojok kanan atas</strong> <i class="bi bi-arrow-up-right fw-bold text-primary ms-1"></i></span>
+                        <strong style="color: var(--text-main);" data-i18n="banner_title">Pusat Pengaturan Pindah!</strong>
+                        <span class="ms-1" data-i18n="banner_desc">Menu isi Saldo, ubah PIN, ganti Password, hingga riwayat Perangkat Masuk sekarang bisa diakses dengan mengeklik <strong>Foto Profil (Avatar) di pojok kanan atas</strong>.</span>
                     </span>
                 </div>
             </div>
         </div>
 
+        <!-- TABS -->
         <ul class="nav nav-pills mb-4 gap-2" id="dashboardTabs" role="tablist">
             <li class="nav-item" role="presentation">
-                <button class="btn btn-glass active rounded-pill px-4" id="tickets-tab" data-bs-toggle="pill" data-bs-target="#tickets-pane" type="button" role="tab" aria-selected="true">
-                    <i class="bi bi-collection-play me-2"></i> <span data-i18n="tab_tickets">Aset Digital</span>
+                <button class="btn btn-glass active" id="tickets-tab" data-bs-toggle="pill" data-bs-target="#tickets-pane" type="button" role="tab" aria-selected="true">
+                    <i class="bi bi-ticket-perforated me-1"></i> <span data-i18n="tab_tickets">Aset Digital</span>
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="btn btn-glass rounded-pill px-4" id="topups-tab" data-bs-toggle="pill" data-bs-target="#topups-pane" type="button" role="tab" aria-selected="false" onclick="loadTopupHistory()">
-                    <i class="bi bi-arrow-left-right me-2"></i> <span data-i18n="tab_history">Riwayat Saldo</span>
+                <button class="btn btn-glass" id="topups-tab" data-bs-toggle="pill" data-bs-target="#topups-pane" type="button" role="tab" aria-selected="false" onclick="loadTopupHistory()">
+                    <i class="bi bi-arrow-left-right me-1"></i> <span data-i18n="tab_history">Riwayat Saldo</span>
                 </button>
             </li>
         </ul>
 
+        <!-- TAB CONTENT -->
         <div class="tab-content" id="dashboardTabsContent">
             <div class="tab-pane fade show active" id="tickets-pane" role="tabpanel">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h4 class="fw-bold mb-0" style="color: var(--text-main);"><span data-i18n="section_assets">Aset Digital Saya</span></h4>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0" style="color: var(--text-main);"><span data-i18n="section_assets">Aset Digital Saya</span></h5>
                     <a href="/" class="btn btn-primary-neon btn-sm"><i class="bi bi-plus-lg me-1"></i> <span data-i18n="btn_buy_new">Beli Baru</span></a>
                 </div> 
 
@@ -582,23 +704,23 @@
                 </div>
                 
                 <div class="d-flex gap-2 mb-4 overflow-auto pb-1" style="white-space: nowrap; scrollbar-width: none;">
-                    <button class="btn btn-primary btn-sm rounded-pill px-3 fw-bold" id="btn-filter-all" onclick="filterMyTickets('All')" data-i18n="tab_all_tickets">Semua Tiket</button>
-                    <button class="btn btn-glass btn-sm rounded-pill px-3 fw-bold" id="btn-filter-closest" onclick="filterMyTickets('Terdekat')" data-i18n="txt_upcoming_events">
-                        <i class="bi bi-calendar2-check-fill me-1"></i> Event Terdekat
+                    <button class="btn btn-primary btn-sm px-3 fw-semibold" id="btn-filter-all" onclick="filterMyTickets('All')" data-i18n="tab_all_tickets">Semua Tiket</button>
+                    <button class="btn btn-glass btn-sm px-3 fw-semibold" id="btn-filter-closest" onclick="filterMyTickets('Terdekat')" data-i18n="txt_upcoming_events">
+                        <i class="bi bi-calendar2-check me-1"></i> Event Terdekat
                     </button>
                 </div>
 
-                <div id="ticketList" class="row g-4">
+                <div id="ticketList" class="row g-3">
                     <div class="col-12 text-center py-5">
                         <div class="spinner-border text-primary" role="status"></div>
-                        <p class="mt-3 text-muted" data-i18n="loading_tickets">Mengambil data tiket...</p>
+                        <p class="mt-3 text-muted small" data-i18n="loading_tickets">Mengambil data tiket...</p>
                     </div>
                 </div>
             </div>
 
             <div class="tab-pane fade" id="topups-pane" role="tabpanel">
                 <div class="glass-card">
-                    <h5 class="fw-bold mb-4"><i class="bi bi-clock-history me-2"></i> <span data-i18n="section_history_title">Riwayat Mutasi Saldo</span></h5>
+                    <h6 class="fw-bold mb-3"><i class="bi bi-clock-history me-2 text-primary"></i> <span data-i18n="section_history_title">Riwayat Mutasi Saldo</span></h6>
                     <div id="topupList">
                         <div class="text-center py-5">
                             <div class="spinner-border text-primary" role="status"></div>
@@ -609,17 +731,18 @@
         </div>
     </div>
 
-    <!-- Modals -->
+    <!-- MODALS -->
     <input type="file" id="avatarUpload" accept="image/png, image/jpeg, image/jpg" style="display: none;" onchange="uploadAvatar(this)">
+    
     <div class="modal fade" id="nameModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold" data-i18n="modal_name_title">Ubah Nama</h5>
+                    <h6 class="modal-title fw-bold" data-i18n="modal_name_title">Ubah Nama</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <label class="text-muted mb-2" data-i18n="modal_name_label">Nama Lengkap Baru</label>
+                    <label class="text-muted small mb-2" data-i18n="modal_name_label">Nama Lengkap Baru</label>
                     <input type="text" id="inputNewName" class="form-control" placeholder="...">
                 </div>
                 <div class="modal-footer">
@@ -633,16 +756,16 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold" data-i18n="modal_pass_title">Ganti Password</h5>
+                    <h6 class="modal-title fw-bold" data-i18n="modal_pass_title">Ganti Password</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="text-muted mb-2" data-i18n="modal_pass_old">Password Lama</label>
+                        <label class="text-muted small mb-2" data-i18n="modal_pass_old">Password Lama</label>
                         <input type="password" id="oldPass" class="form-control">
                     </div>
                     <div>
-                        <label class="text-muted mb-2" data-i18n="modal_pass_new">Password Baru</label>
+                        <label class="text-muted small mb-2" data-i18n="modal_pass_new">Password Baru</label>
                         <input type="password" id="newPass" class="form-control">
                     </div>
                 </div>
@@ -657,21 +780,19 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold" data-i18n="modal_topup_title">Isi Saldo</h5>
+                    <h6 class="modal-title fw-bold" data-i18n="modal_topup_title">Isi Saldo</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-                    <label class="text-muted mb-2" data-i18n="lbl_amount">Nominal Top Up</label>
-                    <div class="input-group mb-3">
+                    <label class="text-muted small mb-2" data-i18n="lbl_amount">Nominal Top Up</label>
+                    <div class="input-group mb-2">
                         <span class="input-group-text bg-transparent text-muted">Rp</span>
                         <input type="text" id="topupAmount" class="form-control fw-bold" placeholder="10.000" oninput="formatRupiah(this)">
                     </div>
                     <small class="text-muted">Minimal top up Rp 10.000</small>
                 </div>
                 <div class="modal-footer">
-                    <button onclick="processTopup()" class="btn btn-primary-neon w-100" id="btnPayTopup" data-i18n="btn_pay_topup">
-                        Lanjutkan Pembayaran
-                    </button>
+                    <button onclick="processTopup()" class="btn btn-primary-neon w-100" id="btnPayTopup" data-i18n="btn_pay_topup">Lanjutkan Pembayaran</button>
                 </div>
             </div>
         </div>
@@ -681,23 +802,23 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="pinModalTitle" data-i18n="modal_pin_title">Atur PIN Keamanan</h5>
+                    <h6 class="modal-title fw-bold" id="pinModalTitle" data-i18n="modal_pin_title">Atur PIN Keamanan</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body text-center">
                     <div class="mb-3" id="groupOldPin" style="display: none;">
-                        <label class="text-muted mb-2 text-warning fw-bold" data-i18n="modal_pin_old">PIN Lama</label>
-                        <input type="password" id="inputOldPin" class="form-control text-center fw-bold fs-3 mx-auto border-warning" maxlength="6" inputmode="numeric" pattern="[0-9]*" style="letter-spacing: 15px; width: 70%;">
+                        <label class="text-muted small mb-2 fw-semibold" data-i18n="modal_pin_old">PIN Lama</label>
+                        <input type="password" id="inputOldPin" class="form-control text-center fw-bold fs-4 mx-auto" maxlength="6" inputmode="numeric" pattern="[0-9]*" style="letter-spacing: 12px; width: 70%;">
                     </div>
                     <div class="mb-3">
-                        <label class="text-muted mb-2" data-i18n="modal_pin_desc">PIN Baru (6 Digit)</label>
-                        <input type="password" id="inputNewPin" class="form-control text-center fw-bold fs-3 mx-auto" maxlength="6" inputmode="numeric" pattern="[0-9]*" style="letter-spacing: 15px; width: 70%;">
+                        <label class="text-muted small mb-2" data-i18n="modal_pin_desc">PIN Baru (6 Digit)</label>
+                        <input type="password" id="inputNewPin" class="form-control text-center fw-bold fs-4 mx-auto" maxlength="6" inputmode="numeric" pattern="[0-9]*" style="letter-spacing: 12px; width: 70%;">
                     </div>
                     <div>
-                        <label class="text-muted mb-2" data-i18n="modal_pin_confirm">Konfirmasi PIN Baru</label>
-                        <input type="password" id="inputConfirmPin" class="form-control text-center fw-bold fs-3 mx-auto" maxlength="6" inputmode="numeric" pattern="[0-9]*" style="letter-spacing: 15px; width: 70%;">
+                        <label class="text-muted small mb-2" data-i18n="modal_pin_confirm">Konfirmasi PIN Baru</label>
+                        <input type="password" id="inputConfirmPin" class="form-control text-center fw-bold fs-4 mx-auto" maxlength="6" inputmode="numeric" pattern="[0-9]*" style="letter-spacing: 12px; width: 70%;">
                     </div>
-                    <small class="text-muted d-block mt-3 text-info" data-i18n="modal_pin_note">Ingat PIN ini! Digunakan saat membeli tiket dengan saldo.</small>
+                    <small class="text-muted d-block mt-3" data-i18n="modal_pin_note">Ingat PIN ini! Digunakan saat membeli tiket dengan saldo.</small>
                 </div>
                 <div class="modal-footer">
                     <button onclick="savePin()" id="btnSavePin" class="btn btn-primary-neon w-100" data-i18n="btn_save_pin">Simpan PIN</button>
@@ -710,16 +831,16 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold" data-i18n="modal_transfer_title">Transfer Tiket</h5>
+                    <h6 class="modal-title fw-bold" data-i18n="modal_transfer_title">Transfer Tiket</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body text-center">
-                    <i class="bi bi-send-check display-4 text-primary mb-3"></i>
-                    <p class="small" style="color: var(--text-muted);" data-i18n="modal_transfer_desc">Kirim tiket ini ke teman. Tiket yang sudah dikirim tidak bisa ditarik kembali!</p>
+                    <i class="bi bi-send display-5 text-primary mb-2 d-block"></i>
+                    <p class="small text-muted" data-i18n="modal_transfer_desc">Kirim tiket ini ke teman. Tiket yang sudah dikirim tidak bisa ditarik kembali!</p>
                     <input type="hidden" id="transferTicketCode" value="">
-                    <div class="mb-3 text-start">
-                        <label class="mb-2 fw-bold" style="color: var(--text-muted);" data-i18n="lbl_receiver_email">Email Penerima</label>
-                        <input type="email" id="receiverEmail" class="form-control text-center fw-bold" placeholder="email.teman@gmail.com" required>
+                    <div class="mb-2 text-start">
+                        <label class="mb-2 small fw-semibold text-muted" data-i18n="lbl_receiver_email">Email Penerima</label>
+                        <input type="email" id="receiverEmail" class="form-control text-center fw-semibold" placeholder="email.teman@gmail.com" required>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -732,8 +853,8 @@
     <div class="modal fade" id="upgradeModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header border-bottom">
-                    <h5 class="modal-title fw-bold"><i class="bi bi-arrow-up-circle-fill text-warning me-2"></i>Upgrade Tiket! Bisa dong</h5>
+                <div class="modal-header">
+                    <h6 class="modal-title fw-bold">Upgrade Tiket</h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
@@ -742,30 +863,31 @@
                     
                     <div class="mb-3">
                         <label class="form-label text-muted small">Pilih Tipe Tiket Baru (Hanya yang lebih mahal & tersedia):</label>
-                        <select id="upgTierSelect" class="form-control fw-bold" onchange="hitungSelisih()">
+                        <select id="upgTierSelect" class="form-select fw-semibold" onchange="hitungSelisih()">
                             <option value="">-- Sedang memuat tiket... --</option>
                         </select>
                     </div>
                     
-                    <div id="upgPriceBox" class="alert alert-warning border-warning text-warning text-center d-none" style="background-color: rgba(255, 193, 7, 0.1);">
-                        <small>Selisih Harga yang Harus Dibayar:</small><br>
-                        <h3 class="fw-bold mb-0 mt-1" id="upgPriceText">Rp 0</h3>
+                    <div id="upgPriceBox" class="alert alert-light border text-center d-none mb-0">
+                        <small class="text-muted">Selisih Harga yang Harus Dibayar:</small><br>
+                        <h4 class="fw-bold mb-0 mt-1 text-primary" id="upgPriceText">Rp 0</h4>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
-                    <button type="button" class="btn btn-warning fw-bold text-dark rounded-pill px-4" id="btnProsesUpgrade" onclick="prosesUpgrade()">Bayar</button>
+                    <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary-neon px-4" id="btnProsesUpgrade" onclick="prosesUpgrade()">Bayar</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- SIGNAL BADGE -->
     <div class="signal-badge" id="floatingPing" title="Ping ke Server Rcellfest">
         <span id="networkDot" class="signal-dot dot-kuat"></span> 
         <span id="networkSpeed">Menghitung...</span>
     </div>
 
-    <!-- 👇 FLOATING BOTTOM NAVBAR KHUSUS HP 👇 -->
+    <!-- FLOATING BOTTOM NAVBAR KHUSUS HP -->
     <nav class="mobile-bottom-nav">
         <ul>
             <li>
@@ -799,9 +921,6 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
-        // ==========================================
-        // NOTIFIKASI TOAST DARI SAMPING + PROGRESS BAR
-        // ==========================================
         function showSideAlert(title, message, type = 'info', duration = 3500) {
             let container = document.getElementById('rc-toast-container');
             if (!container) {
@@ -830,23 +949,19 @@
             `;
 
             container.appendChild(toast);
-
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => toast.classList.add('show'));
             });
 
             const closeToast = () => {
                 toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 380);
+                setTimeout(() => toast.remove(), 350);
             };
 
             toast.querySelector('.rc-toast-close').addEventListener('click', closeToast);
             toast.querySelector('.rc-toast-bar').addEventListener('animationend', closeToast);
         }
 
-        // ==========================================
-        // 🔥 LOGIKA UPLOAD AVATAR KE SUPABASE (BASE64) 🔥
-        // ==========================================
         function fileToBase64(file) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -918,7 +1033,6 @@
                     lang === 'id' ? 'Foto profil berhasil diperbarui!' : 'Profile picture updated!',
                     'success'
                 );
-
             } catch (error) {
                 console.error(error);
                 Swal.close();
@@ -932,9 +1046,6 @@
             }
         }
 
-        // ==========================================
-        // 🔥 LOGIKA HAPUS AVATAR 🔥
-        // ==========================================
         async function deleteAvatar() {
             const lang = localStorage.getItem('lang') || 'id';
             const defaultAvatar = 'https://i.ibb.co/W4LQdgGQ/IMG-1283.png';
@@ -952,8 +1063,8 @@
                 text: lang === 'id' ? 'Foto akan dikembalikan ke logo default RCELLFEST.' : 'Picture will be reset to default RCELLFEST logo.',
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#6c757d',
+                confirmButtonColor: '#dc2626',
+                cancelButtonColor: '#6b7280',
                 confirmButtonText: lang === 'id' ? 'Ya, Hapus!' : 'Yes, Delete!',
                 cancelButtonText: lang === 'id' ? 'Batal' : 'Cancel'
             });
@@ -973,7 +1084,6 @@
                         user.avatar = defaultAvatar;
                         localStorage.setItem('userData', JSON.stringify(user));
                         renderProfile(); 
-
                         showSideAlert(
                             lang === 'id' ? 'Terhapus!' : 'Deleted!',
                             lang === 'id' ? 'Foto profil berhasil dihapus.' : 'Profile picture deleted.',
@@ -1013,21 +1123,15 @@
 
                 const btnDeleteMenu = document.getElementById('btnDeleteAvatarMenu');
                 if(btnDeleteMenu) {
-                    if (currentAvatar === defaultAvatar) {
-                        btnDeleteMenu.style.display = 'none';
-                    } else {
-                        btnDeleteMenu.style.display = 'block';
-                    }
+                    btnDeleteMenu.style.display = (currentAvatar === defaultAvatar) ? 'none' : 'block';
                 }
             }
         }
 
-        // --- CEK LOGIN ---
         let user = JSON.parse(localStorage.getItem('userData'));
         let myAllTickets = [];
         if (!user) window.location.href = '/user-login';
 
-        // --- SETUP AWAL ---
         document.addEventListener('DOMContentLoaded', async () => {
             const savedTheme = localStorage.getItem('theme') || 'dark';
             document.documentElement.setAttribute('data-theme', savedTheme);
@@ -1037,7 +1141,6 @@
             updateLanguage(savedLang);
 
             renderProfile();
-            
             await loadTickets();
             await fetchLatestProfile(); 
             
@@ -1046,9 +1149,7 @@
 
             const loader = document.getElementById('aesthetic-preloader');
             if (loader) {
-                setTimeout(() => {
-                    loader.classList.add('hide-preloader');
-                }, 500); 
+                setTimeout(() => { loader.classList.add('hide-preloader'); }, 350); 
             }
         });
 
@@ -1068,20 +1169,18 @@
             }
 
             const startTime = Date.now();
-            
             try {
                 const response = await fetch('/api/ping?t=' + startTime, { method: 'GET' });
-                
                 if (response.ok) {
                     const pingTime = Date.now() - startTime;
                     if (pingTime < 100) { 
-                        speedText.innerText = `Sinyal: Kuat (${pingTime}ms)`;
+                        speedText.innerText = `Kuat (${pingTime}ms)`;
                         dot.className = 'signal-dot dot-kuat';
                     } else if (pingTime < 250) {
-                        speedText.innerText = `Sinyal: Sedang (${pingTime}ms)`;
+                        speedText.innerText = `Sedang (${pingTime}ms)`;
                         dot.className = 'signal-dot dot-sedang';
                     } else {
-                        speedText.innerText = `Sinyal: Lemah (${pingTime}ms)`;
+                        speedText.innerText = `Lemah (${pingTime}ms)`;
                         dot.className = 'signal-dot dot-lemah';
                     }
                 }
@@ -1091,18 +1190,10 @@
             }
         }
 
-        const loader = document.getElementById('aesthetic-preloader');
-        if (loader) {
-            setTimeout(() => {
-                loader.classList.add('hide-preloader');
-            }, 500);
-        }
-
-        // --- KAMUS BAHASA ---
         const translations = {
             id: {
                 banner_title: "Pusat Pengaturan Pindah!",
-                banner_desc: "Menu isi Saldo, ubah PIN, ganti Password, hingga riwayat Perangkat Masuk sekarang bisa diakses dengan mengeklik <strong>Foto Profil (Avatar) di pojok kanan atas</strong> <i class='bi bi-arrow-up-right fw-bold text-primary ms-1'></i>",
+                banner_desc: "Menu isi Saldo, ubah PIN, ganti Password, hingga riwayat Perangkat Masuk sekarang bisa diakses dengan mengeklik <strong>Foto Profil (Avatar) di pojok kanan atas</strong>.",
                 page_title: "Dashboard Saya | RCELLFEST",
                 nav_home: "Home", nav_logout: "Keluar",
                 section_assets: "Aset Digital Saya", btn_buy_new: "Beli Baru",
@@ -1134,7 +1225,7 @@
             },
             en: {
                 banner_title: "Settings Center Moved!",
-                banner_desc: "Top Up, PIN, Password, and Login Devices can now be accessed by clicking your <strong>Profile Picture (Avatar) at the top right corner</strong> <i class='bi bi-arrow-up-right fw-bold text-primary ms-1'></i>",
+                banner_desc: "Top Up, PIN, Password, and Login Devices can now be accessed by clicking your <strong>Profile Picture (Avatar) at the top right corner</strong>.",
                 page_title: "My Dashboard | RCELLFEST",
                 nav_home: "Home", nav_logout: "Logout",
                 section_assets: "My Digital Assets", btn_buy_new: "Buy New",
@@ -1197,7 +1288,7 @@
                 const history = await res.json();
                 
                 if (history.length === 0) {
-                    container.innerHTML = `<div class="text-center py-5 text-muted">${t.empty_history}</div>`;
+                    container.innerHTML = `<div class="text-center py-5 text-muted small">${t.empty_history}</div>`;
                     return;
                 }
 
@@ -1220,14 +1311,14 @@
                             <div class="d-flex align-items-center gap-3">
                                 <div class="history-icon ${badgeClass} text-white bg-opacity-75">${icon}</div>
                                 <div>
-                                    <div class="fw-bold">${item.title}</div>
-                                    <div class="small text-muted" style="font-size:0.8rem">${item.id}</div>
-                                    <div class="small text-muted">${dateStr}</div>
+                                    <div class="fw-semibold" style="font-size: 0.92rem;">${item.title}</div>
+                                    <div class="small text-muted" style="font-size:0.78rem">${item.id}</div>
+                                    <div class="small text-muted" style="font-size:0.76rem">${dateStr}</div>
                                 </div>
                             </div>
                             <div class="text-end">
-                                <div class="fw-bold ${amountClass}">${sign} Rp ${item.amount.toLocaleString('id-ID')}</div>
-                                <span class="badge bg-light text-dark border rounded-pill" style="font-size: 0.7rem;">${item.type === 'in' ? 'SUCCESS' : 'PAYMENT'}</span>
+                                <div class="fw-bold ${amountClass}" style="font-size: 0.92rem;">${sign} Rp ${item.amount.toLocaleString('id-ID')}</div>
+                                <span class="badge bg-light text-dark border" style="font-size: 0.68rem;">${item.type === 'in' ? 'SUCCESS' : 'PAYMENT'}</span>
                             </div>
                         </div>
                     `;
@@ -1235,7 +1326,7 @@
                 container.innerHTML = html;
             } catch (err) {
                 console.error(err);
-                container.innerHTML = `<div class="text-center py-5 text-danger">Gagal memuat riwayat.</div>`;
+                container.innerHTML = `<div class="text-center py-5 text-danger small">Gagal memuat riwayat.</div>`;
             }
         }
 
@@ -1407,15 +1498,7 @@
         function updateThemeIcon(theme) {
             const icon = document.getElementById('theme-icon');
             if (!icon) return;
-            if (theme === 'dark') {
-                icon.classList.remove('bi-moon-stars-fill'); 
-                icon.classList.add('bi-sun-fill');
-                icon.style.color = "#FFD700";
-            } else {
-                icon.classList.remove('bi-sun-fill'); 
-                icon.classList.add('bi-moon-stars-fill');
-                icon.style.color = "#ffffff";
-            }
+            icon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
         }
 
         function changeLang(lang) {
@@ -1427,7 +1510,6 @@
 
         function updateLanguage(lang) {
             const t = translations[lang];
-            
             const langText = document.getElementById('langText');
             const langFlag = document.getElementById('langFlag');
             if (langText) langText.innerText = lang.toUpperCase();
@@ -1463,7 +1545,7 @@
                 myAllTickets = await res.json(); 
                 filterMyTickets('Terdekat');
             } catch (err) { 
-                list.innerHTML = `<div class="col-12 text-center text-danger py-5"><i class="bi bi-exclamation-triangle display-4"></i><p class="mt-2">Gagal load data tiket.</p></div>`;
+                list.innerHTML = `<div class="col-12 text-center text-danger py-5"><i class="bi bi-exclamation-triangle display-5"></i><p class="mt-2 small">Gagal load data tiket.</p></div>`;
             }
         }
 
@@ -1472,15 +1554,14 @@
             const btnClosest = document.getElementById('btn-filter-closest');
             
             if (type === 'All') {
-                btnAll.className = "btn btn-primary btn-sm rounded-pill px-3 fw-bold";
-                btnClosest.className = "btn btn-glass btn-sm rounded-pill px-3 fw-bold";
+                btnAll.className = "btn btn-primary btn-sm px-3 fw-semibold";
+                btnClosest.className = "btn btn-glass btn-sm px-3 fw-semibold";
                 renderMyTickets(myAllTickets); 
             } else if (type === 'Terdekat') {
-                btnAll.className = "btn btn-glass btn-sm rounded-pill px-3 fw-bold";
-                btnClosest.className = "btn btn-primary btn-sm rounded-pill px-3 fw-bold"; 
+                btnAll.className = "btn btn-glass btn-sm px-3 fw-semibold";
+                btnClosest.className = "btn btn-primary btn-sm px-3 fw-semibold"; 
                 
                 const now = new Date(); now.setHours(0,0,0,0);
-                
                 let filtered = myAllTickets.filter(ticket => {
                     if (!ticket.eventId || !ticket.eventId.date) return false;
                     return new Date(ticket.eventId.date) >= now;
@@ -1497,7 +1578,7 @@
             const t = translations[lang];
 
             if(tickets.length === 0) {
-                list.innerHTML = `<div class="col-12 text-center py-5"><i class="bi bi-ticket-perforated display-1 text-muted" style="font-size:3rem;"></i><p class="text-muted mt-3">${t.empty_tickets}</p><a href="/" class="btn btn-outline-primary btn-sm">${t.btn_buy_new}</a></div>`;
+                list.innerHTML = `<div class="col-12 text-center py-5"><i class="bi bi-ticket-perforated display-5 text-muted"></i><p class="text-muted mt-3 small">${t.empty_tickets}</p><a href="/" class="btn btn-outline-primary btn-sm">${t.btn_buy_new}</a></div>`;
                 return;
             }
 
@@ -1505,9 +1586,6 @@
             tickets.forEach((ticket) => {
                 const event = ticket.eventId;
                 if(!event) return;
-    
-                const category = event.category || 'General';
-                const isStreaming = category === 'Streaming' || category.toLowerCase().includes('stream');
                 
                 let dateStr = t.txt_date_tba;
                 if (event.date) {
@@ -1541,71 +1619,62 @@
                     } catch (e) { dateStr = event.date; }
                 }
 
-                const pemesanName = ticket.customerName || user.fullName || user.username;
-                const pemesanPhone = ticket.phone || '-';
-                const metodeBayar = ticket.paymentMethod ? ticket.paymentMethod.toUpperCase() : 'MIDTRANS';
                 const hargaTiket = ticket.price ? ticket.price : (event.price || 0);
                 const tierName = ticket.tierName || 'General';
                 const qty = ticket.quantity || 1;
-
                 const eventImg = event.image || event.poster || event.banner || event.logo || null;
                 const trxId = ticket.orderIdMidtrans || ticket.transactionId || ticket.orderId || ticket.ticketCode.substring(0,8).toUpperCase();
 
                 htmlContent += `
-                    <div class="col-12 col-md-6 col-lg-4 ticket-card-wrapper mb-3"> 
-                        <div class="ticket-horizontal-card shadow-sm" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; display: flex; flex-direction: column; position: relative; overflow: hidden;">
-                            
-                            <!-- 1. Banner Poster Event di Atas (Full-Width) -->
-                            <div style="width: 100%; height: 110px; background: var(--bg-section); border-bottom: 1px solid var(--border-color); overflow: hidden; position: relative;">
+                    <div class="col-12 col-md-6 col-lg-4 ticket-card-wrapper"> 
+                        <div class="ticket-horizontal-card">
+                            <div style="width: 100%; height: 115px; background: var(--bg-section); border-bottom: 1px solid var(--border-color); overflow: hidden; position: relative;">
                                 ${eventImg 
                                     ? `<img src="${eventImg}" alt="Event" style="width: 100%; height: 100%; object-fit: cover;">`
-                                    : `<div class="d-flex align-items-center justify-content-center h-100 text-primary fs-2"><i class="bi bi-ticket-perforated-fill"></i></div>`
+                                    : `<div class="d-flex align-items-center justify-content-center h-100 text-muted fs-2"><i class="bi bi-ticket-perforated"></i></div>`
                                 }
                             </div>
 
-                            <!-- 2. Informasi Utama (Nama Event, Badge & Jenis Tiket) -->
                             <div class="p-3 pb-2">
                                 <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                                    <h5 class="fw-bold mb-0 text-truncate" style="font-size: 1.1rem; color: var(--text-main);" title="${event.name}">${event.name}</h5>
-                                    <span class="badge flex-shrink-0" style="background-color: rgba(16, 185, 129, 0.1); color: #10b981; font-weight: 600; font-size: 0.75rem;">${t.badge_success}</span>
+                                    <h6 class="fw-bold mb-0 text-truncate" style="font-size: 0.98rem; color: var(--text-main);" title="${event.name}">${event.name}</h6>
+                                    <span class="badge flex-shrink-0" style="background-color: rgba(16, 185, 129, 0.12); color: #10b981; font-weight: 600; font-size: 0.7rem;">${t.badge_success}</span>
                                 </div>
                                 <div class="mt-1">
-                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle rounded-pill px-2 py-1" style="font-size: 0.75rem;">
-                                        <i class="bi bi-tag-fill me-1"></i> ${tierName}
+                                    <span class="badge bg-light text-dark border" style="font-size: 0.72rem; font-weight: 600;">
+                                        ${tierName}
                                     </span>
                                 </div>
                             </div>
 
                             <!-- Garis Putus & Bolongan Khas Tiket -->
-                            <div style="position: relative; display: flex; align-items: center; height: 15px;">
-                                <div style="width: 18px; height: 18px; background-color: var(--bg-body); border-radius: 50%; position: absolute; left: -9px; border-right: 1px solid var(--border-color);"></div>
-                                <div style="flex-grow: 1; border-bottom: 2px dashed var(--border-color); margin: 0 15px;"></div>
-                                <div style="width: 18px; height: 18px; background-color: var(--bg-body); border-radius: 50%; position: absolute; right: -9px; border-left: 1px solid var(--border-color);"></div>
+                            <div style="position: relative; display: flex; align-items: center; height: 14px;">
+                                <div style="width: 16px; height: 16px; background-color: var(--bg-body); border-radius: 50%; position: absolute; left: -8px; border-right: 1px solid var(--border-color);"></div>
+                                <div style="flex-grow: 1; border-bottom: 1.5px dashed var(--border-color); margin: 0 14px;"></div>
+                                <div style="width: 16px; height: 16px; background-color: var(--bg-body); border-radius: 50%; position: absolute; right: -8px; border-left: 1px solid var(--border-color);"></div>
                             </div>
 
-                            <!-- 3. Bagian Bawah (OrderID, Harga, Tanggal & Tombol) -->
                             <div class="p-3 pt-2">
-                                <div class="d-flex justify-content-between align-items-center mb-2 text-muted small">
-                                    <span>OrderID <span class="fw-bold" style="color: var(--text-main);">${trxId}</span></span>
+                                <div class="d-flex justify-content-between align-items-center mb-2 text-muted" style="font-size: 0.78rem;">
+                                    <span>OrderID <span class="fw-semibold" style="color: var(--text-main);">${trxId}</span></span>
                                     <span>${qty} Tiket &middot; <span class="fw-bold" style="color: var(--text-main);">Rp ${hargaTiket.toLocaleString('id-ID')}</span></span>
                                 </div>
 
                                 <div class="mb-3">
-                                    <span class="ticket-date fw-medium text-primary small d-block">
+                                    <span class="ticket-date fw-semibold text-primary d-block" style="font-size: 0.8rem;">
                                         <i class="bi bi-calendar-event me-1"></i> ${dateStr}
                                     </span>
                                 </div>
 
                                 <div class="d-flex gap-2">
-                                    <button class="btn btn-info text-white rounded-pill fw-bold py-2 shadow-sm w-100" style="background-color: #009eb5; border: none; font-size: 0.9rem;" onclick="window.location.href='/e-ticket?id=${ticket.ticketCode}'">
+                                    <button class="btn btn-primary-neon w-100 py-2" style="font-size: 0.82rem;" onclick="window.location.href='/e-ticket?id=${ticket.ticketCode}'">
                                         ${t.btn_open_ticket}
                                     </button>
-                                    <button class="btn btn-outline-primary rounded-pill fw-bold py-2 shadow-sm w-100" style="font-size: 0.9rem;" onclick="openTransferModal('${ticket.ticketCode}')">
+                                    <button class="btn btn-glass w-100 py-2" style="font-size: 0.82rem;" onclick="openTransferModal('${ticket.ticketCode}')">
                                         ${t.btn_share_ticket}
                                     </button>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 `;
@@ -1630,7 +1699,7 @@
             let emptyState = document.getElementById('searchEmptyState');
             if (!hasVisible && input !== '') {
                 if (!emptyState) {
-                    document.getElementById('ticketList').insertAdjacentHTML('beforeend', '<div id="searchEmptyState" class="col-12 text-center py-5 text-muted"><i class="bi bi-search display-4"></i><p class="mt-3">Tiket tidak ditemukan.</p></div>');
+                    document.getElementById('ticketList').insertAdjacentHTML('beforeend', '<div id="searchEmptyState" class="col-12 text-center py-5 text-muted small"><i class="bi bi-search fs-3 d-block mb-2"></i>Tiket tidak ditemukan.</div>');
                 } else {
                     emptyState.style.display = 'block';
                 }
@@ -1662,9 +1731,9 @@
                 title: lang === 'id' ? 'Masukkan PIN' : 'Enter PIN',
                 html: `
                     <p class="text-muted small mb-3">Kirim tiket ke: <br><b class="text-primary">${receiverEmail}</b></p>
-                    <input id="swal-transfer-pin" type="password" class="form-control text-center fw-bold fs-4" maxlength="6" inputmode="numeric" style="letter-spacing: 15px;">
+                    <input id="swal-transfer-pin" type="password" class="form-control text-center fw-bold fs-4" maxlength="6" inputmode="numeric" style="letter-spacing: 12px;">
                 `,
-                showCancelButton: true, confirmButtonColor: '#0049CC',
+                showCancelButton: true, confirmButtonColor: '#1d4ed8',
                 confirmButtonText: lang === 'id' ? 'Kirim Tiket' : 'Send Ticket',
                 cancelButtonText: lang === 'id' ? 'Batal' : 'Cancel',
                 didOpen: () => { document.getElementById('swal-transfer-pin').focus(); },
@@ -1812,7 +1881,6 @@
             const t = translations[lang];
 
             Swal.fire({ title: t.toast_pdf_gen, didOpen: () => Swal.showLoading()});
-
             const currentScroll = window.scrollY; window.scrollTo(0, 0);
 
             const element = document.createElement('div');
@@ -1840,30 +1908,30 @@
 
             element.innerHTML = `
                 <div id="pdf-print-area" style="padding: 30px; background-color: #ffffff; border: 1px solid #ddd;">
-                    <div style="border-bottom: 2px solid #0049CC; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-                        <h2 style="margin:0; color: #0049CC; font-weight: 800;">RCELLFEST</h2>
-                        <span style="background: #0049CC; color: white; padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: bold;">${labelType}</span>
+                    <div style="border-bottom: 2px solid #1d4ed8; padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="margin:0; color: #1d4ed8; font-weight: 800;">RCELLFEST</h2>
+                        <span style="background: #1d4ed8; color: white; padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: bold;">${labelType}</span>
                     </div>
                     
                     <div style="text-align: center; margin-bottom: 20px;">
                         <h1 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: bold; color: #000;">${data.eventName}</h1>
-                        <span style="display:inline-block; background: #ff9800; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-top: 8px; letter-spacing: 1px; text-transform: uppercase;">
+                        <span style="display:inline-block; background: #111827; color: #ffffff; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-top: 8px; letter-spacing: 1px; text-transform: uppercase;">
                             ${data.tierName} </span>
                         <p style="margin: 8px 0 0 0; color: #555; font-size: 14px;">${data.date} | ${data.location}</p>
-                        <div style="margin-top: 12px; background: #e8f5e9; border: 1px dashed #28a745; padding: 8px 15px; border-radius: 6px; display: inline-block;">
-                            <p style="margin:0; font-size: 10px; color:#155724; font-weight:bold;">MASA BERLAKU TIKET:</p>
-                            <p style="margin:2px 0 0 0; font-size: 13px; color:#155724; font-weight:bold;">${data.date}</p>
+                        <div style="margin-top: 12px; background: #f0fdf4; border: 1px dashed #16a34a; padding: 8px 15px; border-radius: 6px; display: inline-block;">
+                            <p style="margin:0; font-size: 10px; color:#15803d; font-weight:bold;">MASA BERLAKU TIKET:</p>
+                            <p style="margin:2px 0 0 0; font-size: 13px; color:#15803d; font-weight:bold;">${data.date}</p>
                         </div>
                     </div>
 
-                    <div style="display: flex; justify-content: space-between; background: #f0f7ff; border: 1px solid #cce5ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: left;">
+                    <div style="display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: left;">
                         <div style="width: 30%;">
                             <p style="margin:0; font-size: 10px; color:#555; font-weight:bold;">NAMA PEMESAN</p>
                             <p style="margin:2px 0 0 0; font-size: 13px; color:#000; font-weight:bold;">${data.buyerName}</p>
                         </div>
                         <div style="width: 20%;">
                             <p style="margin:0; font-size: 10px; color:#555; font-weight:bold;">JUMLAH</p>
-                            <p style="margin:2px 0 0 0; font-size: 13px; color:#ff0000; font-weight:bold;">${data.quantity || 1} TIKET</p>
+                            <p style="margin:2px 0 0 0; font-size: 13px; color:#1d4ed8; font-weight:bold;">${data.quantity || 1} TIKET</p>
                         </div>
                         <div style="width: 25%;">
                             <p style="margin:0; font-size: 10px; color:#555; font-weight:bold;">WHATSAPP</p>
@@ -1901,7 +1969,6 @@
                 const cleanBuyer = data.buyerName.replace(/[^a-zA-Z0-9]/g, "_");
                 const cleanEvent = data.eventName.replace(/[^a-zA-Z0-9]/g, "_");
                 const cleanTier = data.tierName.replace(/[^a-zA-Z0-9]/g, "");
-                
                 const customFileName = `Tiket_${cleanBuyer}_${cleanEvent}_${cleanTier}.pdf`;
 
                 const opt = { 
@@ -1962,9 +2029,6 @@
             }
         }
 
-        // ==========================================
-        // 🔥 DETEKSI SCROLL & AUTO-PINDAH TAB AKTIF (SCROLL SPY)
-        // ==========================================
         let lastScrollTop = 0;
         const mobileNav = document.querySelector('.mobile-bottom-nav');
         const navTicket = document.getElementById('bottomNavTicket');
@@ -1973,9 +2037,7 @@
 
         function updateBottomNavActive() {
             if (!navTicket || !navProfile || !ticketSection) return;
-
             const rect = ticketSection.getBoundingClientRect();
-
             if (rect.top <= window.innerHeight * 0.45) {
                 navTicket.classList.add('active');
                 navProfile.classList.remove('active');
@@ -1989,7 +2051,6 @@
 
         window.addEventListener('scroll', () => {
             if (!mobileNav) return;
-
             updateBottomNavActive();
 
             const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
@@ -2000,7 +2061,6 @@
             } else if (currentScroll < lastScrollTop) {
                 mobileNav.classList.remove('shrink');
             }
-
             lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
         }, { passive: true });
     </script>
