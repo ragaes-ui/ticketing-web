@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title data-i18n="page_title_index">Beranda | RCELLFEST</title>
-    <!-- 👇 PENGATURAN PWA & KHUSUS APPLE iOS 👇 -->
+    <!-- PENGATURAN PWA & KHUSUS APPLE iOS -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#1d4ed8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RCELLFEST">
@@ -31,17 +31,17 @@
                 if (data.isActive && !isAdmin) {
                     document.documentElement.innerHTML = `
                     <head>
-                        <title>Maintenance</title>
+                        <title>Maintenance | RCELLFEST</title>
                         <meta name="viewport" content="width=device-width, initial-scale=1.0">
                         <style>
-                            body { margin:0; padding:0; font-family:'Inter',sans-serif; background:#0b0f19; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; text-align:center; }
-                            .btn { background:#2563eb; color:white; border:none; padding:12px 28px; border-radius:50px; cursor:pointer; font-weight:600; margin-top:15px; }
+                            body { margin:0; padding:24px; font-family:'Plus Jakarta Sans',sans-serif; background:#111827; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#f9fafb; text-align:center; }
+                            .btn { background:#ffffff; color:#111827; border:none; padding:10px 24px; border-radius:8px; cursor:pointer; font-weight:600; margin-top:16px; }
                         </style>
                     </head>
                     <body>
-                        <h1>🚧 Lagi Didandanin! ✨</h1>
-                        <p style="color:#94a3b8;">Website sedang maintenance rutin. Mohon tunggu sebentar.</p>
-                        <button onclick="location.reload()" class="btn">Refresh Halaman</button>
+                        <h2 style="margin-bottom:8px;">Sedang Dalam Pemeliharaan</h2>
+                        <p style="color:#9ca3af; max-width:400px;">Sistem sedang menjalani pemeliharaan rutin. Silakan muat ulang beberapa saat lagi.</p>
+                        <button onclick="location.reload()" class="btn">Muat Ulang</button>
                     </body>`;
                 }
             } catch (err) {}
@@ -49,7 +49,7 @@
     </script>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
     <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-client-KUNCI_CLIENT_KAKAK_DISINI"></script>
@@ -58,62 +58,62 @@
     
     <style>
         /* =========================================
-           🎨 DESIGN SYSTEM & VARIABLES
+           DESIGN TOKENS (CLEAN EDITORIAL)
            ========================================= */
         :root {
-            --bg-body: #f8fafc;
-            --bg-nav: rgba(255, 255, 255, 0.85);
+            --bg-body: #ffffff;
+            --bg-surface: #f9fafb;
+            --bg-nav: rgba(255, 255, 255, 0.92);
             --bg-card: #ffffff;
-            --bg-input: #ffffff;
-            --bg-section: #f1f5f9;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-            --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.12);
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --primary-light: #eff6ff;
-            --accent: #f97316;
-            --radius-md: 14px;
-            --radius-lg: 20px;
+            --bg-input: #f3f4f6;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --border-strong: #d1d5db;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --primary-soft: #eff6ff;
+            --price-color: #111827;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.08);
         }
 
         [data-theme="dark"] {
-            --bg-body: #0b0f19;
-            --bg-nav: rgba(15, 23, 42, 0.85);
-            --bg-card: #111827;
-            --bg-input: #1e293b;
-            --bg-section: #0f172a;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
-            --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.6);
+            --bg-body: #09090b;
+            --bg-surface: #121215;
+            --bg-nav: rgba(18, 18, 21, 0.92);
+            --bg-card: #121215;
+            --bg-input: #1c1c21;
+            --text-main: #fafafa;
+            --text-secondary: #d4d4d8;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+            --border-strong: #3f3f46;
             --primary: #3b82f6;
             --primary-hover: #2563eb;
-            --primary-light: rgba(59, 130, 246, 0.15);
+            --primary-soft: rgba(59, 130, 246, 0.12);
+            --price-color: #fafafa;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.5);
         }
 
-        * { box-sizing: border-box; }
-
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-body);
             color: var(--text-main);
-            padding-top: 108px;
+            padding-top: 104px;
             overflow-x: hidden;
-            transition: background-color 0.25s ease, color 0.25s ease;
             -webkit-font-smoothing: antialiased;
         }
 
         /* =========================================
-           📢 TOP ANNOUNCEMENT BAR
+           TOP BAR CREATOR
            ========================================= */
         .top-promo-bar {
-            background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 55%, #059669 100%);
+            background-color: #111827;
             position: fixed;
             top: 0;
             left: 0;
@@ -123,46 +123,42 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0 12px;
+            padding: 0 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .top-promo-bar a {
-            color: #ffffff;
+            color: #e5e7eb;
             text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.2px;
+            font-size: 0.78rem;
+            font-weight: 500;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .top-promo-badge {
-            background: rgba(255, 255, 255, 0.95);
-            color: #1d4ed8;
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 2px 10px;
-            border-radius: 50px;
-            transition: transform 0.2s ease;
+        .top-promo-bar a:hover {
+            color: #ffffff;
         }
 
-        .top-promo-bar a:hover .top-promo-badge {
-            transform: translateX(3px);
+        .top-promo-link {
+            color: #60a5fa;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
         /* =========================================
-           🧭 NAVBAR
+           NAVBAR
            ========================================= */
         .navbar {
             background-color: var(--bg-nav) !important;
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
-            height: 72px;
+            height: 68px;
             padding: 0;
             top: 36px !important;
-            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
         .navbar .container {
@@ -178,105 +174,124 @@
             text-decoration: none;
         }
 
-        .rcellfest-gradient-text {
-            font-weight: 900;
-            font-style: italic;
-            font-size: 1.35rem;
+        .brand-wordmark {
+            font-weight: 800;
+            font-size: 1.18rem;
             letter-spacing: -0.5px;
-            background: linear-gradient(90deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-main);
+        }
+
+        .brand-wordmark span {
+            color: var(--primary);
         }
 
         .nav-link {
             font-weight: 500;
-            font-size: 0.92rem;
-            color: var(--text-muted) !important;
-            margin: 0 8px;
-            padding: 8px 14px !important;
-            border-radius: 50px;
-            transition: all 0.2s ease;
+            font-size: 0.88rem;
+            color: var(--text-secondary) !important;
+            margin: 0 6px;
+            padding: 6px 12px !important;
+            border-radius: 8px;
+            transition: color 0.15s ease, background-color 0.15s ease;
         }
 
         .nav-link:hover {
-            color: var(--primary) !important;
-            background: var(--primary-light);
-        }
-
-        .nav-glass-btn {
-            background: var(--bg-card) !important;
-            border: 1px solid var(--border-color) !important;
             color: var(--text-main) !important;
-            transition: all 0.2s ease;
+            background-color: var(--bg-input);
         }
 
-        .nav-glass-btn:hover {
-            border-color: var(--primary) !important;
-            transform: translateY(-1px);
+        .nav-icon-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-icon-btn:hover {
+            background: var(--bg-input);
+            border-color: var(--border-strong);
+            color: var(--text-main);
         }
 
         #theme-icon {
-            color: #0f172a !important;
-            font-size: 0.95rem;
+            color: var(--text-main) !important;
+            font-size: 0.9rem;
         }
 
         [data-theme="dark"] #theme-icon {
-            color: #fbbf24 !important;
+            color: #facc15 !important;
+        }
+
+        /* FLOATING PILL NAVBAR (KHUSUS DESKTOP) */
+        @media (min-width: 992px) {
+            .navbar.fixed-top {
+                width: max-content !important;
+                min-width: 720px;
+                height: auto !important;
+                top: 52px !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                border-radius: 999px !important;
+                padding: 8px 20px !important;
+                box-shadow: var(--shadow-md) !important;
+                border: 1px solid var(--border-color) !important;
+            }
+
+            .navbar.fixed-top .container {
+                gap: 28px;
+                padding: 0 6px;
+            }
+
+            body {
+                padding-top: 128px !important;
+            }
         }
 
         /* =========================================
-           🚀 HERO SECTION
+           HERO / SEARCH + BANNER SECTION
            ========================================= */
-        .hero-section {
-            background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.25), transparent 45%),
-                        radial-gradient(circle at 15% 80%, rgba(139, 92, 246, 0.25), transparent 45%),
-                        linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%) !important;
-            padding: 72px 0 110px 0;
-            position: relative;
-            overflow: hidden;
+        .discover-header {
+            padding: 20px 0 28px 0;
         }
 
-        .hero-title {
+        .discover-title {
             font-weight: 800;
-            line-height: 1.18;
-            letter-spacing: -1px;
-            font-size: 3.1rem;
-            color: #ffffff;
+            font-size: 1.85rem;
+            letter-spacing: -0.7px;
+            line-height: 1.25;
+            color: var(--text-main);
+            margin-bottom: 6px;
         }
 
-        .hero-lead {
-            font-size: 1.08rem;
-            color: rgba(255, 255, 255, 0.82);
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
+        .discover-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
         }
 
         .search-box {
             background: var(--bg-card);
-            padding: 6px 6px 6px 18px;
-            border-radius: 50px;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 5px 6px 5px 14px;
             display: flex;
             align-items: center;
             width: 100%;
-            max-width: 640px;
-            transition: box-shadow 0.25s ease;
+            box-shadow: var(--shadow-xs);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         .search-box:focus-within {
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35), 0 16px 40px rgba(0, 0, 0, 0.25);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
         }
 
         .search-input {
             border: none;
             outline: none;
             flex-grow: 1;
-            padding: 10px 12px;
-            font-size: 0.95rem;
+            padding: 8px 10px;
+            font-size: 0.92rem;
             width: 100%;
             background: transparent;
             color: var(--text-main);
@@ -290,41 +305,44 @@
             background: var(--primary);
             color: #ffffff;
             border: none;
-            padding: 11px 28px;
-            border-radius: 40px;
+            padding: 8px 20px;
+            border-radius: 7px;
             font-weight: 600;
-            font-size: 0.92rem;
-            transition: all 0.2s ease;
+            font-size: 0.88rem;
+            transition: background-color 0.15s ease;
             white-space: nowrap;
         }
 
         .btn-search:hover {
             background: var(--primary-hover);
-            transform: translateY(-1px);
         }
 
         /* =========================================
-           🖼️ HERO SLIDER
+           BANNER SLIDER
            ========================================= */
         .hero-slider-wide {
-            border-radius: var(--radius-lg);
-            background: var(--bg-card);
+            border-radius: 16px;
+            background: var(--bg-surface);
             position: relative;
-            margin-bottom: 48px;
-            box-shadow: var(--shadow-lg);
+            margin-bottom: 36px;
             border: 1px solid var(--border-color);
+            overflow: visible;
+        }
+
+        .hero-slider-wide .carousel-inner {
+            border-radius: 15px;
+            overflow: hidden;
         }
 
         .hero-slider-wide img {
             aspect-ratio: 21/7;
             object-fit: cover;
             width: 100%;
-            border-radius: var(--radius-lg);
         }
 
         .custom-nav-btn {
-            width: 42px;
-            height: 42px;
+            width: 38px;
+            height: 38px;
             background: var(--bg-card);
             border-radius: 50%;
             position: absolute;
@@ -332,26 +350,25 @@
             transform: translateY(-50%);
             z-index: 15;
             border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-md);
+            box-shadow: var(--shadow-sm);
             color: var(--text-main);
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
         }
 
-        .custom-nav-btn.prev-btn { left: -20px; }
-        .custom-nav-btn.next-btn { right: -20px; }
+        .custom-nav-btn.prev-btn { left: -18px; }
+        .custom-nav-btn.next-btn { right: -18px; }
         .custom-nav-btn:hover {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-            transform: translateY(-50%) scale(1.06);
+            background: var(--text-main);
+            color: var(--bg-body);
+            border-color: var(--text-main);
         }
 
         .custom-indicators {
             position: absolute;
-            bottom: -30px;
+            bottom: -24px;
             margin: 0;
             padding: 0;
             display: flex;
@@ -362,198 +379,167 @@
         }
 
         .custom-indicators button {
-            width: 8px !important;
-            height: 8px !important;
-            border-radius: 50px !important;
-            background-color: var(--border-color) !important;
+            width: 6px !important;
+            height: 6px !important;
+            border-radius: 99px !important;
+            background-color: var(--border-strong) !important;
             border: none !important;
             opacity: 1 !important;
-            transition: all 0.3s ease !important;
             margin: 0 !important;
+            transition: width 0.2s ease !important;
         }
 
         .custom-indicators button.active {
-            width: 24px !important;
+            width: 20px !important;
             background-color: var(--primary) !important;
         }
 
         /* =========================================
-           🏷️ CATEGORY PILLS
+           CATEGORY FILTER BAR
            ========================================= */
         .category-bar {
             display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 40px;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 32px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
+        .category-bar::-webkit-scrollbar { display: none; }
+
         .category-item {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             cursor: pointer;
-            padding: 10px 18px;
-            border-radius: 50px;
-            background: var(--bg-card);
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: transparent;
             border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm);
-            transition: all 0.2s ease;
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.15s ease;
         }
 
         .category-item:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border-color: var(--border-strong);
         }
 
         .category-item.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+            background: var(--text-main);
+            border-color: var(--text-main);
+            color: var(--bg-body);
         }
 
-        .icon-circle {
-            width: 30px;
-            height: 30px;
-            background: var(--primary-light);
-            color: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .category-item i {
             font-size: 0.9rem;
-            transition: all 0.2s ease;
-        }
-
-        .category-item.active .icon-circle {
-            background: rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-        }
-
-        .cat-text {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text-main);
-        }
-
-        .category-item.active .cat-text {
-            color: #ffffff;
         }
 
         /* =========================================
-           🎫 EVENT CARDS
+           EVENT CARDS (PRODUCTION STYLE)
            ========================================= */
         .section-heading {
-            font-weight: 800;
-            font-size: 1.35rem;
-            letter-spacing: -0.4px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.3px;
             color: var(--text-main);
         }
 
         .card-event {
             border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
+            border-radius: 12px;
             overflow: hidden;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             background: var(--bg-card);
             height: 100%;
             display: flex;
             flex-direction: column;
             cursor: pointer;
-            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .card-event:hover {
-            transform: translateY(-6px);
+            transform: translateY(-3px);
             box-shadow: var(--shadow-md);
-            border-color: rgba(37, 99, 235, 0.35);
+            border-color: var(--border-strong);
         }
 
         .card-img-wrapper {
-            overflow: hidden;
             position: relative;
-            height: 175px;
-            background-color: var(--bg-section);
+            aspect-ratio: 16/10;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
         }
 
         .card-img-top {
-            height: 100%;
             width: 100%;
+            height: 100%;
             background-size: cover;
             background-position: center;
-            transition: transform 0.4s ease;
-            position: relative;
+            transition: transform 0.35s ease;
         }
 
         .card-event:hover .card-img-top {
-            transform: scale(1.06);
-        }
-
-        .card-img-top::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.55) 100%);
-            pointer-events: none;
+            transform: scale(1.03);
         }
 
         .pinned-badge-img {
             position: absolute;
-            top: 10px;
-            left: 10px;
-            z-index: 3;
-            background: #f59e0b;
-            color: #ffffff;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
+            top: 8px;
+            left: 8px;
+            z-index: 2;
+            background: #111827;
+            color: #fbbf24;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.78rem;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            font-size: 0.75rem;
         }
 
         .category-badge-img {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            z-index: 3;
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(8px);
-            color: #ffffff;
-            font-size: 0.7rem;
-            padding: 4px 10px;
-            border-radius: 50px;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-        }
-
-        .date-float {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            z-index: 3;
-            background: var(--bg-card);
-            color: var(--text-main);
-            padding: 4px 10px;
-            border-radius: 8px;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.94);
+            color: #111827;
+            font-size: 0.68rem;
+            padding: 3px 8px;
+            border-radius: 5px;
             font-weight: 700;
-            font-size: 0.72rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            letter-spacing: 0.2px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
         }
 
         .card-body {
-            padding: 16px;
+            padding: 14px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
             text-align: left;
         }
 
+        .event-date-inline {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
         .event-title {
             font-weight: 700;
-            font-size: 0.98rem;
+            font-size: 0.94rem;
             margin-bottom: 6px;
             line-height: 1.4;
             color: var(--text-main);
@@ -561,45 +547,46 @@
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            min-height: 2.75rem;
+            min-height: 2.6rem;
         }
 
         .event-venue {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
         }
 
-        .card-divider {
-            border-top: 1px dashed var(--border-color);
-            margin: auto 0 12px 0;
-            padding-top: 12px;
+        .card-footer-meta {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
         }
 
         .price-val {
-            font-size: 1.02rem;
+            font-size: 0.96rem;
             font-weight: 800;
-            color: var(--accent);
-            margin-bottom: 10px;
+            color: var(--price-color);
+            margin-bottom: 8px;
         }
 
         .btn-outline-book {
-            border: 1px solid var(--primary);
-            color: var(--primary);
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
             font-weight: 600;
-            padding: 8px 12px;
-            border-radius: 10px;
-            background: var(--primary-light);
+            padding: 7px 12px;
+            border-radius: 7px;
+            background: var(--bg-surface);
             width: 100%;
-            font-size: 0.84rem;
-            transition: all 0.2s ease;
+            font-size: 0.8rem;
+            transition: all 0.15s ease;
         }
 
         .btn-outline-book:hover:not(:disabled) {
             background: var(--primary);
+            border-color: var(--primary);
             color: #ffffff;
         }
 
@@ -607,37 +594,37 @@
         .btn-outline-book:disabled {
             border-color: var(--border-color);
             color: var(--text-muted);
-            background: var(--bg-section);
+            background: var(--bg-surface);
+            opacity: 0.7;
             cursor: not-allowed;
         }
 
         /* =========================================
-           🤝 PARTNER SECTION
+           PARTNER SECTION
            ========================================= */
         .partner-section {
-            background-color: var(--bg-card);
+            background-color: var(--bg-surface);
             border-top: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-            padding: 44px 0;
-            margin-top: 72px;
+            padding: 36px 0;
+            margin-top: 64px;
             overflow: hidden;
         }
 
         .partner-title {
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            letter-spacing: 1.5px;
+            letter-spacing: 1px;
             color: var(--text-muted);
             text-transform: uppercase;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
             text-align: center;
         }
 
         .logos-slider {
             white-space: nowrap;
             position: relative;
-            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
         }
 
         .logos-slide-track {
@@ -646,156 +633,143 @@
         }
 
         .logos-slide-track img {
-            height: 30px;
-            margin: 0 36px;
-            filter: grayscale(100%) opacity(0.55);
-            transition: all 0.25s ease;
-            cursor: pointer;
+            height: 26px;
+            margin: 0 32px;
+            filter: grayscale(100%) opacity(0.5);
+            transition: opacity 0.2s ease, filter 0.2s ease;
             vertical-align: middle;
         }
 
         .logos-slide-track img:hover {
             filter: grayscale(0%) opacity(1);
-            transform: scale(1.1);
         }
 
         .logos-slider:hover .logos-slide-track { animation-play-state: paused; }
         @keyframes slide-infinite { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-        [data-theme="dark"] .logos-slide-track img { filter: brightness(0) invert(1) opacity(0.75); }
+        [data-theme="dark"] .logos-slide-track img { filter: brightness(0) invert(1) opacity(0.7); }
 
         /* =========================================
-           🦶 FOOTER
+           FOOTER
            ========================================= */
         .footer-loket {
-            background-color: #0b1120;
-            color: #f8fafc;
-            padding: 60px 0 32px 0;
-            font-size: 0.88rem;
+            background-color: #111827;
+            color: #f9fafb;
+            padding: 52px 0 28px 0;
+            font-size: 0.86rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .footer-head {
             font-weight: 700;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             color: #ffffff;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
         .footer-link {
             display: block;
-            color: #94a3b8;
+            color: #9ca3af;
             text-decoration: none;
-            margin-bottom: 10px;
-            transition: color 0.2s ease;
+            margin-bottom: 8px;
+            transition: color 0.15s ease;
         }
 
-        .footer-link:hover {
-            color: #ffffff;
-        }
+        .footer-link:hover { color: #ffffff; }
 
         .social-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(255, 255, 255, 0.04);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #cbd5e1;
-            margin-right: 8px;
+            color: #d1d5db;
+            margin-right: 6px;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
         }
 
         .social-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #ffffff;
-            transform: translateY(-2px);
+            background: #ffffff;
+            color: #111827;
         }
 
         /* =========================================
-           🪟 MODAL & TIERS
+           MODAL & TIERS
            ========================================= */
         .modal-header-img {
-            height: 240px;
-            background-color: var(--bg-section);
+            height: 220px;
+            background-color: var(--bg-surface);
             background-size: cover;
             background-position: center;
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            border-radius: 12px 12px 0 0;
             position: relative;
         }
 
-        .modal-header-img::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, transparent 20%, rgba(15, 23, 42, 0.75) 100%);
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-        }
-
         .modal-content {
-            border-radius: var(--radius-lg);
+            border-radius: 14px;
             border: 1px solid var(--border-color);
             background-color: var(--bg-card);
             color: var(--text-main);
-            box-shadow: var(--shadow-lg);
         }
 
-        .modal-price-tag { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
-        .modal-desc-text { color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; white-space: pre-wrap; }
-        [data-theme="dark"] .bg-light { background-color: #1e293b !important; }
-        [data-theme="dark"] .text-dark { color: #f8fafc !important; }
+        .modal-price-tag { font-size: 1.35rem; font-weight: 800; color: var(--price-color); }
+        .modal-desc-text { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; white-space: pre-wrap; }
+        [data-theme="dark"] .bg-light { background-color: #1c1c21 !important; }
+        [data-theme="dark"] .text-dark { color: #fafafa !important; }
         [data-theme="dark"] .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
 
         .tier-label {
             cursor: pointer;
-            transition: all 0.2s ease;
-            border: 1.5px solid var(--border-color);
+            transition: border-color 0.15s ease;
+            border: 1px solid var(--border-color);
             background-color: var(--bg-card);
         }
 
-        .tier-label:hover { border-color: var(--primary); background: var(--primary-light); }
-        .tier-label input:checked + div { font-weight: 700; }
-        .tier-sold-out { background-color: var(--bg-section); opacity: 0.5; cursor: not-allowed; }
-
+        .tier-label:hover { border-color: var(--primary); }
+        .tier-sold-out { background-color: var(--bg-surface); opacity: 0.5; cursor: not-allowed; }
         .swal2-html-container .form-control { color: var(--text-main); background-color: var(--bg-input); border: 1px solid var(--border-color); }
         .swal2-html-container .form-label { color: var(--text-muted); }
 
         /* =========================================
-           🤖 CHATBOT, SIGNAL & NEWS TOAST
+           CHATBOT, SIGNAL & NEWS TOAST
            ========================================= */
         .btn-chatbot {
             position: fixed;
-            bottom: 28px;
-            right: 28px;
-            width: 56px;
-            height: 56px;
-            background: var(--primary);
+            bottom: 24px;
+            right: 24px;
+            width: 52px;
+            height: 52px;
+            background: #111827;
             color: #ffffff;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
             border-radius: 50%;
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+            box-shadow: var(--shadow-md);
             z-index: 9999;
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s ease;
             cursor: pointer;
+            transition: transform 0.15s ease;
         }
 
-        .btn-chatbot:hover { transform: scale(1.08); }
+        [data-theme="dark"] .btn-chatbot {
+            background: var(--primary);
+        }
+
+        .btn-chatbot:hover { transform: scale(1.05); }
 
         .chat-widget {
             position: fixed;
-            bottom: 96px;
-            right: 28px;
-            width: 360px;
+            bottom: 88px;
+            right: 24px;
+            width: 350px;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
+            border-radius: 14px;
+            box-shadow: var(--shadow-md);
             z-index: 9999;
             display: none;
             flex-direction: column;
@@ -803,93 +777,94 @@
         }
 
         .chat-header {
-            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            background: #111827;
             color: #ffffff;
-            padding: 14px 18px;
-            font-weight: 700;
+            padding: 13px 16px;
+            font-weight: 600;
+            font-size: 0.92rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .chat-body {
-            height: 310px;
+            height: 290px;
             overflow-y: auto;
-            padding: 16px;
-            background: var(--bg-section);
+            padding: 14px;
+            background: var(--bg-surface);
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
 
         .chat-footer {
-            padding: 12px;
+            padding: 10px;
             background: var(--bg-card);
             border-top: 1px solid var(--border-color);
             display: flex;
             gap: 8px;
         }
 
-        .chat-msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 0.88rem; line-height: 1.45; word-wrap: break-word; }
-        .chat-msg.ai { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); align-self: flex-start; border-bottom-left-radius: 4px; }
-        .chat-msg.user { background: var(--primary); color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
-        .typing-indicator { font-size: 0.78rem; color: var(--text-muted); padding: 4px 16px; display: none; font-style: italic; background: var(--bg-section); }
+        .chat-msg { max-width: 82%; padding: 9px 13px; border-radius: 10px; font-size: 0.86rem; line-height: 1.45; word-wrap: break-word; }
+        .chat-msg.ai { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); align-self: flex-start; }
+        .chat-msg.user { background: var(--primary); color: #ffffff; align-self: flex-end; }
+        .typing-indicator { font-size: 0.76rem; color: var(--text-muted); padding: 4px 14px; display: none; background: var(--bg-surface); }
 
         .signal-badge {
             position: fixed;
-            bottom: 36px;
-            right: 98px;
+            bottom: 32px;
+            right: 88px;
             z-index: 9998;
             background: var(--bg-card);
-            color: var(--text-main);
-            border-radius: 50px;
-            padding: 7px 14px;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            padding: 6px 12px;
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
-            box-shadow: var(--shadow-md);
+            box-shadow: var(--shadow-sm);
             border: 1px solid var(--border-color);
         }
 
-        .signal-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-        .dot-kuat { background-color: #10b981; box-shadow: 0 0 8px #10b981; }
+        .signal-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+        .dot-kuat { background-color: #10b981; }
 
         .news-toast {
             position: fixed;
-            top: 118px;
+            top: 112px;
             left: 50%;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 14px 18px;
-            box-shadow: var(--shadow-lg);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow-md);
             z-index: 9998;
             width: 90%;
             max-width: 360px;
             display: flex;
             align-items: flex-start;
-            gap: 14px;
+            gap: 12px;
             overflow: hidden;
             opacity: 0;
             visibility: hidden;
             transform: translate(-50%, -150%);
-            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.35s ease;
         }
 
         .news-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-        .news-progress-bar { position: absolute; bottom: 0; left: 0; height: 3px; background: var(--primary); width: 100%; }
+        .news-progress-bar { position: absolute; bottom: 0; left: 0; height: 2px; background: var(--primary); width: 100%; }
         .news-toast.show .news-progress-bar { animation: shrinkBar 10s linear forwards; }
         @keyframes shrinkBar { 0% { width: 100%; } 100% { width: 0%; } }
-        .news-icon { font-size: 1.35rem; color: var(--primary); }
-        .news-content h6 { font-size: 0.7rem; color: var(--text-muted); margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
-        .news-content a { color: var(--text-main); font-weight: 600; font-size: 0.88rem; text-decoration: none; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .news-icon { font-size: 1.2rem; color: var(--primary); }
+        .news-content h6 { font-size: 0.68rem; color: var(--text-muted); margin: 0 0 3px 0; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+        .news-content a { color: var(--text-main); font-weight: 600; font-size: 0.85rem; text-decoration: none; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .news-content a:hover { color: var(--primary); }
-        .close-news { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.15rem; padding: 0; margin-left: auto; }
+        .close-news { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.1rem; padding: 0; margin-left: auto; }
 
         /* =========================================
-           ⏳ PRELOADER
+           PRELOADER
            ========================================= */
         #aesthetic-preloader {
             position: fixed;
@@ -900,149 +875,101 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
         }
 
         .preloader-brand {
-            font-size: 2rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            background: linear-gradient(90deg, #f97316, #ec4899, #8b5cf6);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 18px;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            margin-bottom: 14px;
         }
 
         .preloader-ring {
-            width: 42px;
-            height: 42px;
-            border: 3px solid var(--border-color);
+            width: 32px;
+            height: 32px;
+            border: 2.5px solid var(--border-color);
             border-top-color: var(--primary);
             border-radius: 50%;
-            animation: spin-smooth 0.85s linear infinite;
+            animation: spin-smooth 0.75s linear infinite;
         }
 
         @keyframes spin-smooth { to { transform: rotate(360deg); } }
         .hide-preloader { opacity: 0; visibility: hidden; }
 
         /* =========================================
-           📱 MOBILE BOTTOM NAV & RESPONSIVE
+           MOBILE BOTTOM NAV & RESPONSIVE
            ========================================= */
         .mobile-bottom-nav {
             display: none;
             position: fixed;
-            bottom: 20px;
+            bottom: 16px;
             left: 50%;
             transform: translateX(-50%);
-            width: 90%;
-            max-width: 390px;
+            width: 92%;
+            max-width: 380px;
             background: var(--bg-nav);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-lg);
-            border-radius: 50px;
-            padding: 6px 10px;
+            box-shadow: var(--shadow-md);
+            border-radius: 999px;
+            padding: 6px 8px;
             z-index: 9999;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
         .mobile-bottom-nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: space-between; align-items: center; width: 100%; }
-        .mobile-bottom-nav a { text-decoration: none; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px; border-radius: 50px; font-size: 1.2rem; transition: all 0.25s ease; }
-        .mobile-bottom-nav a.active { background-color: var(--primary); color: #ffffff; padding: 9px 18px; }
-        .mobile-bottom-nav a .nav-text { display: none; font-size: 0.82rem; font-weight: 600; }
+        .mobile-bottom-nav a { text-decoration: none; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 1.15rem; transition: all 0.2s ease; }
+        .mobile-bottom-nav a.active { background-color: var(--text-main); color: var(--bg-body); padding: 8px 16px; }
+        .mobile-bottom-nav a .nav-text { display: none; font-size: 0.8rem; font-weight: 600; }
         .mobile-bottom-nav a.active .nav-text { display: block; }
 
-        .mobile-bottom-nav.shrink { width: 65%; max-width: 240px; padding: 5px 8px; bottom: 14px; }
-        .mobile-bottom-nav.shrink a { padding: 7px 10px; font-size: 1.1rem; }
+        .mobile-bottom-nav.shrink { width: 64%; max-width: 230px; padding: 5px 8px; bottom: 12px; }
+        .mobile-bottom-nav.shrink a { padding: 7px 10px; font-size: 1.05rem; }
         .mobile-bottom-nav.shrink a.active .nav-text { display: none; }
 
         @media (max-width: 768px) {
-            .hero-section { padding: 48px 0 85px 0; }
-            .hero-title { font-size: 1.95rem; }
-            .hero-lead { font-size: 0.92rem; }
+            .discover-title { font-size: 1.45rem; }
             .hero-slider-wide img { aspect-ratio: 16/9; }
             .custom-nav-btn { display: none; }
-            .category-bar { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
-            .category-bar::-webkit-scrollbar { display: none; }
-            .category-item { flex: 0 0 auto; padding: 8px 14px; }
             .mobile-bottom-nav { display: block; }
-            body { padding-bottom: 96px !important; }
+            body { padding-bottom: 92px !important; }
             .signal-badge, .btn-chatbot, .chat-widget { display: none !important; }
         }
 
         @media (max-width: 576px) {
-            .rcellfest-gradient-text { font-size: 1.1rem; }
+            .brand-wordmark { font-size: 1rem; }
             .navbar #langText { display: none !important; }
-            .navbar #btnLang { padding: 0 10px !important; height: 34px !important; }
+            .navbar #btnLang { padding: 0 8px !important; height: 34px !important; }
             .navbar #theme-btn { width: 34px !important; height: 34px !important; }
         }
-        /* ==========================================
-   ✨ NAVBAR FLOATING PILL (KHUSUS DESKTOP)
-   ========================================== */
-@media (min-width: 992px) {
-    .navbar.fixed-top {
-        width: max-content !important;
-        min-width: 680px;
-        height: auto !important;
-        top: 56px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        border-radius: 50px !important;
-        padding: 10px 28px !important;
-        box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12) !important;
-        background-color: var(--bg-nav) !important;
-        backdrop-filter: blur(18px) !important;
-        -webkit-backdrop-filter: blur(18px) !important;
-        border: 1px solid var(--border-color) !important;
-        transition: all 0.3s ease;
-    }
-
-    .navbar.fixed-top .container {
-        gap: 24px;
-    }
-
-    /* Sesuaikan jarak body & hero agar konten tidak tertutup pill navbar */
-    body {
-        padding-top: 36px !important;
-    }
-
-    .hero-section {
-        padding-top: 140px !important;
-    }
-
-    [data-theme="dark"] .navbar.fixed-top {
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45) !important;
-        border-color: rgba(255, 255, 255, 0.12) !important;
-    }
-}
     </style>
 </head>
 <body>
 
-    <!-- 👇 PRELOADER AESTHETIC 👇 -->
+    <!-- PRELOADER -->
     <div id="aesthetic-preloader">
         <div class="preloader-brand">RCELLFEST</div>
         <div class="preloader-ring"></div>
-        <div class="text-muted small fw-semibold mt-3" style="letter-spacing: 1px;">MEMUAT HALAMAN...</div>
     </div>
 
-    <!-- 👇 BANNER CTA KREATOR DI PALING ATAS 👇 -->
-    <div class="top-promo-bar shadow-sm">
+    <!-- TOP BAR CREATOR -->
+    <div class="top-promo-bar">
         <a href="https://rcm.rcellfest.my.id">
-            <span class="d-none d-md-inline">🎉 Yuk Buat Event Bersama Kami! Kelola dan Jual Tiketmu Sekarang</span>
-            <span class="d-inline d-md-none">🎉 Buat & Jual Tiket Eventmu Sekarang!</span>
-            <span class="top-promo-badge">Coba RCM Gratis <i class="bi bi-arrow-right"></i></span>
+            <span class="d-none d-md-inline">Punya acara sendiri? Kelola dan jual tiketmu dengan mudah di RCM.</span>
+            <span class="d-inline d-md-none">Buat & jual tiket eventmu sekarang</span>
+            <span class="top-promo-link">Mulai Gratis <i class="bi bi-arrow-right"></i></span>
         </a>
     </div>
 
-    <!-- 👇 NAVBAR 👇 -->
+    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand" href="#">
-                <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" alt="Logo RCELLFEST" style="height: 32px; width: 32px; object-fit: contain;">
-                <span class="rcellfest-gradient-text">RCELLFEST Tix</span>
+                <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" alt="Logo RCELLFEST" style="height: 28px; width: 28px; object-fit: contain;">
+                <span class="brand-wordmark">RCELLFEST <span>Tix</span></span>
             </a>
 
             <div class="collapse navbar-collapse justify-content-center d-none d-lg-block">
@@ -1054,25 +981,25 @@
             </div>
             
             <div class="d-flex align-items-center gap-2 flex-nowrap">
-                <button class="btn nav-glass-btn rounded-circle d-flex align-items-center justify-content-center" id="theme-btn" onclick="toggleTheme()" style="width: 38px; height: 38px; padding: 0;">
+                <button class="btn nav-icon-btn rounded-circle d-flex align-items-center justify-content-center" id="theme-btn" onclick="toggleTheme()" style="width: 36px; height: 36px; padding: 0;">
                     <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
                 </button>                
                 
                 <div class="dropdown">
-                    <button class="btn nav-glass-btn rounded-pill d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height: 38px; padding: 0 12px;" id="btnLang">
-                        <img src="https://flagcdn.com/w20/id.png" id="langFlag" style="width: 18px; height: 18px; object-fit: cover; border-radius: 50%;">
+                    <button class="btn nav-icon-btn rounded-pill d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height: 36px; padding: 0 12px;" id="btnLang">
+                        <img src="https://flagcdn.com/w20/id.png" id="langFlag" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;">
                         <span class="fw-semibold small" id="langText">ID</span>
-                        <i class="bi bi-chevron-down small" style="font-size: 0.65rem; color: var(--text-muted);"></i>
+                        <i class="bi bi-chevron-down" style="font-size: 0.65rem; color: var(--text-muted);"></i>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 12px; min-width: 135px;">
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm mt-2" style="border-radius: 10px; min-width: 130px; border: 1px solid var(--border-color);">
                         <li>
-                            <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="javascript:void(0)" onclick="changeLang('id')">
-                                <img src="https://flagcdn.com/w20/id.png" style="width: 18px; height: 18px; object-fit: cover; border-radius: 50%;"> Indonesia
+                            <a class="dropdown-item d-flex align-items-center gap-2 py-2 small" href="javascript:void(0)" onclick="changeLang('id')">
+                                <img src="https://flagcdn.com/w20/id.png" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;"> Indonesia
                             </a>
                         </li>
                         <li>
-                            <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="javascript:void(0)" onclick="changeLang('en')">
-                                <img src="https://flagcdn.com/w20/gb.png" style="width: 18px; height: 18px; object-fit: cover; border-radius: 50%;"> English
+                            <a class="dropdown-item d-flex align-items-center gap-2 py-2 small" href="javascript:void(0)" onclick="changeLang('en')">
+                                <img src="https://flagcdn.com/w20/gb.png" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;"> English
                             </a>
                         </li>
                     </ul>
@@ -1085,99 +1012,102 @@
         </div> 
     </nav>
 
-    <!-- 👇 HERO SECTION 👇 -->
-    <section class="hero-section text-center">
-        <div class="container position-relative z-1">
-            <h1 class="hero-title mb-3" data-i18n="hero_title">Satu sentuhan,<br>Untuk semua solusi event anda.</h1>
-            <p class="hero-lead mb-4" data-i18n="hero_subtitle">Jelajahi ribuan event seru, akun streaming & konser musik, Yuk booking tiket mu Sekarang.</p>
-            
-            <div class="search-box mx-auto position-relative z-3 mt-4">
-                <i class="bi bi-search text-muted"></i>
-                <input type="text" id="searchInput" class="search-input" placeholder="Cari konser, artis, atau lokasi...">
-                <button onclick="searchEvent()" class="btn-search" data-i18n="btn_search">Cari</button>
+    <!-- HEADER PENCARIAN & JUDUL -->
+    <section class="discover-header">
+        <div class="container">
+            <div class="row align-items-end g-3">
+                <div class="col-12 col-lg-7">
+                    <h1 class="discover-title" data-i18n="hero_title">Satu sentuhan, untuk semua solusi event anda.</h1>
+                    <p class="discover-subtitle" data-i18n="hero_subtitle">Jelajahi konser musik, olahraga, workshop, hingga layanan streaming resmi.</p>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <div class="search-box">
+                        <i class="bi bi-search text-muted"></i>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Cari konser, artis, atau lokasi...">
+                        <button onclick="searchEvent()" class="btn-search" data-i18n="btn_search">Cari</button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 👇 HERO SLIDER 👇 -->
-    <div class="container position-relative z-2" style="margin-top: -55px;">
+    <!-- BANNER SLIDER -->
+    <div class="container">
         <div id="heroEventSlider" class="carousel slide hero-slider-wide" data-bs-ride="carousel">
             <div class="carousel-indicators custom-indicators" id="heroSliderIndicators"></div>
             
-            <div class="carousel-inner rounded-4" id="heroSliderContent">
+            <div class="carousel-inner" id="heroSliderContent">
                 <div class="carousel-item active">
-                    <div class="d-flex align-items-center justify-content-center" style="aspect-ratio: 21/7; background: var(--bg-section);">
+                    <div class="d-flex align-items-center justify-content-center" style="aspect-ratio: 21/7; background: var(--bg-surface);">
                         <div class="spinner-border text-primary" role="status"></div>
                     </div>
                 </div>
             </div>
 
             <button class="custom-nav-btn prev-btn" type="button" data-bs-target="#heroEventSlider" data-bs-slide="prev">
-                <i class="bi bi-chevron-left fs-5"></i>
+                <i class="bi bi-chevron-left"></i>
             </button>
             <button class="custom-nav-btn next-btn" type="button" data-bs-target="#heroEventSlider" data-bs-slide="next">
-                <i class="bi bi-chevron-right fs-5"></i>
+                <i class="bi bi-chevron-right"></i>
             </button>
         </div>
     </div>
 
-    <!-- 👇 KATEGORI & DAFTAR EVENT 👇 -->
+    <!-- KATEGORI & DAFTAR EVENT -->
     <div class="container">
         <div class="category-bar">
             <div class="category-item active" id="btn-cat-All" onclick="filterCategory('All')">
-                <div class="icon-circle"><i class="bi bi-grid-fill"></i></div>
-                <div class="cat-text" data-i18n="cat_all">Semua</div>
+                <i class="bi bi-grid"></i>
+                <span data-i18n="cat_all">Semua</span>
             </div>
             <div class="category-item" id="btn-cat-Konser" onclick="filterCategory('Konser')">
-                <div class="icon-circle"><i class="bi bi-music-note-beamed"></i></div>
-                <div class="cat-text" data-i18n="cat_concert">Konser</div>
+                <i class="bi bi-music-note-beamed"></i>
+                <span data-i18n="cat_concert">Konser</span>
             </div>
             <div class="category-item" id="btn-cat-Olahraga" onclick="filterCategory('Olahraga')">
-                <div class="icon-circle"><i class="bi bi-trophy-fill"></i></div>
-                <div class="cat-text" data-i18n="cat_sports">Olahraga</div>
+                <i class="bi bi-trophy"></i>
+                <span data-i18n="cat_sports">Olahraga</span>
             </div>
             <div class="category-item" id="btn-cat-Workshop" onclick="filterCategory('Workshop')">
-                <div class="icon-circle"><i class="bi bi-palette-fill"></i></div>
-                <div class="cat-text" data-i18n="cat_workshop">Workshop</div>
+                <i class="bi bi-easel"></i>
+                <span data-i18n="cat_workshop">Workshop</span>
             </div>
             <div class="category-item" id="btn-cat-Streaming" onclick="filterCategory('Streaming')">
-                <div class="icon-circle"><i class="bi bi-camera-reels"></i></div>
-                <div class="cat-text" data-i18n="cat_streaming">Streaming</div>
+                <i class="bi bi-play-btn"></i>
+                <span data-i18n="cat_streaming">Streaming</span>
             </div>
         </div>
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="section-heading m-0">🔥 <span data-i18n="section_hot">Pilihan Hari Ini</span></h4>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="section-heading m-0" data-i18n="section_hot">Pilihan Hari Ini</h4>
             <a href="javascript:void(0)" class="text-decoration-none fw-semibold small text-primary" onclick="filterCategory('All')">
                 <span data-i18n="link_view_all">Lihat Semua</span> <i class="bi bi-arrow-right"></i>
             </a>
         </div>
 
-        <div class="row g-3 g-md-4" id="event-list">
+        <div class="row g-3" id="event-list">
             <div class="col-12 text-center py-5">
                 <div class="spinner-border text-primary" role="status"></div>
                 <p class="mt-2 text-muted small" data-i18n="loading_text">Memuat event...</p>
             </div>
         </div>
 
-        <!-- 👇 SENSOR INFINITE SCROLL OTOMATIS 👇 -->
+        <!-- SENSOR INFINITE SCROLL OTOMATIS -->
         <div class="col-12 text-center mt-4 mb-4" id="scrollLoadContainer" style="display: none;">
-            <div class="spinner-grow spinner-grow-sm text-primary" role="status"></div>
-            <div class="spinner-grow spinner-grow-sm text-primary mx-1" role="status" style="animation-delay: 0.2s;"></div>
-            <div class="spinner-grow spinner-grow-sm text-primary" role="status" style="animation-delay: 0.4s;"></div>
-            <div class="d-block mt-2 text-muted small fw-semibold" style="letter-spacing: 1.5px;">MEMUAT LAINNYA...</div>
+            <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+            <span class="ms-2 text-muted small fw-semibold">Memuat event lainnya...</span>
         </div>
 
-        <!-- 👇 WADAH EVENT AKAN DATANG 👇 -->
+        <!-- WADAH EVENT AKAN DATANG -->
         <div id="section-coming-soon" style="display: none;">
-            <div class="d-flex justify-content-between align-items-center mb-4 mt-5 pt-4 border-top" style="border-color: var(--border-color) !important;">
-                <h4 class="section-heading m-0"><i class="bi bi-hourglass-split text-primary me-1"></i> Akan Datang</h4>
+            <div class="d-flex justify-content-between align-items-center mb-3 mt-5 pt-4 border-top" style="border-color: var(--border-color) !important;">
+                <h4 class="section-heading m-0">Akan Datang</h4>
             </div>
-            <div class="row g-3 g-md-4" id="event-coming-soon-list"></div>
+            <div class="row g-3" id="event-coming-soon-list"></div>
         </div>
     </div>
 
-    <!-- 👇 PARTNER PEMBAYARAN 👇 -->
+    <!-- PARTNER PEMBAYARAN -->
     <section class="partner-section">
         <div class="container-fluid p-0">
             <p class="partner-title" data-i18n="partner_title">Partner Pembayaran Resmi</p>
@@ -1192,16 +1122,16 @@
         </div>
     </section>
 
-    <!-- 👇 FOOTER 👇 -->
+    <!-- FOOTER -->
     <footer class="footer-loket">
         <div class="container">
             <div class="row g-4">
-                <div class="col-12 col-lg-3 mb-2">
+                <div class="col-12 col-lg-3">
                     <div class="d-flex align-items-center gap-2 mb-3">
-                        <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" alt="Logo" style="height: 28px; width: 28px; object-fit: contain;">
-                        <span class="rcellfest-gradient-text" style="font-size: 1.25rem;">RCELLFEST Tix</span>
+                        <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" alt="Logo" style="height: 26px; width: 26px; object-fit: contain;">
+                        <span class="fw-bold fs-6 text-white">RCELLFEST Tix</span>
                     </div>
-                    <p style="color: #94a3b8; font-size: 0.84rem; line-height: 1.6;">
+                    <p style="color: #9ca3af; font-size: 0.82rem; line-height: 1.6;">
                         Platform pemesanan tiket event, konser musik, workshop, dan layanan streaming digital terpercaya.
                     </p>
                 </div>
@@ -1228,9 +1158,9 @@
                         <a href="https://www.tiktok.com/@ragaganz01" target="_blank" class="social-btn"><i class="bi bi-tiktok"></i></a>
                     </div>
                 </div>
-                <div class="col-12 text-center mt-4 pt-4 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
+                <div class="col-12 text-center mt-4 pt-3 border-top" style="border-color: rgba(255,255,255,0.08) !important;">
                     <small class="text-white-50 d-block mb-1">&copy; 2025-2026 RCELLFEST ID. All rights reserved.</small>
-                    <small class="text-white-50 d-block" style="font-size: 0.75rem;">
+                    <small class="text-white-50 d-block" style="font-size: 0.74rem;">
                         Created by <a href="#" class="text-white text-decoration-none">CV. RCELL NEW ERA</a> (v4.2)
                     </small>
                 </div>
@@ -1238,7 +1168,7 @@
         </div>
     </footer>
 
-    <!-- 👇 MODAL DETAIL EVENT 👇 -->
+    <!-- MODAL DETAIL EVENT -->
     <div class="modal fade" id="eventDetailModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -1248,16 +1178,16 @@
                 </div>
                 <div class="modal-body p-4">
                     <div class="mb-3">
-                        <span class="badge bg-primary rounded-pill mb-2 px-3 py-1" id="modalCategory">General</span>
+                        <span class="badge bg-primary mb-2" id="modalCategory">General</span>
                         <h3 class="fw-bold mb-2" id="modalTitle">Judul Event</h3>
                         <div class="mb-2">
                             <span class="badge bg-light text-dark border">
-                                <i class="bi bi-building-fill text-warning me-1"></i> 
+                                <i class="bi bi-building text-secondary me-1"></i> 
                                 <span id="modalOrganizer">Penyelenggara TBA</span>
                             </span>
                         </div>
                         <div class="text-muted small mt-2">
-                            <i class="bi bi-geo-alt-fill text-danger"></i> <span id="modalVenue" class="fw-semibold text-dark">Lokasi TBA</span> 
+                            <i class="bi bi-geo-alt"></i> <span id="modalVenue" class="fw-semibold text-dark">Lokasi TBA</span> 
                             &bull; <i class="bi bi-calendar-event ms-1"></i> <span id="modalDate">Tanggal</span>
                         </div>
                     </div>
@@ -1270,23 +1200,23 @@
                         <div id="ticketTierSelection" class="d-flex flex-column gap-2"></div>
                     </div>
 
-                    <div class="mt-4 p-3 bg-light rounded-4 d-flex justify-content-between align-items-center">
+                    <div class="mt-4 p-3 bg-light rounded-3 d-flex justify-content-between align-items-center">
                         <div>
                             <small class="text-muted d-block" data-i18n="modal_price_label">Total Harga</small>
                             <div class="modal-price-tag" id="modalPrice">Rp 0</div>
                         </div>
-                        <button id="btnModalBuy" class="btn btn-secondary btn-lg px-4 rounded-pill fw-bold" disabled>Pilih Tiket Dulu</button>
+                        <button id="btnModalBuy" class="btn btn-secondary px-4 py-2 rounded-3 fw-semibold" disabled>Pilih Tiket Dulu</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 🔥 POPUP BERITA BLOGGER 🔥 -->
+    <!-- POPUP BERITA BLOGGER -->
     <div class="news-toast" id="bloggerNewsToast">
-        <i class="bi bi-megaphone-fill news-icon"></i>
+        <i class="bi bi-megaphone news-icon"></i>
         <div class="news-content">
-            <h6>BERITA TERBARU</h6>
+            <h6>Berita Terbaru</h6>
             <a href="#" id="bloggerNewsLink" target="_blank">Memuat berita...</a>
         </div>
         <button class="close-news" onclick="document.getElementById('bloggerNewsToast').classList.remove('show')">
@@ -1295,32 +1225,32 @@
         <div class="news-progress-bar"></div>
     </div>
 
-    <!-- 👇 SIGNAL & CHATBOT 👇 -->
+    <!-- SIGNAL & CHATBOT -->
     <div class="signal-badge" id="floatingPing" title="Ping ke Server Rcellfest">
         <span id="networkDot" class="signal-dot dot-kuat"></span> 
         <span id="networkSpeed">Menghitung...</span>
     </div>
     
-    <button onclick="toggleChat()" class="btn-chatbot" id="btnChatToggle">
-        <i class="bi bi-robot"></i>
+    <button onclick="toggleChat()" class="btn-chatbot" id="btnChatToggle" aria-label="Bantuan">
+        <i class="bi bi-chat-dots"></i>
     </button>
 
     <div class="chat-widget" id="chatWidget">
         <div class="chat-header">
-            <div><i class="bi bi-robot me-2"></i> AI Support</div>
-            <button onclick="toggleChat()" class="btn-close btn-close-white" style="font-size: 0.8rem;"></button>
+            <div><i class="bi bi-headset me-2"></i> Layanan Bantuan</div>
+            <button onclick="toggleChat()" class="btn-close btn-close-white" style="font-size: 0.75rem;"></button>
         </div>
         <div class="chat-body" id="chatBody">
-            <div class="chat-msg ai">Halo! 👋 Saya Asisten AI RCELLFEST. Ada yang ingin kamu tanyakan soal tiket atau event?</div>
+            <div class="chat-msg ai">Halo! Saya Asisten RCELLFEST. Ada yang bisa dibantu terkait tiket atau event?</div>
         </div>
-        <div class="typing-indicator" id="chatTyping">AI sedang mengetik...</div>
+        <div class="typing-indicator" id="chatTyping">Sedang mengetik...</div>
         <div class="chat-footer">
-            <input type="text" id="chatInput" class="form-control rounded-pill" placeholder="Tanya sesuatu..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
-            <button onclick="sendChatMessage()" class="btn btn-primary rounded-circle" style="width: 40px; height: 40px; flex-shrink: 0;"><i class="bi bi-send-fill"></i></button>
+            <input type="text" id="chatInput" class="form-control form-control-sm" placeholder="Tulis pertanyaan..." onkeypress="if(event.key === 'Enter') sendChatMessage()">
+            <button onclick="sendChatMessage()" class="btn btn-primary btn-sm px-3"><i class="bi bi-send"></i></button>
         </div>
     </div>
 
-    <!-- 👇 FLOATING BOTTOM NAVBAR KHUSUS HP 👇 -->
+    <!-- FLOATING BOTTOM NAVBAR KHUSUS HP -->
     <nav class="mobile-bottom-nav">
         <ul>
             <li>
@@ -1359,8 +1289,8 @@
         const translations = {
             id: {
                 page_title_index: "Beranda | RCELLFEST", 
-                nav_explore: "Jelajah", nav_about: "Tentang Kami", nav_guide: "Panduan & Bantuan", nav_login: "Masuk / Daftar", nav_my_ticket: "Profil Saya", nav_logout: "Keluar",
-                hero_title: "Satu sentuhan,<br>Untuk semua solusi event anda.", hero_subtitle: "Jelajahi ribuan event seru, akun streaming & konser musik, Yuk booking tiket mu Sekarang.",
+                nav_explore: "Jelajah", nav_about: "Tentang Kami", nav_guide: "Panduan & Bantuan", nav_login: "Masuk", nav_my_ticket: "Profil Saya", nav_logout: "Keluar",
+                hero_title: "Satu sentuhan, untuk semua solusi event anda.", hero_subtitle: "Jelajahi konser musik, olahraga, workshop, hingga layanan streaming resmi.",
                 search_placeholder: "Cari konser, artis, atau lokasi...", btn_search: "Cari",
                 cat_all: "Semua", cat_concert: "Konser", cat_sports: "Olahraga", cat_workshop: "Workshop", cat_streaming: "Streaming",
                 section_hot: "Pilihan Hari Ini", link_view_all: "Lihat Semua", loading_text: "Memuat event...",
@@ -1370,8 +1300,8 @@
             },
             en: {
                 page_title_index: "Home | RCELLFEST", 
-                nav_explore: "Explore", nav_about: "About Us", nav_guide: "Help & Guide", nav_login: "Login / Register", nav_my_ticket: "My Profiles", nav_logout: "Logout",
-                hero_title: "One touch,<br>For all your event solutions.", hero_subtitle: "Explore thousands of exciting events, streaming accounts & music concerts. Book your ticket Now.",
+                nav_explore: "Explore", nav_about: "About Us", nav_guide: "Help & Guide", nav_login: "Sign In", nav_my_ticket: "My Profile", nav_logout: "Logout",
+                hero_title: "One touch, for all your event solutions.", hero_subtitle: "Explore music concerts, sports, workshops, and official streaming accounts.",
                 search_placeholder: "Search concerts, artists, or venue...", btn_search: "Search",
                 cat_all: "All", cat_concert: "Concerts", cat_sports: "Sports", cat_workshop: "Workshop", cat_streaming: "Streaming",
                 section_hot: "Today's Picks", link_view_all: "View All", loading_text: "Loading events...",
@@ -1402,7 +1332,7 @@
             if(loader) {
                 setTimeout(() => {
                     loader.classList.add('hide-preloader');
-                }, 400); 
+                }, 350); 
             }
         });
 
@@ -1410,7 +1340,6 @@
             const htmlTag = document.documentElement;
             const currentTheme = htmlTag.getAttribute('data-theme');
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
             htmlTag.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
             updateThemeIcon(newTheme);
@@ -1419,11 +1348,7 @@
         function updateThemeIcon(theme) {
             const icon = document.getElementById('theme-icon');
             if (!icon) return;
-            if (theme === 'dark') {
-                icon.className = 'bi bi-sun-fill';
-            } else {
-                icon.className = 'bi bi-moon-stars-fill';
-            }
+            icon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
         }
 
         async function checkServerPing() {
@@ -1433,7 +1358,6 @@
             if (!navigator.onLine) {
                 speedText.innerText = "Offline";
                 dot.style.backgroundColor = '#ef4444';
-                dot.style.boxShadow = '0 0 8px #ef4444';
                 return;
             }
 
@@ -1443,23 +1367,19 @@
                 if (response.ok) {
                     const pingTime = Date.now() - startTime;
                     if (pingTime < 100) { 
-                        speedText.innerText = `Sinyal: Kuat (${pingTime}ms)`;
+                        speedText.innerText = `Kuat (${pingTime}ms)`;
                         dot.style.backgroundColor = '#10b981'; 
-                        dot.style.boxShadow = '0 0 8px #10b981';
                     } else if (pingTime < 250) { 
-                        speedText.innerText = `Sinyal: Sedang (${pingTime}ms)`;
+                        speedText.innerText = `Sedang (${pingTime}ms)`;
                         dot.style.backgroundColor = '#f59e0b'; 
-                        dot.style.boxShadow = '0 0 8px #f59e0b';
                     } else { 
-                        speedText.innerText = `Sinyal: Lemah (${pingTime}ms)`;
+                        speedText.innerText = `Lemah (${pingTime}ms)`;
                         dot.style.backgroundColor = '#ef4444'; 
-                        dot.style.boxShadow = '0 0 8px #ef4444';
                     }
                 }
             } catch (error) {
                 speedText.innerText = "Server Down";
                 dot.style.backgroundColor = '#ef4444';
-                dot.style.boxShadow = '0 0 8px #ef4444';
             }
         }
 
@@ -1468,10 +1388,7 @@
                 const post = data.feed.entry[0];
                 const title = post.title.$t;
                 const waktuPublish = new Date(post.published.$t).getTime();
-                const umurArtikel = Date.now() - waktuPublish;
-                const batasSatuHari = 24 * 60 * 60 * 1000; 
-
-                if (umurArtikel > batasSatuHari) return; 
+                if (Date.now() - waktuPublish > 24 * 60 * 60 * 1000) return; 
                 
                 let link = "#";
                 for (let i = 0; i < post.link.length; i++) {
@@ -1536,11 +1453,11 @@
                 const user = JSON.parse(userRaw);
                 navArea.innerHTML = `
                     <div class="dropdown">
-                        <button class="btn nav-glass-btn dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-2 px-md-3 py-1" type="button" data-bs-toggle="dropdown">
-                            <i class="bi bi-person-circle text-primary fs-5"></i>
+                        <button class="btn nav-icon-btn dropdown-toggle d-flex align-items-center gap-2 rounded-pill px-2 px-md-3 py-1" type="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle text-primary fs-6"></i>
                             <span class="small fw-semibold text-truncate" style="max-width: 75px;">${user.username}</span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 p-2 rounded-3">
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm mt-2 p-2 rounded-3" style="border: 1px solid var(--border-color);">
                             <li><a class="dropdown-item rounded-2 small" href="/dashboard">${t.nav_my_ticket}</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><button class="dropdown-item rounded-2 text-danger small" onclick="logout()">${t.nav_logout}</button></li>
@@ -1642,7 +1559,7 @@
             if (activeEvents.length === 0) {
                 const emptyMsg = lang === 'id' ? 'Tidak ada event untuk kategori ini.' : 'No events found for this category.';
                 const btnMsg = lang === 'id' ? 'Lihat Semua Event' : 'View All Events';
-                container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">${emptyMsg}</p><button onclick="filterCategory('All')" class="btn btn-outline-primary rounded-pill btn-sm px-4">${btnMsg}</button></div>`;
+                container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">${emptyMsg}</p><button onclick="filterCategory('All')" class="btn btn-outline-primary btn-sm px-4">${btnMsg}</button></div>`;
                 if(scrollContainer) {
                     scrollContainer.style.display = 'none';
                     scrollObserver.unobserve(scrollContainer);
@@ -1689,7 +1606,7 @@
             };
 
             if (isInitial) appendData(); 
-            else setTimeout(() => { appendData(); }, 450); 
+            else setTimeout(() => { appendData(); }, 400); 
         }
 
         function buildCard(event, lang, t) {
@@ -1727,10 +1644,10 @@
                 btnAction = 'disabled';
             } 
             else if (event.salesOpenDate && new Date(event.salesOpenDate) > now) {
-                btnText = '<i class="bi bi-clock-history me-1"></i> Akan Hadir';
+                btnText = 'Akan Hadir';
                 btnClass = 'btn-outline-book disabled';
                 btnAction = 'disabled';
-                timerHtml = `<div id="timer-${event._id}" style="font-size: 0.72rem; font-weight: 700; margin-top: 6px; color: var(--primary); text-align: center;">Menghitung...</div>`;
+                timerHtml = `<div id="timer-${event._id}" style="font-size: 0.72rem; font-weight: 600; margin-top: 6px; color: var(--primary); text-align: center;">Menghitung...</div>`;
                 setTimeout(() => { mulaiHitungMundur(event._id, event.salesOpenDate); }, 100);
             }
             else if (isComingSoon) {
@@ -1755,15 +1672,15 @@
                         <div class="card-img-top" style="background-image: url('${imageUrl}');"></div>
                         ${pinBadge}
                         <span class="category-badge-img">${catName}</span>
-                        <div class="date-float"><i class="bi bi-calendar3 me-1 text-primary"></i>${dateStr}</div>
                     </div>
                     <div class="card-body">
+                        <div class="event-date-inline">${dateStr}</div>
                         <h5 class="event-title">${event.name}</h5>
                         <div class="event-venue">
-                            <i class="bi bi-geo-alt-fill text-danger flex-shrink-0"></i>
+                            <i class="bi bi-geo-alt flex-shrink-0"></i>
                             <span class="text-truncate">${locationName}</span>
                         </div>
-                        <div class="card-divider">
+                        <div class="card-footer-meta">
                             <div class="price-val">${hargaLabel}</div>
                             <div id="btn-container-${event._id}">
                                 <button ${btnAction} class="${btnClass}">${btnText}</button>
@@ -1791,7 +1708,7 @@
                         const lang = localStorage.getItem('lang') || 'id';
                         const btnText = lang === 'id' ? 'Beli Tiket' : 'Buy Ticket';
                         wadahTombol.innerHTML = `
-                            <button onclick="event.stopPropagation(); window.location.href='/detail?id=${eventId}'" class="btn-outline-book" style="background-color: var(--primary); color: white;">
+                            <button onclick="event.stopPropagation(); window.location.href='/detail?id=${eventId}'" class="btn-outline-book" style="background-color: var(--primary); border-color: var(--primary); color: white;">
                                 ${btnText}
                             </button>
                         `;
@@ -1844,9 +1761,9 @@
                 indicatorsHtml += `<button type="button" data-bs-target="#heroEventSlider" data-bs-slide-to="${index}" class="${index === 0 ? 'active' : ''}" aria-current="${index === 0 ? 'true' : 'false'}"></button>`;
 
                 html += `
-                    <div class="carousel-item ${index === 0 ? 'active' : ''}" data-bs-interval="4000" style="cursor: pointer;" onclick="window.location.href='${linkDetail}'">
+                    <div class="carousel-item ${index === 0 ? 'active' : ''}" data-bs-interval="4500" style="cursor: pointer;" onclick="window.location.href='${linkDetail}'">
                         <img src="${imageUrl}" class="d-block w-100" alt="${event.name}">
-                        <div class="carousel-caption d-none d-md-block" style="background: linear-gradient(to top, rgba(15,23,42,0.85), transparent); left: 0; right: 0; bottom: 0; padding: 24px 28px; border-radius: 0 0 20px 20px;">
+                        <div class="carousel-caption d-none d-md-block" style="background: linear-gradient(to top, rgba(0,0,0,0.75), transparent); left: 0; right: 0; bottom: 0; padding: 20px 28px;">
                             <h5 class="mb-0 fw-bold text-white text-start">${event.name}</h5>
                         </div>
                     </div>
@@ -1879,7 +1796,7 @@
             
             let safeDescription = event.description || (lang === 'id' ? "Deskripsi lengkap belum tersedia." : "Full description not available yet.");
             if (event.category === 'Streaming') { 
-                safeDescription = lang === 'id' ? "🔒 [PRODUK DIGITAL - AKUN PREMIUM]\n\n✅ Akun Private / Sharing Bergaransi\n✅ Email & Password otomatis muncul setelah pembayaran.\n✅ 100% Aman & Legal." : "🔒 [DIGITAL PRODUCT - PREMIUM ACCOUNT]\n\n✅ Private / Sharing Account w/ Warranty\n✅ Email & Password appear instantly after payment.\n✅ 100% Safe & Legal."; 
+                safeDescription = lang === 'id' ? "[PRODUK DIGITAL - AKUN PREMIUM]\n\n- Akun Private / Sharing Bergaransi\n- Email & Password otomatis muncul setelah pembayaran.\n- 100% Aman & Legal." : "[DIGITAL PRODUCT - PREMIUM ACCOUNT]\n\n- Private / Sharing Account w/ Warranty\n- Email & Password appear instantly after payment.\n- 100% Safe & Legal."; 
             }
             
             const urlRegex = /(https?:\/\/[^\s]+)/g; 
@@ -1898,29 +1815,29 @@
             const isEventSoldOut = event.availableSeats === 0;
 
             if (isComingSoon) {
-                btnBuy.innerText = lang === 'id' ? 'BELUM DIMULAI' : 'COMING SOON'; 
+                btnBuy.innerText = lang === 'id' ? 'Belum Dimulai' : 'Coming Soon'; 
                 btnBuy.disabled = true;
-                btnBuy.className = "btn btn-info btn-lg px-4 rounded-pill fw-bold text-dark"; 
+                btnBuy.className = "btn btn-secondary px-4 py-2 rounded-3 fw-semibold"; 
                 btnBuy.removeAttribute('onclick');
-                tierContainer.innerHTML = `<div class="alert alert-info text-center border-info"><i class="bi bi-clock-fill"></i> Tiket belum dijual / Coming Soon.</div>`;
+                tierContainer.innerHTML = `<div class="alert alert-info text-center mb-0">Tiket belum dijual / Coming Soon.</div>`;
             }
             else if (isFinished) {
-                btnBuy.innerText = lang === 'id' ? 'EVENT SELESAI' : 'ENDED'; 
+                btnBuy.innerText = lang === 'id' ? 'Event Selesai' : 'Ended'; 
                 btnBuy.disabled = true;
-                btnBuy.className = "btn btn-secondary btn-lg px-4 rounded-pill fw-bold"; 
+                btnBuy.className = "btn btn-secondary px-4 py-2 rounded-3 fw-semibold"; 
                 btnBuy.removeAttribute('onclick');
-                tierContainer.innerHTML = `<div class="alert alert-secondary text-center">Event telah selesai.</div>`;
+                tierContainer.innerHTML = `<div class="alert alert-secondary text-center mb-0">Event telah selesai.</div>`;
             } 
             else if (isEventSoldOut) { 
                 btnBuy.innerText = t.btn_sold_out; 
                 btnBuy.disabled = true;
-                btnBuy.className = "btn btn-secondary btn-lg px-4 rounded-pill fw-bold"; 
+                btnBuy.className = "btn btn-secondary px-4 py-2 rounded-3 fw-semibold"; 
                 btnBuy.removeAttribute('onclick'); 
-                tierContainer.innerHTML = `<div class="alert alert-danger text-center">Tiket Habis Terjual.</div>`;
+                tierContainer.innerHTML = `<div class="alert alert-danger text-center mb-0">Tiket Habis Terjual.</div>`;
             } 
             else { 
                 btnBuy.disabled = true; 
-                btnBuy.className = "btn btn-secondary btn-lg px-4 rounded-pill fw-bold";
+                btnBuy.className = "btn btn-secondary px-4 py-2 rounded-3 fw-semibold";
                 btnBuy.innerText = lang === 'id' ? "Pilih Tiket Dulu" : "Select Ticket First";
 
                 if (event.tickets && event.tickets.length > 0) {
@@ -1964,7 +1881,7 @@
             
             const btnBuy = document.getElementById('btnModalBuy');
             btnBuy.disabled = false;
-            btnBuy.className = "btn btn-primary btn-lg px-4 rounded-pill fw-bold shadow";
+            btnBuy.className = "btn btn-primary px-4 py-2 rounded-3 fw-semibold";
             btnBuy.innerText = "Lanjut Pembayaran";
             btnBuy.onclick = function() { detailModal.hide(); buyTicket(eventId, selectedTier); };
         }
@@ -1975,7 +1892,7 @@
             
             const btnBuy = document.getElementById('btnModalBuy');
             btnBuy.disabled = false;
-            btnBuy.className = "btn btn-primary btn-lg px-4 rounded-pill fw-bold shadow";
+            btnBuy.className = "btn btn-primary px-4 py-2 rounded-3 fw-semibold";
             btnBuy.innerText = "Lanjut Pembayaran";
             btnBuy.onclick = function() { 
                 detailModal.hide(); 
@@ -2009,10 +1926,10 @@
                 const data = await res.json();
                 if(data.valid) { 
                     statusEl.className = "text-success fw-bold mb-3 small"; 
-                    statusEl.innerText = `✅ ${data.message}`; 
+                    statusEl.innerText = data.message; 
                 } else { 
                     statusEl.className = "text-danger fw-bold mb-3 small"; 
-                    statusEl.innerText = `❌ ${data.message}`; 
+                    statusEl.innerText = data.message; 
                 }
             } catch(e) { statusEl.innerText = "Error cek promo"; }
         }
@@ -2028,7 +1945,7 @@
                     text: t.alert_login_text, 
                     icon: 'info', 
                     confirmButtonText: 'Login', 
-                    confirmButtonColor: '#2563eb' 
+                    confirmButtonColor: '#1d4ed8' 
                 }).then((r) => { 
                     if(r.isConfirmed) window.location.href = '/user-login'; 
                 }); 
@@ -2042,11 +1959,11 @@
             const maxBuy = selectedTier.availableSeats || 1;
 
             const { value: checkoutData } = await Swal.fire({
-                title: `<i class="bi bi-cart-check-fill text-primary me-2"></i>${lang === 'id' ? 'Detail Pemesan' : 'Buyer Details'}`,
+                title: lang === 'id' ? 'Detail Pemesan' : 'Buyer Details',
                 html: `
                     <div class="text-start px-2">
-                        <div class="alert alert-info py-2 small mb-3">
-                            <i class="bi bi-info-circle-fill me-1"></i> Pastikan nama sesuai untuk keperluan penukaran tiket.
+                        <div class="alert alert-light border py-2 small mb-3">
+                            Pastikan nama sesuai untuk keperluan penukaran tiket.
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-bold text-muted">Jumlah Tiket</label>
@@ -2077,8 +1994,8 @@
                 `,
                 focusConfirm: false, 
                 showCancelButton: true, 
-                confirmButtonText: 'Lanjut Pembayaran <i class="bi bi-arrow-right ms-1"></i>', 
-                confirmButtonColor: '#2563eb', 
+                confirmButtonText: 'Lanjut Pembayaran', 
+                confirmButtonColor: '#1d4ed8', 
                 cancelButtonText: lang === 'id' ? 'Batal' : 'Cancel', 
                 width: '32em',
                 preConfirm: () => {
@@ -2121,7 +2038,7 @@
             const icon = document.querySelector('#btnChatToggle i');
             if (chatWidget.style.display === 'flex') {
                 chatWidget.style.display = 'none';
-                icon.className = 'bi bi-robot';
+                icon.className = 'bi bi-chat-dots';
             } else {
                 chatWidget.style.display = 'flex';
                 icon.className = 'bi bi-x-lg';
