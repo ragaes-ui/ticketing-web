@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Detail Event | RCELLFEST</title>
-    <!-- 👇 PENGATURAN PWA & KHUSUS APPLE iOS 👇 -->
+    <!-- PENGATURAN PWA & KHUSUS APPLE iOS -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#1d4ed8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RCELLFEST">
@@ -23,125 +23,279 @@
         }
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
     <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="SB-Mid-server-bJeyNsEecyuBT4Lm6KC55-zg"></script>
     <link rel="icon" href="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" type="image/png">
 
     <style>
-        /* --- THEME VARIABLES (VERSI PERBAIKAN PREMIUM) --- */
+        /* =========================================
+           DESIGN TOKENS (CLEAN EDITORIAL)
+           ========================================= */
         :root {
-            --bg-body: #f8fafc;
-            --bg-nav: #ffffff;
+            --bg-body: #ffffff;
+            --bg-section: #f9fafb;
+            --bg-nav: rgba(255, 255, 255, 0.92);
             --bg-card: #ffffff;
-            --bg-input: #ffffff;
-            --bg-section: #f1f5f9;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --shadow-color: rgba(15, 23, 42, 0.08);
-            --primary: #2563eb;
+            --bg-input: #f3f4f6;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --border-strong: #d1d5db;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
             --primary-light: #eff6ff;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.08);
         }
 
         [data-theme="dark"] {
-            --bg-body: #121212; 
-            --bg-nav: #1e1e1e;  
-            --bg-card: #1e1e1e;
-            --bg-input: #2d2d2d;
-            --bg-section: #181818;
-            --text-main: #f8f9fa;
+            --bg-body: #09090b;
+            --bg-section: #121215;
+            --bg-nav: rgba(18, 18, 21, 0.92);
+            --bg-card: #121215;
+            --bg-input: #1c1c21;
+            --text-main: #fafafa;
+            --text-secondary: #d4d4d8;
             --text-muted: #a1a1aa;
-            --border-color: #333333; 
-            --shadow-color: rgba(0, 0, 0, 0.4);
-            --primary: #3b82f6; 
-            --primary-light: rgba(59, 130, 246, 0.15);
+            --border-color: #27272a;
+            --border-strong: #3f3f46;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-light: rgba(59, 130, 246, 0.12);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.55);
         }
 
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-main); padding-top: 76px; padding-bottom: 90px; transition: background 0.3s, color 0.3s; -webkit-font-smoothing: antialiased; }
-        
-        .navbar { background-color: var(--bg-nav) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 12px 0; height: 76px; transition: 0.3s; }
-        .navbar-brand { font-weight: 800; color: var(--primary) !important; font-size: 1.4rem; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
-        .nav-link { font-weight: 500; color: var(--text-muted); margin: 0 10px; }
-        .nav-link:hover { color: var(--primary); }
-        [data-theme="dark"] .nav-link { color: #e2e8f0; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            padding-top: 68px;
+            padding-bottom: 96px;
+            -webkit-font-smoothing: antialiased;
+        }
 
-        /* Detail Layout */
-        .event-hero { height: 350px; background-size: cover; background-position: center; border-radius: 24px; position: relative; margin-top: 20px; display: flex; align-items: flex-end; padding: 30px; color: white; box-shadow: 0 10px 30px var(--shadow-color); border: 1px solid var(--border-color); }
-        .event-hero::before { content: ''; position: absolute; top:0; left:0; right:0; bottom:0; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.85) 100%); border-radius: 24px; }
-        .event-hero-content { position: relative; z-index: 2; width: 100%; }
-        
-        .glass-panel { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 25px; box-shadow: 0 10px 25px var(--shadow-color); margin-bottom: 20px; transition: background 0.3s, border 0.3s; }
-        
-        .tier-label { transition: 0.2s; border: 1px solid var(--border-color); background-color: var(--bg-card); display: block; margin-bottom: 12px; border-radius: 16px !important; overflow: hidden; }
-        .tier-label.selected { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 15px var(--primary-light); }
-        .tier-sold-out { opacity: 0.4; pointer-events: none; background-color: var(--bg-section); border-style: dashed; }
+        .content-container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
 
-        /* ========================================= */
-        /* 🔥 3 KOTAK MENU (LINEUP, TIKET, SOSMED) 🔥 */
-        /* ========================================= */
+        /* =========================================
+           NAVBAR & BREADCRUMB
+           ========================================= */
+        .navbar {
+            background-color: var(--bg-nav) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            height: 68px;
+            padding: 0;
+        }
+
+        .navbar .container {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--text-main) !important;
+            font-size: 1.12rem;
+            letter-spacing: -0.4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-brand i {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .navbar-brand:hover i {
+            color: var(--primary);
+            transform: translateX(-2px);
+        }
+
+        .nav-icon-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-icon-btn:hover {
+            background: var(--bg-input);
+            border-color: var(--border-strong);
+        }
+
+        #breadcrumb-container {
+            background-color: var(--bg-section);
+            padding: 11px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breadcrumb {
+            flex-wrap: nowrap !important;
+            align-items: center;
+            margin-bottom: 0;
+        }
+
+        .breadcrumb-item {
+            white-space: nowrap;
+            font-size: 0.82rem;
+        }
+
+        .breadcrumb-item.active {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 340px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* =========================================
+           EVENT HERO BANNER
+           ========================================= */
+        .event-hero {
+            min-height: 330px;
+            background-color: #111827;
+            background-size: cover;
+            background-position: center;
+            border-radius: 14px;
+            position: relative;
+            margin-top: 24px;
+            display: flex;
+            align-items: flex-end;
+            padding: 36px 28px 28px 28px;
+            color: #ffffff;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .event-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.45) 55%, rgba(9, 9, 11, 0.15) 100%);
+        }
+
+        .event-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-cat-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            color: #111827;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.2px;
+            margin-bottom: 12px;
+        }
+
+        #elTitle {
+            font-weight: 800;
+            font-size: 2rem;
+            line-height: 1.25;
+            letter-spacing: -0.6px;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .hero-meta-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.88);
+            font-weight: 500;
+        }
+
+        .hero-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* =========================================
+           3 KOTAK MENU (LINEUP, TIKET, PENYELENGGARA)
+           ========================================= */
         .detail-box-tabs {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 24px;
+            gap: 10px;
+            margin-top: 20px;
             margin-bottom: 20px;
         }
 
         .tab-box-item {
             background-color: var(--bg-card);
-            border: 1.5px solid var(--border-color);
+            border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 16px 12px;
+            padding: 14px 12px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition: all 0.18s ease;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             user-select: none;
-            box-shadow: 0 4px 12px var(--shadow-color);
         }
 
         .tab-box-item:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            background-color: var(--bg-section);
         }
 
         .tab-box-item .box-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
             background-color: var(--bg-section);
             color: var(--text-muted);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.25rem;
-            transition: all 0.25s ease;
+            font-size: 1.1rem;
+            transition: all 0.18s ease;
         }
 
         .tab-box-item .box-title {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 700;
             color: var(--text-main);
             margin: 0;
         }
 
         .tab-box-item .box-subtitle {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: var(--text-muted);
             margin: 0;
         }
 
-        /* Kotak saat aktif dipilih */
         .tab-box-item.active {
-            background-color: var(--primary-light);
-            border-color: var(--primary);
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--primary);
+            box-shadow: var(--shadow-sm);
         }
 
         .tab-box-item.active .box-icon {
@@ -153,10 +307,9 @@
             color: var(--primary);
         }
 
-        /* Panel Konten Per Kotak */
         .detail-tab-panel {
             display: none;
-            animation: fadeSlideUp 0.28s ease forwards;
+            animation: fadeSlideUp 0.22s ease forwards;
         }
 
         .detail-tab-panel.active {
@@ -164,250 +317,266 @@
         }
 
         @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Card Sosial Media Penyelenggara */
+        /* =========================================
+           CONTENT PANELS & TICKET CARDS
+           ========================================= */
+        .glass-panel {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .panel-heading {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-main);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tier-label {
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            display: flex;
+            margin-bottom: 10px;
+            border-radius: 10px !important;
+            padding: 16px !important;
+        }
+
+        .tier-label:last-child {
+            margin-bottom: 0;
+        }
+
+        .tier-label.selected {
+            border-color: var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .tier-sold-out {
+            opacity: 0.55;
+            pointer-events: none;
+            background-color: var(--bg-section);
+        }
+
+        /* QTY SELECTOR */
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-card);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.15s ease;
+        }
+
+        .qty-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .qty-btn:disabled {
+            border-color: var(--border-color);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.45;
+        }
+
+        .qty-input {
+            width: 28px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            pointer-events: none;
+        }
+
+        .btn-trash {
+            background-color: rgba(220, 38, 38, 0.08) !important;
+            border-color: rgba(220, 38, 38, 0.3) !important;
+            color: #dc2626 !important;
+            font-size: 0.85rem;
+        }
+
+        /* LINEUP CARDS */
+        .lineup-card {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            height: 220px;
+            background-color: var(--bg-section);
+            position: relative;
+            width: 100%;
+        }
+
+        .lineup-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .lineup-card:hover .lineup-img {
+            transform: scale(1.04);
+        }
+
+        /* SOSMED PENYELENGGARA */
         .social-link-card {
             display: flex;
             align-items: center;
             gap: 14px;
-            padding: 14px 16px;
+            padding: 12px 16px;
             border-radius: 10px;
             background-color: var(--bg-section);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             text-decoration: none;
             font-weight: 600;
-            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
         }
 
         .social-link-card:hover {
-            border-color: var(--primary);
+            border-color: var(--border-strong);
+            background-color: var(--bg-input);
             color: var(--primary);
-            transform: translateX(4px);
         }
 
-        @media (max-width: 576px) {
-            .detail-box-tabs { gap: 8px; margin-top: 18px; }
-            .tab-box-item { padding: 12px 6px; }
-            .tab-box-item .box-icon { width: 34px; height: 34px; font-size: 1.05rem; }
-            .tab-box-item .box-title { font-size: 0.82rem; }
-            .tab-box-item .box-subtitle { font-size: 0.68rem; }
-        }
-
-        /* 👇 CSS KHUSUS QTY SELECTOR 👇 */
-        .qty-controls { display: flex; align-items: center; gap: 10px; }
-        .qty-btn { 
-            width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--primary); 
-            background: var(--bg-card); color: var(--primary); 
-            display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; font-size: 1.2rem;
-            transition: all 0.2s;
-        }
-        .qty-btn:active { transform: scale(0.9); }
-        .qty-btn:disabled { border-color: var(--border-color); color: var(--text-muted); cursor: not-allowed; opacity: 0.5; }
-        .qty-input { 
-            width: 30px; text-align: center; border: none; background: transparent; font-weight: 800; 
-            color: var(--text-main); font-size: 1.1rem; outline: none; pointer-events: none;
-        }
-        
-        /* Modifikasi untuk Tombol Tong Sampah */
-        .btn-trash {
-            background-color: #fee2e2 !important;
-        }
-        [data-theme="dark"] .btn-trash { background-color: rgba(220, 38, 38, 0.2) !important; }
-
-        /* 👇 CSS FLOATING BAR CHECKOUT 👇 */
+        /* =========================================
+           FLOATING CHECKOUT BAR
+           ========================================= */
         .floating-checkout {
-            position: fixed; bottom: 0; left: 0; width: 100%;
-            background: var(--bg-card); border-top: 1px solid var(--border-color);
-            padding: 15px 20px; box-shadow: 0 -5px 20px var(--shadow-color);
-            z-index: 1000; display: flex; justify-content: space-between; align-items: center;
-            transform: translateY(100%); transition: transform 0.3s ease;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-color);
+            padding: 14px 20px;
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.06);
+            z-index: 1000;
+            transform: translateY(100%);
+            transition: transform 0.25s ease;
         }
-        .floating-checkout.show { transform: translateY(0); }
 
-        /* SweetAlert2 Styling Fix */
-        .swal2-popup { border-radius: 24px !important; border: 1px solid var(--border-color) !important; background: var(--bg-card) !important; color: var(--text-main) !important; }
-        .swal2-title { color: var(--text-main) !important; }
-        .swal2-html-container { color: var(--text-main) !important; } 
-        .swal2-html-container .form-control { color: var(--text-main) !important; background-color: var(--bg-input) !important; border: 1px solid var(--border-color) !important; border-radius: 10px !important; }
-        .swal2-html-container .form-control:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px var(--primary-light) !important; }
+        .floating-checkout.show {
+            transform: translateY(0);
+        }
 
-        /* Efek Denyut untuk Badge Line Up */
-        @keyframes pulse-badge { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); } 70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(255, 193, 7, 0); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); } }
-        .badge-pulse { animation: pulse-badge 2s infinite; }
-        .lineup-card { border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-color); cursor: pointer; height: 220px; background-color: var(--bg-section); position: relative; width: 100%; border-radius: 8px !important;}
-        .lineup-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease, filter 0.4s ease; }
-        
-        @media (max-width: 576px) { .lineup-card { height: 180px; } }
-        @media (hover: hover) { .lineup-img { filter: grayscale(50%); } .lineup-card:hover .lineup-img { filter: grayscale(0%); transform: scale(1.05); } }
-        
-        /* REVISI TAMPILAN PROFESIONAL DETAIL HTML */
-        .navbar { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: 0 2px 10px var(--shadow-color) !important; background-color: var(--bg-nav) !important; }
-        .glass-panel { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background-color: var(--bg-card) !important; border: 1px solid var(--border-color) !important; border-radius: 12px !important; box-shadow: 0 4px 15px var(--shadow-color) !important; }
-        .btn, .form-control, .tier-label { border-radius: 8px !important; }
-        .event-hero, .event-hero::before { border-radius: 12px !important; overflow: hidden; }
-        
+        .btn-checkout-primary {
+            background-color: var(--primary);
+            border: none;
+            color: #ffffff;
+            padding: 11px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-checkout-primary:hover {
+            background-color: var(--primary-hover);
+            color: #ffffff;
+        }
+
+        /* =========================================
+           TOAST & DARK MODE OVERRIDES
+           ========================================= */
         [data-theme="dark"] .text-dark { color: var(--text-main) !important; }
         [data-theme="dark"] .bg-light { background-color: var(--bg-section) !important; color: var(--text-main) !important; border-color: var(--border-color) !important; }
-        [data-theme="dark"] .bg-white { background-color: var(--bg-card) !important; color: var(--text-main) !important; }
         [data-theme="dark"] .text-muted { color: var(--text-muted) !important; }
-        [data-theme="dark"] .event-hero-content { color: #ffffff !important; }
 
-        .event-hero { min-height: 350px; height: auto !important; padding: 50px 20px 25px 20px !important; }
-        @media (max-width: 576px) { #elTitle { font-size: 1.8rem !important; line-height: 1.3 !important; } .event-hero { min-height: 300px; } }
-        
-        .breadcrumb { flex-wrap: nowrap !important; align-items: center; margin-bottom: 0; }
-        .breadcrumb-item { white-space: nowrap; font-size: 0.85rem; }
-        .breadcrumb-item.active { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; display: inline-block; vertical-align: middle; }
-        @media (max-width: 576px) { .breadcrumb-item.active { max-width: 140px; } }
-        
-        .navbar .container, .navbar .container .d-flex { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; }
-        @media (max-width: 576px) {
-            .navbar-brand { font-size: 1.1rem !important; white-space: nowrap; margin-right: auto !important; }
-            .navbar .d-flex a.btn, .navbar .d-flex button.btn-outline-primary { max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 10px !important; padding-right: 10px !important; font-size: 0.8rem !important; }
-            .navbar .d-flex button.rounded-circle { width: 32px !important; height: 32px !important; padding: 0 !important; }
-            .navbar .d-flex button.rounded-circle i { font-size: 0.8rem !important; }
-            .floating-checkout { padding: 12px 15px; }
-            .floating-checkout h4 { font-size: 1.2rem !important; }
-        }
-        /* NOTIFIKASI TOAST KECIL DI ATAS */
+        .swal2-popup { border-radius: 14px !important; border: 1px solid var(--border-color) !important; background: var(--bg-card) !important; color: var(--text-main) !important; }
+        .swal2-title, .swal2-html-container { color: var(--text-main) !important; }
+        .swal2-html-container .form-control, .swal2-input { color: var(--text-main) !important; background-color: var(--bg-input) !important; border: 1px solid var(--border-color) !important; border-radius: 8px !important; }
+
         #toast-notif {
             position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
-            background: #10B981; color: white; padding: 10px 24px; border-radius: 50px;
-            font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-            transition: top 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), background 0.3s; 
+            background: #111827; color: white; padding: 10px 20px; border-radius: 8px;
+            font-size: 0.86rem; font-weight: 600; display: flex; align-items: center; gap: 8px;
+            box-shadow: var(--shadow-md);
+            transition: top 0.35s ease;
             z-index: 9999; width: max-content; max-width: 90%;
         }
-        #toast-notif.show { top: 24px; }
-        /* === TOAST SLIDE DARI SAMPING & PROGRESS BAR BERJALAN === */
-#rc-toast-container {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 99999;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    pointer-events: none;
-    max-width: calc(100vw - 32px);
-}
+        #toast-notif.show { top: 20px; }
 
-.rc-side-toast {
-    pointer-events: auto;
-    position: relative;
-    overflow: hidden;
-    width: 340px;
-    max-width: 100%;
-    background: var(--bg-card, #ffffff);
-    color: var(--text-main, #1e1b18);
-    border: 1px solid var(--border-color, #e5e7eb);
-    border-radius: 14px;
-    padding: 14px 16px 16px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transform: translateX(calc(100% + 32px));
-    opacity: 0;
-    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-}
+        #rc-toast-container {
+            position: fixed; top: 80px; right: 20px; z-index: 99999;
+            display: flex; flex-direction: column; gap: 10px; pointer-events: none; max-width: calc(100vw - 32px);
+        }
 
-.rc-side-toast.show {
-    transform: translateX(0);
-    opacity: 1;
-}
+        .rc-side-toast {
+            pointer-events: auto; position: relative; overflow: hidden; width: 340px; max-width: 100%;
+            background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 13px 15px 15px; box-shadow: var(--shadow-md);
+            display: flex; align-items: center; gap: 12px;
+            transform: translateX(calc(100% + 32px)); opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        .rc-side-toast.show { transform: translateX(0); opacity: 1; }
+        .rc-toast-icon { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 700; }
+        .rc-toast-info .rc-toast-icon { background: rgba(59, 130, 246, 0.14); color: #3b82f6; }
+        .rc-toast-info .rc-toast-bar  { background: #3b82f6; }
+        .rc-toast-cancel .rc-toast-icon { background: rgba(239, 68, 68, 0.14); color: #ef4444; }
+        .rc-toast-cancel .rc-toast-bar  { background: #ef4444; }
+        .rc-toast-warning .rc-toast-icon { background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
+        .rc-toast-warning .rc-toast-bar  { background: #f59e0b; }
+        .rc-toast-body { flex: 1; min-width: 0; }
+        .rc-toast-title { font-size: 0.88rem; font-weight: 700; line-height: 1.25; margin-bottom: 2px; }
+        .rc-toast-msg { font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; word-break: break-word; }
+        .rc-toast-close { background: transparent; border: none; color: var(--text-muted); font-size: 1.2rem; line-height: 1; padding: 2px 4px; cursor: pointer; align-self: flex-start; }
+        .rc-toast-close:hover { color: var(--text-main); }
+        .rc-toast-bar { position: absolute; left: 0; bottom: 0; height: 2.5px; width: 100%; transform-origin: left center; animation: rcToastProgress linear forwards; }
+        .rc-side-toast:hover .rc-toast-bar { animation-play-state: paused; }
+        @keyframes rcToastProgress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
-.rc-toast-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    font-weight: 800;
-}
-
-/* Variasi Warna Ikon & Garis Berjalan */
-.rc-toast-info .rc-toast-icon { background: rgba(59, 130, 246, 0.14); color: #2563eb; }
-.rc-toast-info .rc-toast-bar  { background: #2563eb; }
-
-.rc-toast-cancel .rc-toast-icon { background: rgba(239, 68, 68, 0.14); color: #dc2626; }
-.rc-toast-cancel .rc-toast-bar  { background: #dc2626; }
-
-.rc-toast-warning .rc-toast-icon { background: rgba(245, 158, 11, 0.16); color: #d97706; }
-.rc-toast-warning .rc-toast-bar  { background: #d97706; }
-
-.rc-toast-body {
-    flex: 1;
-    min-width: 0;
-}
-
-.rc-toast-title {
-    font-size: 0.92rem;
-    font-weight: 700;
-    line-height: 1.25;
-    margin-bottom: 2px;
-}
-
-.rc-toast-msg {
-    font-size: 0.82rem;
-    color: var(--text-muted, #64748b);
-    line-height: 1.35;
-    word-break: break-word;
-}
-
-.rc-toast-close {
-    background: transparent;
-    border: none;
-    color: var(--text-muted, #64748b);
-    font-size: 1.25rem;
-    line-height: 1;
-    padding: 2px 4px;
-    cursor: pointer;
-    align-self: flex-start;
-    transition: color 0.15s ease;
-}
-
-.rc-toast-close:hover {
-    color: var(--text-main, #0f172a);
-}
-
-/* Garis Indikator Berjalan di Bawah */
-.rc-toast-bar {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 3.5px;
-    width: 100%;
-    transform-origin: left center;
-    animation: rcToastProgress linear forwards;
-}
-
-.rc-side-toast:hover .rc-toast-bar {
-    animation-play-state: paused;
-}
-
-@keyframes rcToastProgress {
-    from { transform: scaleX(1); }
-    to   { transform: scaleX(0); }
-}
-
-@media (max-width: 480px) {
-    #rc-toast-container {
-        top: 14px;
-        right: 12px;
-        left: 12px;
-    }
-    .rc-side-toast {
-        width: 100%;
-    }
-}
+        @media (max-width: 576px) {
+            .event-hero { min-height: 270px; padding: 24px 18px 20px 18px; margin-top: 16px; }
+            #elTitle { font-size: 1.45rem !important; }
+            .breadcrumb-item.active { max-width: 150px; }
+            .detail-box-tabs { gap: 8px; margin-top: 16px; }
+            .tab-box-item { padding: 11px 6px; }
+            .tab-box-item .box-icon { width: 32px; height: 32px; font-size: 1rem; }
+            .tab-box-item .box-title { font-size: 0.8rem; }
+            .tab-box-item .box-subtitle { font-size: 0.68rem; }
+            .lineup-card { height: 175px; }
+            .navbar-brand { font-size: 1.02rem !important; margin-right: auto !important; }
+            .navbar .d-flex a.btn { max-width: 115px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 10px !important; padding-right: 10px !important; font-size: 0.78rem !important; }
+            .nav-icon-btn { width: 34px; height: 34px; }
+            .floating-checkout { padding: 12px 16px; }
+            .floating-checkout h4 { font-size: 1.15rem !important; }
+            #rc-toast-container { top: 74px; right: 12px; left: 12px; }
+            .rc-side-toast { width: 100%; }
+        }
     </style>
 </head>
 <body>
@@ -417,42 +586,48 @@
         <span id="toast-message">Pilihan tiket dibatalkan!</span>
     </div>
 
+    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand text-decoration-none" href="/">
-                <i class="bi bi-arrow-left me-2"></i> RCELLFEST
+                <i class="bi bi-arrow-left"></i>
+                <span>RCELLFEST <span style="color: var(--primary);">Tix</span></span>
             </a>
             <div class="d-flex align-items-center gap-2">
-                <button onclick="toggleTheme()" class="btn rounded-circle" id="theme-btn" style="width: 40px; height: 40px; border: 1px solid var(--border-color);"><i class="bi bi-moon-stars-fill" id="theme-icon"></i></button>
+                <button onclick="toggleTheme()" class="btn nav-icon-btn rounded-circle" id="theme-btn" aria-label="Ganti Tema">
+                    <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+                </button>
                 <div id="navUserArea"></div>
             </div>
         </div>
     </nav>
 
-    <div id="breadcrumb-container" style="padding: 12px 0; border-bottom: 1px solid var(--border-color);"></div>
+    <!-- BREADCRUMB -->
+    <div id="breadcrumb-container"></div>
 
-    <div class="container mt-5 pt-5 text-center" id="loadingDataContainer">
-        <div class="spinner-border text-primary mt-5" style="width: 3rem; height: 3rem;" role="status"></div>
-        <h4 class="mt-3 fw-bold" style="color: var(--text-muted);">Sedang Memuat Data Event...</h4>
-        <p class="text-white-50 small">Mohon tunggu sebentar ya.</p>
+    <!-- LOADING STATE -->
+    <div class="container mt-5 pt-4 text-center" id="loadingDataContainer">
+        <div class="spinner-border text-primary" style="width: 2.4rem; height: 2.4rem;" role="status"></div>
+        <p class="mt-3 fw-semibold text-muted small">Memuat informasi event...</p>
     </div>
     
-    <div class="container pb-5" id="mainContainer" style="display: none;">
+    <!-- MAIN CONTENT -->
+    <div class="container content-container pb-4" id="mainContainer" style="display: none;">
         <!-- HERO BANNER EVENT -->
         <div class="event-hero" id="eventHero">
             <div class="event-hero-content">
-                <span class="badge bg-primary mb-2 px-3 py-2 rounded-pill" id="elCategory">General</span>
-                <h1 class="fw-bold mb-2 text-white" id="elTitle" style="font-size: 2.5rem; line-height: 1.2;">Memuat Event...</h1>
-                <div class="d-flex flex-wrap gap-3 mt-3 text-light opacity-75 fw-500">
-                    <div><i class="bi bi-calendar-event me-1"></i> <span id="elDate">TBA</span></div>
-                    <div><i class="bi bi-clock-fill text-info me-1"></i> <span id="elTime">TBA</span></div>
-                    <div><i class="bi bi-geo-alt-fill text-danger me-1"></i> <span id="elVenue">TBA</span></div>
-                    <div><i class="bi bi-building-fill text-warning me-1"></i> <span id="elOrganizer">Penyelenggara TBA</span></div>
+                <span class="hero-cat-badge" id="elCategory">General</span>
+                <h1 id="elTitle">Memuat Event...</h1>
+                <div class="hero-meta-grid">
+                    <div class="hero-meta-item"><i class="bi bi-calendar3"></i> <span id="elDate">TBA</span></div>
+                    <div class="hero-meta-item"><i class="bi bi-clock"></i> <span id="elTime">TBA</span></div>
+                    <div class="hero-meta-item"><i class="bi bi-geo-alt"></i> <span id="elVenue">TBA</span></div>
+                    <div class="hero-meta-item"><i class="bi bi-building"></i> <span id="elOrganizer">Penyelenggara TBA</span></div>
                 </div>
             </div>
         </div>
 
-        <!-- 👇 3 KOTAK MENU PEMISAH (LINEUP | TIKET | PENYELENGGARA) 👇 -->
+        <!-- 3 KOTAK MENU PEMISAH (LINEUP | TIKET | PENYELENGGARA) -->
         <div class="detail-box-tabs">
             <!-- Kotak 1: Lineup -->
             <div class="tab-box-item" id="btn-tab-lineup" onclick="switchDetailTab('lineup')">
@@ -466,7 +641,7 @@
             <!-- Kotak 2: Tiket (Default Aktif) -->
             <div class="tab-box-item active" id="btn-tab-tiket" onclick="switchDetailTab('tiket')">
                 <div class="box-icon">
-                    <i class="bi bi-ticket-perforated-fill"></i>
+                    <i class="bi bi-ticket-perforated"></i>
                 </div>
                 <p class="box-title">Tiket</p>
                 <span class="box-subtitle" id="subTabTiket">Pilih Kategori</span>
@@ -475,29 +650,27 @@
             <!-- Kotak 3: Media Sosial Penyelenggara -->
             <div class="tab-box-item" id="btn-tab-sosmed" onclick="switchDetailTab('sosmed')">
                 <div class="box-icon">
-                    <i class="bi bi-share-fill"></i>
+                    <i class="bi bi-share"></i>
                 </div>
                 <p class="box-title">Penyelenggara</p>
                 <span class="box-subtitle">Media Sosial</span>
             </div>
         </div>
 
-        <!-- 👇 KONTEN MASING-MASING KOTAK 👇 -->
-
         <!-- PANEL 1: LINEUP -->
         <div class="detail-tab-panel" id="panel-lineup">
             <div class="glass-panel">
-                <h5 class="fw-bold mb-3 border-bottom pb-2"><i class="bi bi-stars text-warning me-2"></i>EXTRAORDINARY LINE UP</h5>
+                <h6 class="panel-heading"><i class="bi bi-stars text-primary"></i> Daftar Pengisi Acara (Lineup)</h6>
                 <div class="row g-3" id="lineupGrid"></div>
             </div>
         </div>
 
         <!-- PANEL 2: TIKET (DEFAULT AKTIF) -->
         <div class="detail-tab-panel active" id="panel-tiket">
-            <div class="glass-panel" style="padding-bottom: 30px;">
-                <h5 class="fw-bold mb-3 border-bottom pb-2"><i class="bi bi-ticket-detailed-fill text-primary me-2"></i>Pilih Tipe Tiket</h5>
+            <div class="glass-panel">
+                <h6 class="panel-heading"><i class="bi bi-ticket-perforated text-primary"></i> Pilih Kategori Tiket</h6>
                 <div id="ticketTierSelection">
-                    <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+                    <div class="text-center py-4"><div class="spinner-border text-primary spinner-border-sm"></div></div>
                 </div>
             </div>
         </div>
@@ -506,41 +679,42 @@
         <div class="detail-tab-panel" id="panel-sosmed">
             <div class="glass-panel">
                 <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom" style="border-color: var(--border-color) !important;">
-                    <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" id="organizerLogoImg" alt="Logo EO" class="rounded-circle border" style="width: 56px; height: 56px; object-fit: cover; background: var(--bg-section);">
+                    <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" id="organizerLogoImg" alt="Logo EO" class="rounded-circle border" style="width: 52px; height: 52px; object-fit: cover; background: var(--bg-section);">
                     <div>
-                        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px;">Diselenggarakan Oleh</small>
-                        <h5 class="fw-bold mb-0" id="organizerCardName">RCELLFEST</h5>
+                        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 0.5px;">Diselenggarakan Oleh</small>
+                        <h6 class="fw-bold mb-0 mt-1" id="organizerCardName">RCELLFEST</h6>
                     </div>
                 </div>
 
-                <h6 class="fw-bold mb-3"><i class="bi bi-globe2 text-primary me-2"></i>Media Sosial & Kontak Resmi</h6>
+                <div class="fw-semibold small text-muted mb-3">Media Sosial & Kontak Resmi</div>
                 <div id="organizerSocialList" class="d-flex flex-column gap-2"></div>
             </div>
         </div>
 
-        <!-- DESKRIPSI & INFO EVENT (TETAP TAMPIL DI BAWAH AGAR SYARAT & INFO SELALU TERBACA) -->
-        <div class="glass-panel mt-3">
-            <h5 class="fw-bold mb-3 border-bottom pb-2"><i class="bi bi-info-circle-fill text-primary me-2"></i>Deskripsi & Info Event</h5>
-            <p id="elDesc" class="mb-0" style="white-space: pre-wrap; line-height: 1.8; color: var(--text-muted);"></p>
+        <!-- DESKRIPSI & INFO EVENT -->
+        <div class="glass-panel">
+            <h6 class="panel-heading"><i class="bi bi-file-text text-primary"></i> Deskripsi & Informasi Event</h6>
+            <p id="elDesc" class="mb-0" style="white-space: pre-wrap; line-height: 1.75; font-size: 0.92rem; color: var(--text-secondary);"></p>
         </div>
     </div>
 
-    <!-- 👇 FLOATING BAR CHECKOUT (MUNCUL DI BAWAH) 👇 -->
+    <!-- FLOATING BAR CHECKOUT -->
     <div class="floating-checkout" id="floatingCheckout">
-        <div class="container d-flex justify-content-between align-items-center p-0">
+        <div class="container content-container d-flex justify-content-between align-items-center p-0">
             <div>
-                <small class="text-muted d-block fw-bold" id="totalQtyDisplay">0 Tiket Dipilih</small>
-                <h4 class="fw-bold text-primary mb-0" id="totalPriceDisplay">Rp 0</h4>
+                <small class="text-muted d-block fw-semibold" style="font-size: 0.76rem;" id="totalQtyDisplay">0 Tiket Dipilih</small>
+                <h4 class="fw-bold mb-0" style="color: var(--text-main);" id="totalPriceDisplay">Rp 0</h4>
             </div>
-            <button id="btnBuy" class="btn btn-primary btn-lg px-4 rounded-pill fw-bold" onclick="startCheckout()">Beli Sekarang</button>
+            <button id="btnBuy" class="btn btn-checkout-primary" onclick="startCheckout()">Beli Sekarang</button>
         </div>
     </div>
 
+    <!-- ERROR STATE -->
     <div class="container mt-5 pt-5 text-center" id="errorContainer" style="display: none;">
-        <i class="bi bi-emoji-frown display-1 text-muted"></i>
-        <h2 class="mt-3 fw-bold">Event Tidak Ditemukan</h2>
-        <p class="text-muted">Mungkin URL salah atau event sudah dihapus.</p>
-        <a href="/" class="btn btn-primary rounded-pill px-4 mt-3">Kembali ke Beranda</a>
+        <i class="bi bi-exclamation-circle display-4 text-muted"></i>
+        <h4 class="mt-3 fw-bold">Event Tidak Ditemukan</h4>
+        <p class="text-muted small">Tautan event tidak valid atau acara sudah berakhir.</p>
+        <a href="/" class="btn btn-primary rounded-pill px-4 btn-sm mt-2">Kembali ke Beranda</a>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -549,11 +723,8 @@
     <script>
         let currentEvent = null;
         let enteredCodes = {};      
-        let cartQty = {}; // Menyimpan kuantitas setiap tiket { index: qty }
+        let cartQty = {};
 
-        // ==========================================
-        // 🔥 FUNGSI PINDAH KOTAK (LINEUP / TIKET / SOSMED)
-        // ==========================================
         function switchDetailTab(tabName) {
             document.querySelectorAll('.tab-box-item').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.detail-tab-panel').forEach(panel => panel.classList.remove('active'));
@@ -607,9 +778,9 @@
             const navArea = document.getElementById('navUserArea');
             if (userRaw) {
                 const user = JSON.parse(userRaw);
-                navArea.innerHTML = `<a href="/dashboard" class="btn btn-outline-primary rounded-pill px-3 fw-bold btn-sm"><i class="bi bi-person-circle me-1"></i> ${user.username}</a>`;
+                navArea.innerHTML = `<a href="/dashboard" class="btn btn-outline-primary rounded-pill px-3 fw-semibold btn-sm"><i class="bi bi-person-circle me-1"></i> ${user.username}</a>`;
             } else {
-                navArea.innerHTML = `<a href="/user-login" class="btn btn-primary rounded-pill px-4 fw-bold btn-sm">Masuk / Daftar</a>`;
+                navArea.innerHTML = `<a href="/user-login" class="btn btn-primary rounded-pill px-3 fw-semibold btn-sm">Masuk</a>`;
             }
         }
 
@@ -634,7 +805,7 @@
                 
                 const organizerName = currentEvent.organizer || "RCELLFEST";
                 document.getElementById('elTitle').innerText = currentEvent.name;
-                document.getElementById('elOrganizer').innerText = "Creator: " + organizerName;
+                document.getElementById('elOrganizer').innerText = organizerName;
                 document.getElementById('elCategory').innerText = currentEvent.category || "General";
                 
                 const venueElement = document.getElementById('elVenue');
@@ -656,12 +827,12 @@
                 const breadcrumbContainer = document.getElementById('breadcrumb-container');
                 if (breadcrumbContainer && currentEvent) {
                     breadcrumbContainer.innerHTML = `
-                        <div class="container">
-                            <nav aria-label="breadcrumb" style="--bs-breadcrumb-divider: '>';">
-                                <ol class="breadcrumb mb-0" style="font-size: 15px; font-weight: 500;">
+                        <div class="container content-container">
+                            <nav aria-label="breadcrumb" style="--bs-breadcrumb-divider: '/';">
+                                <ol class="breadcrumb mb-0">
                                     <li class="breadcrumb-item"><a href="/" style="color: var(--text-muted); text-decoration: none;">Beranda</a></li>
                                     <li class="breadcrumb-item"><span style="color: var(--text-muted);">Event</span></li>
-                                    <li class="breadcrumb-item active" aria-current="page" style="color: var(--text-main); font-weight: 700;">${currentEvent.name}</li>
+                                    <li class="breadcrumb-item active" aria-current="page" style="color: var(--text-main); font-weight: 600;">${currentEvent.name}</li>
                                 </ol>
                             </nav>
                         </div>
@@ -695,10 +866,8 @@
                 document.getElementById('elDate').innerText = dateStr;
                 document.getElementById('elTime').innerText = timeStr; 
 
-                // 1. Render Tiket
                 renderTickets();
                 
-                // 2. Render Lineup ke dalam Panel Lineup
                 const lineupGrid = document.getElementById('lineupGrid');
                 const subTabLineup = document.getElementById('subTabLineup');
 
@@ -709,12 +878,12 @@
                     currentEvent.lineupImages.forEach(imgUrl => {
                         const safeImgUrl = imgUrl.includes('ibb.co') ? `${imgUrl}?v=${new Date().getTime()}` : imgUrl;
                         htmlLineUp += `
-                        <div class="col-6 col-md-4 mb-2 d-flex justify-content-center">
+                        <div class="col-6 col-md-4 d-flex justify-content-center">
                             <div onclick="previewPoster('${safeImgUrl}')" class="lineup-card">
                                 <img src="${safeImgUrl}" class="lineup-img" alt="Lineup">
-                                <div class="position-absolute bottom-0 start-50 translate-middle-x mb-2" style="pointer-events: none; width: max-content;">
-                                    <span class="badge bg-dark bg-opacity-75 text-white rounded-pill px-2 py-1 badge-pulse" style="font-size: 0.65rem; backdrop-filter: blur(4px); border: 1px solid rgba(255,193,7,0.5);">
-                                        <i class="bi bi-zoom-in text-warning"></i> Zoom
+                                <div class="position-absolute bottom-0 end-0 m-2" style="pointer-events: none;">
+                                    <span class="badge bg-dark bg-opacity-75 text-white px-2 py-1" style="font-size: 0.65rem;">
+                                        <i class="bi bi-arrows-angle-expand"></i>
                                     </span>
                                 </div>
                             </div>
@@ -724,13 +893,12 @@
                 } else {
                     subTabLineup.innerText = `Segera Hadir`;
                     lineupGrid.innerHTML = `
-                        <div class="col-12 text-center py-4 text-muted">
-                            <i class="bi bi-mic-mute display-5 d-block mb-2 opacity-50"></i>
+                        <div class="col-12 text-center py-4 text-muted small">
+                            <i class="bi bi-mic-mute fs-3 d-block mb-2 opacity-50"></i>
                             <p class="mb-0">Daftar lineup belum diumumkan oleh penyelenggara.</p>
                         </div>`;
                 }
 
-                // 3. Render Media Sosial Penyelenggara ke dalam Panel Penyelenggara
                 renderOrganizerSocials(currentEvent, rawDesc);
 
                 document.getElementById('loadingDataContainer').style.display = 'none';
@@ -741,9 +909,6 @@
             }
         }
 
-        // ==========================================
-        // 🔥 RENDER MEDIA SOSIAL & KONTAK PENYELENGGARA
-        // ==========================================
         function renderOrganizerSocials(event, rawDesc) {
             document.getElementById('organizerCardName').innerText = event.organizer || "RCELLFEST";
             if (event.organizerLogo) {
@@ -753,7 +918,6 @@
             const socialContainer = document.getElementById('organizerSocialList');
             const extractedLinks = rawDesc.match(/(https?:\/\/[^\s]+)/g) || [];
 
-            // Cek dari field database maupun link yang tertulis di deskripsi event
             const igUrl = event.instagram || extractedLinks.find(u => u.includes('instagram.com'));
             const tiktokUrl = event.tiktok || extractedLinks.find(u => u.includes('tiktok.com'));
             const waUrl = event.whatsapp 
@@ -768,27 +932,27 @@
 
             const items = [
                 { label: 'Instagram Official', url: igUrl, icon: 'bi-instagram', color: '#E1306C' },
-                { label: 'TikTok Official', url: tiktokUrl, icon: 'bi-tiktok', color: '#00f2fe' },
-                { label: 'WhatsApp Admin / Narahubung', url: waUrl, icon: 'bi-whatsapp', color: '#25D366' },
-                { label: 'YouTube Channel', url: ytUrl, icon: 'bi-youtube', color: '#FF0000' },
-                { label: 'Website / Tautan Resmi', url: webUrl, icon: 'bi-globe2', color: '#3b82f6' }
+                { label: 'TikTok Official', url: tiktokUrl, icon: 'bi-tiktok', color: 'var(--text-main)' },
+                { label: 'WhatsApp Admin / Narahubung', url: waUrl, icon: 'bi-whatsapp', color: '#16a34a' },
+                { label: 'YouTube Channel', url: ytUrl, icon: 'bi-youtube', color: '#dc2626' },
+                { label: 'Website / Tautan Resmi', url: webUrl, icon: 'bi-globe2', color: '#2563eb' }
             ].filter(item => item.url);
 
             if (items.length === 0) {
                 socialContainer.innerHTML = `
-                    <div class="text-center py-4 text-muted">
-                        <i class="bi bi-link-45deg display-5 d-block mb-2 opacity-50"></i>
+                    <div class="text-center py-4 text-muted small">
+                        <i class="bi bi-link-45deg fs-3 d-block mb-2 opacity-50"></i>
                         <p class="mb-0">Penyelenggara belum mencantumkan tautan media sosial.</p>
                     </div>`;
             } else {
                 socialContainer.innerHTML = items.map(item => `
                     <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="social-link-card">
-                        <i class="bi ${item.icon} fs-4" style="color: ${item.color};"></i>
-                        <div>
+                        <i class="bi ${item.icon} fs-5" style="color: ${item.color};"></i>
+                        <div class="min-w-0">
                             <div>${item.label}</div>
                             <small class="text-muted fw-normal d-block text-truncate" style="max-width: 240px;">${item.url}</small>
                         </div>
-                        <i class="bi bi-box-arrow-up-right ms-auto text-muted"></i>
+                        <i class="bi bi-box-arrow-up-right ms-auto text-muted small"></i>
                     </a>
                 `).join('');
             }
@@ -814,16 +978,16 @@
 
             if (now > waktuSelesaiEvent || isFinished) {
                 if (subTabTiket) subTabTiket.innerText = 'Selesai';
-                container.innerHTML = `<div class="alert alert-danger text-center fw-bold border-danger"><i class="bi bi-x-octagon-fill fs-4 d-block mb-2"></i> Event ini telah selesai.</div>`;
+                container.innerHTML = `<div class="alert alert-light border text-center fw-semibold text-danger mb-0"><i class="bi bi-x-circle me-1"></i> Event ini telah selesai.</div>`;
                 return;
             }
 
             if (currentEvent.salesOpenDate && new Date(currentEvent.salesOpenDate) > now) {
                 if (subTabTiket) subTabTiket.innerText = 'Segera Buka';
                 container.innerHTML = `
-                    <div class="alert alert-info text-center border-info shadow-sm" style="background: var(--primary-light);">
-                        <div class="small text-muted fw-bold mb-2"><i class="bi bi-ticket-detailed-fill"></i> PENJUALAN TIKET DIBUKA DALAM:</div>
-                        <div id="timerDetail" class="fw-900 text-primary" style="font-size: 1.8rem; letter-spacing: 2px;">Menghitung...</div>
+                    <div class="alert alert-light border text-center mb-0 py-4">
+                        <div class="small text-muted fw-semibold mb-2">PENJUALAN TIKET DIBUKA DALAM</div>
+                        <div id="timerDetail" class="fw-bold text-primary" style="font-size: 1.65rem; letter-spacing: 1.5px;">Menghitung...</div>
                     </div>`;
                 setTimeout(() => { mulaiHitungMundurDetail(currentEvent.salesOpenDate); }, 100);
                 return;
@@ -831,12 +995,12 @@
 
             if (isComingSoon) {
                 if (subTabTiket) subTabTiket.innerText = 'Coming Soon';
-                container.innerHTML = `<div class="alert alert-info text-center"><i class="bi bi-clock-fill"></i> Tiket belum dijual.</div>`;
+                container.innerHTML = `<div class="alert alert-light border text-center text-muted mb-0"><i class="bi bi-clock me-1"></i> Tiket belum mulai dijual.</div>`;
                 return;
             }
             if (isEventSoldOut) {
                 if (subTabTiket) subTabTiket.innerText = 'Sold Out';
-                container.innerHTML = `<div class="alert alert-danger text-center fw-bold">Seluruh Tiket Habis Terjual.</div>`;
+                container.innerHTML = `<div class="alert alert-light border text-center fw-semibold text-danger mb-0">Seluruh tiket telah habis terjual.</div>`;
                 return;
             }
 
@@ -864,7 +1028,7 @@
 
                 if (tier.salesOpenDate && new Date(tier.salesOpenDate) > new Date()) {
                     isTierNotOpenYet = true;
-                    tierTimerHtml = `<div id="tier-timer-${index}" class="text-primary fw-bold mt-1" style="font-size: 0.75rem;"><i class="bi bi-clock"></i> Menghitung...</div>`;
+                    tierTimerHtml = `<div id="tier-timer-${index}" class="text-primary fw-semibold mt-1" style="font-size: 0.74rem;"><i class="bi bi-clock"></i> Menghitung...</div>`;
                     setTimeout(() => { mulaiHitungMundurTier(index, tier.salesOpenDate); }, 100);
                 }
 
@@ -873,25 +1037,26 @@
                 const isLocked = tier.isLocked;
 
                 container.innerHTML += `
-                    <div class="tier-label p-3 rounded-3 d-flex justify-content-between align-items-center ${statusClass}" id="lblTier${index}">
-                        <div>
-                            <h6 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                    <div class="tier-label justify-content-between align-items-center gap-3 ${statusClass}" id="lblTier${index}">
+                        <div class="min-w-0">
+                            <div class="fw-bold d-flex align-items-center gap-2" style="font-size: 0.96rem; color: var(--text-main);">
                                 ${isLocked ? `<i class="bi bi-lock-fill text-danger" id="lockIcon${index}"></i>` : ''}
-                                ${tier.tierName}
-                            </h6>
-                            <div class="fw-bold text-primary my-1">Rp ${tier.price.toLocaleString('id-ID')}</div>
-                            <small style="color: var(--text-muted);">Sisa: ${tier.availableSeats} tiket</small>
-                            ${tier.minQty > 1 ? `<br><span class="badge bg-warning text-dark mt-1" style="font-size: 0.65rem;">Min. Beli: ${tier.minQty} Tiket</span>` : ''}
+                                <span>${tier.tierName}</span>
+                            </div>
+                            <div class="fw-bold my-1" style="color: var(--primary); font-size: 0.98rem;">Rp ${tier.price.toLocaleString('id-ID')}</div>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <small style="color: var(--text-muted); font-size: 0.78rem;">${isSoldOut ? 'Habis Terjual' : `Sisa ${tier.availableSeats} tiket`}</small>
+                                ${tier.minQty > 1 ? `<span class="badge bg-light text-dark border" style="font-size: 0.68rem;">Min. ${tier.minQty} tiket</span>` : ''}
+                            </div>
                             ${tierTimerHtml}
                         </div>
                         
-                        <!-- CONTROLLER QTY ATAU TOMBOL GEMBOK -->
-                        <div>
-                            ${isLocked ? `<button class="btn btn-sm btn-outline-danger fw-bold rounded-pill px-3" id="unlockBtn${index}" onclick="unlockTier(${index})">Buka Kunci</button>` : ''}
+                        <div class="flex-shrink-0">
+                            ${isLocked ? `<button class="btn btn-sm btn-outline-danger fw-semibold px-3" id="unlockBtn${index}" onclick="unlockTier(${index})">Buka Kunci</button>` : ''}
                             
                             <div class="qty-controls" id="qtyBox${index}" style="${isLocked ? 'display: none;' : ''}">
-                                <button class="qty-btn text-danger border-danger btn-trash" id="trashBtn${index}" onclick="removeTier(${index})" style="display: none;" title="Batal Pilih Tiket">
-                                    <i class="bi bi-trash3-fill"></i>
+                                <button class="qty-btn btn-trash" id="trashBtn${index}" onclick="removeTier(${index})" style="display: none;" title="Batal Pilih Tiket">
+                                    <i class="bi bi-trash3"></i>
                                 </button>
 
                                 <button class="qty-btn" onclick="updateQty(${index}, -1)" ${isDisabled ? 'disabled' : ''}>-</button>
@@ -904,7 +1069,7 @@
             });
         }
 
-function removeTier(index) {
+        function removeTier(index) {
             const tierName = currentEvent.tickets[index]?.tierName || 'Tiket';
             cartQty[index] = 0;
             document.getElementById(`qtyInput${index}`).value = 0;
@@ -980,13 +1145,14 @@ function removeTier(index) {
             const tierInfo = currentEvent.tickets[index];
 
             Swal.fire({
-                title: 'Tiket Terkunci!',
-                text: 'Masukkan kode akses rahasia untuk tiket ini:',
+                title: 'Tiket Terkunci',
+                text: 'Masukkan kode akses untuk membuka kategori tiket ini:',
                 input: 'text',
                 inputAttributes: { autocapitalize: 'off', autocorrect: 'off' },
                 showCancelButton: true,
-                confirmButtonText: 'Buka Kunci <i class="bi bi-unlock-fill"></i>',
+                confirmButtonText: 'Buka Kunci',
                 cancelButtonText: 'Batal',
+                confirmButtonColor: '#1d4ed8',
                 background: 'var(--bg-card)',
                 color: 'var(--text-main)',
                 showLoaderOnConfirm: true,
@@ -1002,7 +1168,7 @@ function removeTier(index) {
                         
                         if (!result.valid) { Swal.showValidationMessage(result.message || 'Kode rahasia salah!'); return false; }
                         return inputCode; 
-                    } catch (error) { Swal.showValidationMessage('Gagal ngecek kode ke server.'); return false; }
+                    } catch (error) { Swal.showValidationMessage('Gagal mengecek kode ke server.'); return false; }
                 },
                 allowOutsideClick: () => !Swal.isLoading()
             }).then((result) => {
@@ -1079,7 +1245,7 @@ function removeTier(index) {
             if (!userRaw) {
                 return Swal.fire({ 
                     title: 'Login Dulu', text: 'Silakan login member untuk membeli tiket.', icon: 'info', 
-                    confirmButtonText: 'Login', confirmButtonColor: '#0049CC', background: 'var(--bg-card)', color: 'var(--text-main)'
+                    confirmButtonText: 'Login', confirmButtonColor: '#1d4ed8', background: 'var(--bg-card)', color: 'var(--text-main)'
                 }).then(r => { if(r.isConfirmed) window.location.href = '/user-login'; });
             }
 
@@ -1130,13 +1296,14 @@ function removeTier(index) {
             
             toastMessage.textContent = message; 
             if (type === 'error') {
-                toast.style.background = '#EF4444'; toastIcon.textContent = '❌';
+                toast.style.background = '#dc2626'; toastIcon.textContent = '❌';
             } else if (type === 'info') {
-                toast.style.background = '#10B981'; toastIcon.textContent = '✅'; 
+                toast.style.background = '#16a34a'; toastIcon.textContent = '✅'; 
             }
             toast.classList.add('show'); 
             setTimeout(() => { toast.classList.remove('show'); }, 2000); 
         }
+
         function showSideAlert(title, message, type = 'cancel', duration = 3500) {
             let container = document.getElementById('rc-toast-container');
             if (!container) {
