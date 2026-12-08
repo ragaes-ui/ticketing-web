@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Login | RCELLFEST</title>
-    <!-- 👇 PENGATURAN PWA & KHUSUS APPLE iOS 👇 -->
+    <!-- PENGATURAN PWA & KHUSUS APPLE iOS -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#1d4ed8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RCELLFEST">
@@ -22,7 +22,7 @@
             });
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     
@@ -33,197 +33,350 @@
     <link rel="icon" href="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" type="image/png">
 
     <style>
+        /* =========================================
+           DESIGN TOKENS (CLEAN EDITORIAL)
+           ========================================= */
         :root {
             --bg-dark: #09090b;
-            --bg-panel: #18181b;
-            --input-bg: #27272a;
-            --primary: #2563eb; 
-            --primary-hover: #1d4ed8;
-            --text-main: #f8fafc;
+            --bg-panel: #121215;
+            --bg-surface: #18181b;
+            --input-bg: #18181b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-soft: rgba(59, 130, 246, 0.14);
+            --text-main: #fafafa;
+            --text-secondary: #d4d4d8;
             --text-muted: #a1a1aa;
-            --border-color: #3f3f46;
-            --shadow-color: rgba(0, 0, 0, 0.45);
+            --border-color: #27272a;
+            --border-strong: #3f3f46;
+            --shadow-color: rgba(0, 0, 0, 0.5);
         }
 
-        /* 👇 OVERRIDE UNTUK MODE TERANG 👇 */
         [data-theme="light"] {
-            --bg-dark: #f8fafc;
+            --bg-dark: #f9fafb;
             --bg-panel: #ffffff;
+            --bg-surface: #f3f4f6;
             --input-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --shadow-color: rgba(15, 23, 42, 0.12);
-        }
-        
-        [data-theme="light"] .login-form-area {
-            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.04);
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --primary-soft: #eff6ff;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --border-strong: #d1d5db;
+            --shadow-color: rgba(0, 0, 0, 0.08);
         }
 
-        [data-theme="light"] .login-banner {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(226, 232, 240, 0.9) 100%), url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1200&auto=format&fit=crop') center/cover;
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-panel);
+            color: var(--text-main);
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
         }
-        
-        [data-theme="light"] .banner-text h1, 
-        [data-theme="light"] .brand-logo { color: #0f172a !important; }
-        
-        [data-theme="light"] .banner-text p, 
-        [data-theme="light"] .text-white-50 { color: #475569 !important; }
 
-        [data-theme="light"] .form-control { 
-            color: #0f172a; 
-            box-shadow: 0 1px 2px rgba(0,0,0,0.03); 
+        /* =========================================
+           TOP CONTROLS (THEME & LANG)
+           ========================================= */
+        .top-controls {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        [data-theme="light"] .form-control::placeholder { color: #94a3b8; }
-        [data-theme="light"] .input-wrapper i { color: #94a3b8; }
 
-        /* --- SPLIT LAYOUT --- */
+        .nav-icon-btn {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-icon-btn:hover {
+            background: var(--bg-surface);
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+
+        .lang-dropdown-menu {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            min-width: 135px;
+            box-shadow: 0 12px 28px var(--shadow-color);
+        }
+
+        .lang-dropdown-menu .dropdown-item {
+            color: var(--text-main);
+            font-size: 0.85rem;
+            padding: 8px 14px;
+        }
+
+        .lang-dropdown-menu .dropdown-item:hover {
+            background-color: var(--bg-surface);
+            color: var(--primary);
+        }
+
+        /* =========================================
+           SPLIT LAYOUT
+           ========================================= */
         .login-wrapper {
             display: flex;
             min-height: 100vh;
         }
 
         .login-banner {
-            flex: 1.2;
-            background: linear-gradient(135deg, rgba(9, 9, 11, 0.8) 0%, rgba(37, 99, 235, 0.6) 100%), url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1200&auto=format&fit=crop') center/cover;
+            flex: 1.15;
+            background: linear-gradient(180deg, rgba(9, 9, 11, 0.65) 0%, rgba(9, 9, 11, 0.88) 100%),
+                        url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 60px;
+            padding: 48px 56px;
             position: relative;
+            border-right: 1px solid var(--border-color);
         }
 
+        .brand-logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #ffffff;
+            letter-spacing: -0.4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            width: fit-content;
+        }
+
+        .brand-logo img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .brand-logo span {
+            color: #60a5fa;
+        }
+
+        .banner-text {
+            max-width: 480px;
+        }
+
+        .banner-text h1 {
+            font-weight: 800;
+            font-size: 2.85rem;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .banner-text p {
+            font-size: 1rem;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.78);
+            margin-bottom: 0;
+        }
+
+        .banner-footer {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.8rem;
+        }
+
+        /* =========================================
+           FORM PANEL
+           ========================================= */
         .login-form-area {
             flex: 1;
             background-color: var(--bg-panel);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 60px 80px;
-            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            align-items: center;
+            padding: 80px 32px 48px 32px;
             z-index: 2;
-            max-width: 600px;
         }
 
-        /* --- BRANDING --- */
-        .brand-logo { font-weight: 900; font-size: 1.8rem; color: #fff; letter-spacing: -1px; display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .brand-logo img { width: 40px; height: 40px; object-fit: contain; }
-        
-        .banner-text h1 { font-weight: 800; font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; color: #fff; }
-        .banner-text p { font-size: 1.1rem; color: #e2e8f0; opacity: 0.9; max-width: 450px; }
-
-        /* --- FORMS --- */
-        .form-header { margin-bottom: 40px; }
-        .form-header h2 { font-weight: 800; font-size: 2rem; margin-bottom: 8px; color: var(--text-main); }
-        .form-header p { color: var(--text-muted); font-size: 0.95rem; }
-
-        .form-label { font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
-        
-        .input-wrapper { position: relative; margin-bottom: 20px; }
-        .input-wrapper i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem; }
-
-        .form-control {
+        .form-inner {
             width: 100%;
-            background-color: var(--input-bg);
-            border: 1px solid var(--border-color);
-            padding: 14px 18px 14px 50px; 
-            border-radius: 12px;
-            color: white;
-            font-size: 0.95rem;
-            transition: all 0.3s;
+            max-width: 400px;
         }
-
-        .form-control:focus {
-            background-color: var(--input-bg);
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
-            color: var(--text-main);
-        }
-        
-        .form-control::placeholder { color: #71717a; }
-
-        /* --- LINKS & BUTTONS --- */
-        .forgot-pass { font-size: 0.85rem; color: var(--primary); text-decoration: none; font-weight: 600; transition: 0.2s; }
-        .forgot-pass:hover { color: #60a5fa; text-decoration: underline; }
-
-        .btn-primary-custom {
-            width: 100%;
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 16px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-top: 10px;
-        }
-        .btn-primary-custom:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3); }
-        .btn-primary-custom:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
-
-        .switcher-box {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 30px;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-        .switcher-box span.link-accent { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: none; transition: 0.2s; }
-        .switcher-box span.link-accent:hover { color: #60a5fa; text-decoration: underline; }
 
         .back-home {
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            margin-bottom: 28px;
+        }
+
+        .back-home span {
+            color: var(--primary);
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-header h2 {
+            font-weight: 800;
+            font-size: 1.65rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-strong);
+            padding: 11px 14px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-wrapper .form-control {
+            padding-left: 42px;
+        }
+
+        .form-control:focus {
+            background-color: var(--input-bg);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+            color: var(--text-main);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+            opacity: 0.75;
+        }
+
+        .forgot-pass {
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-pass:hover {
+            text-decoration: underline;
+        }
+
+        .btn-primary-custom {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            margin-top: 6px;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-primary-custom:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .switcher-box {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .switcher-box span.link-accent {
+            color: var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .switcher-box span.link-accent:hover {
+            text-decoration: underline;
+        }
+
+        .back-home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: 0.2s;
-            margin-bottom: 30px;
-            width: fit-content;
+            font-size: 0.84rem;
+            font-weight: 500;
+            transition: color 0.15s ease;
         }
-        .back-home:hover { color: var(--text-main); }
 
-        .d-none { display: none !important; }
-
-        /* RESPONSIVE */
-        @media (max-width: 991px) {
-            .login-banner { display: none; }
-            .login-form-area { max-width: 100%; padding: 40px 20px; }
-            .form-header h2 { font-size: 1.8rem; }
+        .back-home-link:hover {
+            color: var(--text-main);
         }
 
         .text-muted { color: var(--text-muted) !important; }
-        .swal2-html-container label { color: var(--text-main) !important; }
+        .d-none { display: none !important; }
 
-        /* 🔥 TOMBOL KACA (GLASSMORPHISM) UNTUK NAVBAR 🔥 */
-        .nav-glass-btn {
-            background: rgba(0, 0, 0, 0.04) !important;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 0, 0, 0.08) !important;
-            transition: all 0.3s ease;
-        }
-        .nav-glass-btn:hover {
-            background: rgba(0, 0, 0, 0.08) !important;
-            transform: translateY(-2px);
-        }
-        [data-theme="dark"] .nav-glass-btn {
-            background: rgba(255, 255, 255, 0.1) !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        }
-        [data-theme="dark"] .nav-glass-btn:hover {
-            background: rgba(255, 255, 255, 0.15) !important;
+        /* =========================================
+           SWEETALERT2 & TOAST NOTIFICATIONS
+           ========================================= */
+        .swal2-popup {
+            border-radius: 14px !important;
+            border: 1px solid var(--border-color) !important;
         }
 
-        /* === TOAST SLIDE DARI SAMPING & PROGRESS BAR BERJALAN === */
+        .swal2-html-container label {
+            color: var(--text-secondary) !important;
+        }
+
         #rc-toast-container {
             position: fixed;
-            top: 68px;
+            top: 72px;
             right: 20px;
             z-index: 99999;
             display: flex;
@@ -239,140 +392,78 @@
             overflow: hidden;
             width: 340px;
             max-width: 100%;
-            background: var(--bg-panel, #18181b);
-            color: var(--text-main, #f8fafc);
-            border: 1px solid var(--border-color, #3f3f46);
-            border-radius: 14px;
-            padding: 14px 16px 16px;
-            box-shadow: 0 12px 30px var(--shadow-color);
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 13px 15px 15px;
+            box-shadow: 0 12px 28px var(--shadow-color);
             display: flex;
             align-items: center;
             gap: 12px;
             transform: translateX(calc(100% + 32px));
             opacity: 0;
-            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
         }
 
-        .rc-side-toast.show {
-            transform: translateX(0);
-            opacity: 1;
-        }
-
-        .rc-toast-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            font-weight: 800;
-        }
-
-        .rc-toast-info .rc-toast-icon    { background: rgba(59, 130, 246, 0.16); color: #3b82f6; }
+        .rc-side-toast.show { transform: translateX(0); opacity: 1; }
+        .rc-toast-icon { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 700; }
+        .rc-toast-info .rc-toast-icon    { background: rgba(59, 130, 246, 0.14); color: #3b82f6; }
         .rc-toast-info .rc-toast-bar     { background: #3b82f6; }
-
-        .rc-toast-success .rc-toast-icon { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+        .rc-toast-success .rc-toast-icon { background: rgba(16, 185, 129, 0.14); color: #10b981; }
         .rc-toast-success .rc-toast-bar  { background: #10b981; }
-
-        .rc-toast-error .rc-toast-icon   { background: rgba(239, 68, 68, 0.16); color: #ef4444; }
+        .rc-toast-error .rc-toast-icon   { background: rgba(239, 68, 68, 0.14); color: #ef4444; }
         .rc-toast-error .rc-toast-bar    { background: #ef4444; }
-
-        .rc-toast-warning .rc-toast-icon { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+        .rc-toast-warning .rc-toast-icon { background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
         .rc-toast-warning .rc-toast-bar  { background: #f59e0b; }
+        .rc-toast-body { flex: 1; min-width: 0; }
+        .rc-toast-title { font-size: 0.88rem; font-weight: 700; line-height: 1.25; margin-bottom: 2px; }
+        .rc-toast-msg { font-size: 0.8rem; color: var(--text-muted); line-height: 1.35; word-break: break-word; }
+        .rc-toast-close { background: transparent; border: none; color: var(--text-muted); font-size: 1.2rem; line-height: 1; padding: 2px 4px; cursor: pointer; align-self: flex-start; }
+        .rc-toast-close:hover { color: var(--text-main); }
+        .rc-toast-bar { position: absolute; left: 0; bottom: 0; height: 2.5px; width: 100%; transform-origin: left center; animation: rcToastProgress linear forwards; }
+        .rc-side-toast:hover .rc-toast-bar { animation-play-state: paused; }
+        @keyframes rcToastProgress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
-        .rc-toast-body {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .rc-toast-title {
-            font-size: 0.92rem;
-            font-weight: 700;
-            line-height: 1.25;
-            margin-bottom: 2px;
-        }
-
-        .rc-toast-msg {
-            font-size: 0.82rem;
-            color: var(--text-muted, #a1a1aa);
-            line-height: 1.35;
-            word-break: break-word;
-        }
-
-        .rc-toast-close {
-            background: transparent;
-            border: none;
-            color: var(--text-muted, #a1a1aa);
-            font-size: 1.25rem;
-            line-height: 1;
-            padding: 2px 4px;
-            cursor: pointer;
-            align-self: flex-start;
-            transition: color 0.15s ease;
-        }
-
-        .rc-toast-close:hover {
-            color: var(--text-main, #f8fafc);
-        }
-
-        .rc-toast-bar {
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            height: 3.5px;
-            width: 100%;
-            transform-origin: left center;
-            animation: rcToastProgress linear forwards;
-        }
-
-        .rc-side-toast:hover .rc-toast-bar {
-            animation-play-state: paused;
-        }
-
-        @keyframes rcToastProgress {
-            from { transform: scaleX(1); }
-            to   { transform: scaleX(0); }
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 991px) {
+            .login-banner { display: none; }
+            .login-form-area { padding: 76px 20px 36px 20px; }
+            .top-controls { top: 16px; right: 16px; }
         }
 
         @media (max-width: 480px) {
-            #rc-toast-container {
-                top: 62px;
-                right: 12px;
-                left: 12px;
-            }
-            .rc-side-toast {
-                width: 100%;
-            }
+            .form-header h2 { font-size: 1.45rem; }
+            #rc-toast-container { top: 64px; right: 12px; left: 12px; }
+            .rc-side-toast { width: 100%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 👇 TOMBOL SWITCH TEMA & BAHASA (VERSI KACA) 👇 -->
-    <div class="position-fixed top-0 end-0 p-3 d-flex gap-2" style="z-index: 9999;">
-        <!-- Tombol Tema -->
-        <button class="btn nav-glass-btn rounded-circle d-flex align-items-center justify-content-center shadow-sm" id="theme-btn" onclick="toggleTheme()" style="width: 38px; height: 38px; padding: 0;">
-            <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+    <!-- TOMBOL SWITCH TEMA & BAHASA -->
+    <div class="top-controls">
+        <button class="btn nav-icon-btn rounded-circle d-flex align-items-center justify-content-center" id="theme-btn" onclick="toggleTheme()" style="width: 36px; height: 36px; padding: 0;" aria-label="Ganti Tema">
+            <i class="bi bi-moon-stars-fill" id="theme-icon" style="font-size: 0.9rem;"></i>
         </button>                
         
-        <!-- Tombol Dropdown Bahasa Bendera -->
         <div class="dropdown">
-            <button class="btn nav-glass-btn rounded-pill d-flex align-items-center gap-2 shadow-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height: 38px; padding: 0 14px;" id="btnLang">
-                <img src="https://flagcdn.com/w20/id.png" id="langFlag" style="width: 18px; height: 18px; object-fit: cover; border-radius: 50%;">
-                <span class="fw-bold small" id="langText" style="color: var(--text-main);">ID</span>
-                <i class="bi bi-chevron-down small" style="font-size: 0.7rem; color: var(--text-muted);"></i>
+            <button class="btn nav-icon-btn rounded-pill d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height: 36px; padding: 0 12px;" id="btnLang">
+                <img src="https://flagcdn.com/w20/id.png" id="langFlag" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;">
+                <span class="fw-semibold small" id="langText">ID</span>
+                <i class="bi bi-chevron-down" style="font-size: 0.65rem; color: var(--text-muted);"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow border-0 mt-2" style="background-color: #1e293b; min-width: 130px; border-radius: 12px;">
+            <ul class="dropdown-menu dropdown-menu-end lang-dropdown-menu mt-2">
                 <li>
-                    <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-white" href="javascript:void(0)" onclick="changeLang('id')">
-                        <img src="https://flagcdn.com/w20/id.png" style="width: 18px; height: 18px; object-fit: cover; border-radius: 50%;"> Indonesia
+                    <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0)" onclick="changeLang('id')">
+                        <img src="https://flagcdn.com/w20/id.png" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;"> Indonesia
                     </a>
                 </li>
                 <li>
-                    <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-white" href="javascript:void(0)" onclick="changeLang('en')">
-                        <img src="https://flagcdn.com/w20/gb.png" style="width: 18px; height: 18px; object-fit: cover; border-radius: 50%;"> English
+                    <a class="dropdown-item d-flex align-items-center gap-2" href="javascript:void(0)" onclick="changeLang('en')">
+                        <img src="https://flagcdn.com/w20/gb.png" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;"> English
                     </a>
                 </li>
             </ul>
@@ -380,93 +471,95 @@
     </div>
 
     <div class="login-wrapper">
-        <!-- SISI KIRI: BANNER (Hilang di layar HP) -->
+        <!-- SISI KIRI: BANNER (Desktop) -->
         <div class="login-banner">
             <a href="index.html" class="brand-logo">
-                <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" alt="Logo"> RCELLFEST Tix
+                <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" alt="Logo">
+                RCELLFEST <span>Tix</span>
             </a>
             <div class="banner-text">
                 <h1 data-i18n="bTitle">Jelajahi<br>Pengalaman<br>Tanpa Batas.</h1>
                 <p data-i18n="bDesc">Ribuan event, konser musik, dan hiburan digital menantimu. Masuk sekarang dan mulai petualangan serumu.</p>
             </div>
-            <div class="text-white-50 small">&copy; 2025-2026 RCELLTECH ID. All rights reserved.</div>
+            <div class="banner-footer">&copy; 2025-2026 RCELLTECH ID. All rights reserved.</div>
         </div>
 
         <!-- SISI KANAN: FORM -->
         <div class="login-form-area">
-            
-            <a href="index.html" class="back-home d-lg-none">
-                <img src="https://i.ibb.co.com/W4LQdgGQ/IMG-1283.png" alt="Logo" style="width: 24px; height: 24px;"> RCELLFEST Tix
-            </a>
-
-            <div class="form-header">
-                <h2 id="mainTitle" data-i18n="hLogTitle">Selamat Datang!</h2>
-                <p id="subTitle" data-i18n="hLogSub">Silakan masukkan detail akun Anda untuk melanjutkan.</p>
-            </div>
-
-            <form id="authForm">
-                <div>
-                    <label class="form-label" id="lblIdentifier" data-i18n="lIdLog">Email atau Username</label>
-                    <div class="input-wrapper">
-                        <i class="bi bi-person"></i>
-                        <input type="text" id="identifier" class="form-control" placeholder="Ketik email / username" required>
-                    </div>
-                </div>
-
-                <div id="registerFields" class="d-none">
-                    <div>
-                        <label class="form-label" data-i18n="lName">Nama Lengkap</label>
-                        <div class="input-wrapper">
-                            <i class="bi bi-card-text"></i>
-                            <input type="text" id="fullName" class="form-control" placeholder="Nama sesuai KTP">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="form-label" data-i18n="lPhone">Nomor WhatsApp</label>
-                        <div class="input-wrapper">
-                            <i class="bi bi-telephone"></i>
-                            <input type="tel" id="phone" class="form-control" placeholder="Contoh: 08123456789">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="form-label" data-i18n="lEmail">Email Aktif</label>
-                        <div class="input-wrapper">
-                            <i class="bi bi-envelope"></i>
-                            <input type="email" id="email" class="form-control" placeholder="nama@email.com">
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <label class="form-label mb-0" data-i18n="lPass">Kata Sandi</label>
-                        <a href="javascript:void(0)" class="forgot-pass" id="forgotPassLink" onclick="resetPasswordFlow()" data-i18n="lForgot">Lupa Sandi?</a>
-                    </div>
-                    <div class="input-wrapper">
-                        <i class="bi bi-key"></i>
-                        <input type="password" id="password" class="form-control" placeholder="••••••••" required>
-                    </div>
-                </div>
-
-                <div class="d-flex justify-content-center mb-4 mt-2">
-                    <div class="g-recaptcha" data-sitekey="6LdjRpcsAAAAAEejBupue5_ziQxyCpKC_grKrgCs"></div>
-                </div>
-
-                <button type="submit" class="btn-primary-custom" id="btnSubmit" data-i18n="bLog">
-                    Masuk Sekarang <i class="bi bi-arrow-right ms-2"></i>
-                </button>
-            </form>
-
-            <div class="switcher-box">
-                <div class="mb-4">
-                    <span id="textInfo" data-i18n="tQReg">Belum bergabung dengan kami?</span> 
-                    <span class="link-accent ms-1" onclick="toggleMode()" data-i18n="tLReg">Daftar Akun Baru</span>
-                </div>
-                
-                <!-- 👇 TOMBOL KEMBALI KE BERANDA 👇 -->
-                <a href="/" class="text-muted text-decoration-none" style="font-size: 0.85rem; font-weight: 500; transition: 0.2s;" onmouseover="this.style.color='var(--text-main)'" onmouseout="this.style.color='var(--text-muted)'" data-i18n="bBack">
-                    <i class="bi bi-arrow-left me-1"></i> Kembali ke Beranda
+            <div class="form-inner">
+                <a href="index.html" class="back-home d-lg-none">
+                    <img src="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" alt="Logo" style="width: 26px; height: 26px; object-fit: contain;">
+                    RCELLFEST <span>Tix</span>
                 </a>
+
+                <div class="form-header">
+                    <h2 id="mainTitle" data-i18n="hLogTitle">Selamat Datang!</h2>
+                    <p id="subTitle" data-i18n="hLogSub">Silakan masukkan detail akun Anda untuk melanjutkan.</p>
+                </div>
+
+                <form id="authForm">
+                    <div>
+                        <label class="form-label" id="lblIdentifier" data-i18n="lIdLog">Email atau Username</label>
+                        <div class="input-wrapper">
+                            <i class="bi bi-person"></i>
+                            <input type="text" id="identifier" class="form-control" placeholder="Ketik email / username" required>
+                        </div>
+                    </div>
+
+                    <div id="registerFields" class="d-none">
+                        <div>
+                            <label class="form-label" data-i18n="lName">Nama Lengkap</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-card-text"></i>
+                                <input type="text" id="fullName" class="form-control" placeholder="Nama sesuai KTP">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label" data-i18n="lPhone">Nomor WhatsApp</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-telephone"></i>
+                                <input type="tel" id="phone" class="form-control" placeholder="Contoh: 08123456789">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label" data-i18n="lEmail">Email Aktif</label>
+                            <div class="input-wrapper">
+                                <i class="bi bi-envelope"></i>
+                                <input type="email" id="email" class="form-control" placeholder="nama@email.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label mb-0" data-i18n="lPass">Kata Sandi</label>
+                            <a href="javascript:void(0)" class="forgot-pass" id="forgotPassLink" onclick="resetPasswordFlow()" data-i18n="lForgot">Lupa Sandi?</a>
+                        </div>
+                        <div class="input-wrapper">
+                            <i class="bi bi-key"></i>
+                            <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center my-3">
+                        <div class="g-recaptcha" data-sitekey="6LdjRpcsAAAAAEejBupue5_ziQxyCpKC_grKrgCs"></div>
+                    </div>
+
+                    <button type="submit" class="btn-primary-custom" id="btnSubmit" data-i18n="bLog">
+                        Masuk Sekarang <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                </form>
+
+                <div class="switcher-box">
+                    <div class="mb-3">
+                        <span id="textInfo" data-i18n="tQReg">Belum bergabung dengan kami?</span> 
+                        <span class="link-accent ms-1" onclick="toggleMode()" data-i18n="tLReg">Daftar Akun Baru</span>
+                    </div>
+                    
+                    <a href="/" class="back-home-link" data-i18n="bBack">
+                        <i class="bi bi-arrow-left"></i> Kembali ke Beranda
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -475,9 +568,6 @@
     <script>
         let isLogin = true;
 
-        // ==========================================
-        // NOTIFIKASI TOAST DARI SAMPING + PROGRESS BAR
-        // ==========================================
         function showSideAlert(title, message, type = 'info', duration = 3500) {
             let container = document.getElementById('rc-toast-container');
             if (!container) {
@@ -513,16 +603,13 @@
 
             const closeToast = () => {
                 toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 380);
+                setTimeout(() => toast.remove(), 350);
             };
 
             toast.querySelector('.rc-toast-close').addEventListener('click', closeToast);
             toast.querySelector('.rc-toast-bar').addEventListener('animationend', closeToast);
         }
 
-        // ==========================================
-        // FITUR DARK/LIGHT MODE & MULTI-BAHASA
-        // ==========================================
         function toggleTheme() {
             const htmlTag = document.documentElement;
             const currentTheme = htmlTag.getAttribute('data-theme');
@@ -539,11 +626,11 @@
             if (theme === 'dark') {
                 icon.classList.remove('bi-moon-stars-fill');
                 icon.classList.add('bi-sun-fill');
-                icon.style.color = "#FFD700";
+                icon.style.color = "#facc15";
             } else {
                 icon.classList.remove('bi-sun-fill');
                 icon.classList.add('bi-moon-stars-fill');
-                icon.style.color = "#0f172a";
+                icon.style.color = "#111827";
             }
         }
 
@@ -568,7 +655,7 @@
                 tLReg: "Daftar Akun Baru",
                 tQLog: "Sudah memiliki akun?",
                 tLLog: "Masuk di sini",
-                bBack: '<i class="bi bi-arrow-left me-1"></i> Kembali ke Beranda'
+                bBack: '<i class="bi bi-arrow-left"></i> Kembali ke Beranda'
             },
             en: {
                 bTitle: "Explore<br>Limitless<br>Experiences.",
@@ -590,7 +677,7 @@
                 tLReg: "Create New Account",
                 tQLog: "Already have an account?",
                 tLLog: "Login here",
-                bBack: '<i class="bi bi-arrow-left me-1"></i> Back to Home'
+                bBack: '<i class="bi bi-arrow-left"></i> Back to Home'
             }
         };
 
@@ -618,7 +705,6 @@
             applyLanguage();
         }
 
-        // INIT LOAD
         document.addEventListener("DOMContentLoaded", () => {
             const savedTheme = localStorage.getItem('theme') || 'dark';
             document.documentElement.setAttribute('data-theme', savedTheme);
@@ -626,9 +712,6 @@
             applyLanguage();
         });
 
-        // ==========================================
-        // LOGIKA APLIKASI
-        // ==========================================
         function toggleMode() {
             isLogin = !isLogin;
             const elements = {
@@ -670,13 +753,13 @@
         }
 
         async function resetPasswordFlow() {
-            const bgPanel = getComputedStyle(document.documentElement).getPropertyValue('--bg-panel').trim() || '#18181b';
-            const textMain = getComputedStyle(document.documentElement).getPropertyValue('--text-main').trim() || '#fff';
+            const bgPanel = getComputedStyle(document.documentElement).getPropertyValue('--bg-panel').trim() || '#121215';
+            const textMain = getComputedStyle(document.documentElement).getPropertyValue('--text-main').trim() || '#fafafa';
 
             const { value: formValues } = await Swal.fire({
                 title: 'Reset Password',
                 html: `
-                    <div class="text-start px-1 mt-3">
+                    <div class="text-start px-1 mt-2">
                         <label class="small text-muted mb-1">Username Akun</label>
                         <input id="reset-username" class="form-control mb-3" placeholder="Ketik username Anda">
                         
@@ -690,8 +773,8 @@
                 background: bgPanel,
                 color: textMain,
                 showCancelButton: true,
-                confirmButtonColor: '#2563eb',
-                cancelButtonColor: '#3f3f46',
+                confirmButtonColor: '#1d4ed8',
+                cancelButtonColor: '#52525b',
                 confirmButtonText: 'Reset Sekarang',
                 cancelButtonText: 'Batal',
                 preConfirm: () => {
@@ -745,8 +828,8 @@
             e.preventDefault();
             
             const recaptchaToken = grecaptcha.getResponse();
-            const bgPanel = getComputedStyle(document.documentElement).getPropertyValue('--bg-panel').trim() || '#18181b';
-            const textMain = getComputedStyle(document.documentElement).getPropertyValue('--text-main').trim() || '#fff';
+            const bgPanel = getComputedStyle(document.documentElement).getPropertyValue('--bg-panel').trim() || '#121215';
+            const textMain = getComputedStyle(document.documentElement).getPropertyValue('--text-main').trim() || '#fafafa';
 
             if (!recaptchaToken) {
                 return showSideAlert('Tunggu Sebentar!', 'Harap centang "Saya bukan robot" terlebih dahulu.', 'warning');
@@ -760,9 +843,6 @@
             btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Memproses...';
 
             try {
-                // ==========================================
-                // 1. JIKA MODE LOGIN (Langsung Masuk)
-                // ==========================================
                 if (isLogin) {
                     const res = await fetch('/api/login', {
                         method: 'POST',
@@ -792,9 +872,6 @@
                         grecaptcha.reset();
                     }
                 } 
-                // ==========================================
-                // 2. JIKA MODE DAFTAR AKUN BARU (Pakai OTP)
-                // ==========================================
                 else {
                     const username = getVal('identifier');
                     const email = getVal('email');
@@ -808,7 +885,6 @@
                         return;
                     }
 
-                    // A. Kirim Kode OTP ke Email terlebih dahulu
                     btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Mengirim OTP...';
                     const otpRes = await fetch('/api/send-otp', {
                         method: 'POST',
@@ -825,20 +901,19 @@
 
                     showSideAlert('Kode OTP Terkirim', `Cek kotak masuk atau spam pada ${email}`, 'info', 3500);
 
-                    // B. Tampilkan Popup Input 6 Angka OTP
                     const { value: kodeOtp } = await Swal.fire({
-                        title: 'Verifikasi Email 📧',
+                        title: 'Verifikasi Email',
                         html: `
                             <p class="small text-muted mb-3">Masukkan 6 digit kode OTP yang telah kami kirim ke:<br><b style="color: var(--primary);">${email}</b></p>
-                            <input id="swal-input-otp" type="text" class="form-control text-center fw-bold fs-3" maxlength="6" placeholder="••••••" style="letter-spacing: 12px; padding-left: 18px;" inputmode="numeric">
+                            <input id="swal-input-otp" type="text" class="form-control text-center fw-bold fs-3" maxlength="6" placeholder="••••••" style="letter-spacing: 12px;" inputmode="numeric">
                         `,
                         background: bgPanel,
                         color: textMain,
                         showCancelButton: true,
                         confirmButtonText: 'Verifikasi & Daftar',
                         cancelButtonText: 'Batal',
-                        confirmButtonColor: '#2563eb',
-                        cancelButtonColor: '#3f3f46',
+                        confirmButtonColor: '#1d4ed8',
+                        cancelButtonColor: '#52525b',
                         allowOutsideClick: false,
                         preConfirm: () => {
                             const val = document.getElementById('swal-input-otp').value.trim();
@@ -850,14 +925,12 @@
                         }
                     });
 
-                    // Jika user klik tombol Batal pada popup OTP
                     if (!kodeOtp) {
                         showSideAlert('Verifikasi Dibatalkan', 'Pendaftaran akun dibatalkan.', 'warning');
                         grecaptcha.reset();
                         return;
                     }
 
-                    // C. Verifikasi OTP & Daftarkan Akun ke Database
                     btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Memverifikasi...';
                     const regRes = await fetch('/api/register', {
                         method: 'POST',
