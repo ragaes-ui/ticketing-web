@@ -2,155 +2,417 @@
 <html lang="id" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>E-Ticket Saya | RCELLFEST</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="icon" href="https://cdn.phototourl.com/member/2026-11-01-05bda4e2-c68d-493e-ba4c-e689b9408d60.png" type="image/png">
 
     <style>
+        /* =========================================
+           DESIGN TOKENS (CLEAN EDITORIAL)
+           ========================================= */
         :root {
+            color-scheme: light;
+            --bg-body: #f9fafb;
+            --bg-nav: rgba(255, 255, 255, 0.94);
+            --bg-card: #ffffff;
+            --bg-section: #f3f4f6;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --border-strong: #d1d5db;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --primary-light: #eff6ff;
+            --success-text: #15803d;
+            --danger-text: #dc2626;
+            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
             color-scheme: dark;
-            --bg-body: #121212;
-            --bg-card: #1e1e1e;
-            --bg-section: #2d2d2d;
-            --text-main: #f8f9fa;
-            --text-muted: #b8bec8;
-            --border-color: #3f3f46;
+            --bg-body: #09090b;
+            --bg-nav: rgba(18, 18, 21, 0.94);
+            --bg-card: #121215;
+            --bg-section: #18181b;
+            --text-main: #fafafa;
+            --text-secondary: #d4d4d8;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+            --border-strong: #3f3f46;
             --primary: #3b82f6;
-
-            /* Selaraskan variabel Bootstrap dengan palet dark mode */
-            --bs-body-color: var(--text-main);
-            --bs-body-bg: var(--bg-body);
-            --bs-secondary-color: var(--text-muted);
-            --bs-tertiary-color: #9ca3af;
-            --bs-border-color: var(--border-color);
-            --bs-emphasis-color: #ffffff;
-            --bs-link-color: #93c5fd;
-            --bs-link-hover-color: #bfdbfe;
+            --primary-hover: #2563eb;
+            --primary-light: rgba(59, 130, 246, 0.14);
+            --success-text: #4ade80;
+            --danger-text: #f87171;
+            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.5);
         }
 
-        html,
         body {
-            color-scheme: dark;
-        }
-
-        /* Perjelas utilitas teks Bootstrap di atas latar gelap */
-        .text-muted {
-            color: var(--text-muted) !important;
-        }
-
-        .text-success {
-            color: #4ade80 !important;
-        }
-
-        .text-danger {
-            color: #f87171 !important;
-        }
-
-        .btn-outline-secondary {
-            color: #e5e7eb;
-            border-color: #737373;
-        }
-
-        .btn-outline-secondary:hover,
-        .btn-outline-secondary:focus-visible {
-            color: #ffffff;
-            background-color: #374151;
-            border-color: #9ca3af;
-        }
-
-        .ticket-main-card {
+            background-color: var(--bg-body);
             color: var(--text-main);
-        }
-
-        .ticket-main-card .info-label {
-            color: #b8bec8;
-        }
-
-        .ticket-main-card .info-value {
-            color: #f8fafc;
-        }
-
-        /* Jaga keterbacaan saat tombol/elemen Bootstrap berada di mode gelap */
-        .ticket-main-card .border {
-            border-color: var(--border-color) !important;
-        }
-        body { 
-            background-color: var(--bg-body); 
-            color: var(--text-main); 
-            font-family: 'Inter', sans-serif; 
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
-            padding-bottom: 30px;
+            padding-bottom: 40px;
+            -webkit-font-smoothing: antialiased;
         }
-        
+
+        .text-muted { color: var(--text-muted) !important; }
+        .text-success { color: var(--success-text) !important; }
+        .text-danger { color: var(--danger-text) !important; }
+
+        /* =========================================
+           TOP NAVIGATION
+           ========================================= */
         .top-nav {
-            padding: 15px 20px;
+            padding: 0 20px;
+            height: 64px;
             display: flex;
             align-items: center;
-            gap: 15px;
-            background: var(--bg-card);
+            justify-content: space-between;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 100;
         }
-        .btn-back {
-            background: rgba(255,255,255,0.1);
-            border: none;
-            color: var(--text-main);
-            width: 40px; height: 40px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.2rem;
-            transition: 0.2s;
-        }
-        .btn-back:hover { background: rgba(255,255,255,0.2); }
 
-        .ticket-wrapper { max-width: 450px; margin: 30px auto 0; padding: 0 15px; }
+        .top-nav-inner {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .top-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-back,
+        .btn-theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-back:hover,
+        .btn-theme-toggle:hover {
+            background: var(--bg-section);
+            border-color: var(--border-strong);
+        }
+
+        .nav-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            letter-spacing: -0.2px;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        /* =========================================
+           E-TICKET CARD (BOARDING PASS STYLE)
+           ========================================= */
+        .ticket-wrapper {
+            max-width: 460px;
+            margin: 24px auto 0;
+            padding: 0 16px;
+        }
+
         .ticket-main-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: var(--shadow-card);
+            color: var(--text-main);
         }
-        .ticket-poster { width: 100%; height: 180px; object-fit: cover; background-color: var(--bg-section); }
-        
-        .ticket-divider { position: relative; display: flex; align-items: center; height: 30px; background: var(--bg-card); }
-        .ticket-divider::before, .ticket-divider::after {
-            content: ''; position: absolute; width: 30px; height: 30px; background-color: var(--bg-body); border-radius: 50%; top: 0;
-        }
-        .ticket-divider::before { left: -15px; border-right: 1px solid var(--border-color); }
-        .ticket-divider::after { right: -15px; border-left: 1px solid var(--border-color); }
-        .dashed-line { flex-grow: 1; border-bottom: 2px dashed var(--border-color); margin: 0 20px; }
 
-        .qr-box { background: white; padding: 10px; border-radius: 12px; display: inline-block; margin-bottom: 10px; }
-        .qr-box img { width: 180px; height: 180px; }
-        
-        .info-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left;
-            margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border-color);
+        .ticket-poster-wrap {
+            position: relative;
+            width: 100%;
+            height: 175px;
+            background-color: var(--bg-section);
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
         }
-        .info-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 2px; }
-        .info-value { font-size: 0.95rem; font-weight: 700; color: var(--text-main); word-break: break-word; }
+
+        .ticket-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ticket-header-info {
+            padding: 20px 22px 14px;
+            text-align: center;
+        }
+
+        .tier-pill {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .ticket-event-title {
+            font-weight: 800;
+            font-size: 1.25rem;
+            line-height: 1.3;
+            letter-spacing: -0.4px;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .ticket-event-loc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* PERFORATED DIVIDER */
+        .ticket-divider {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 24px;
+            background: var(--bg-card);
+        }
+
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: var(--bg-body);
+            border-radius: 50%;
+            top: 0;
+        }
+
+        .ticket-divider::before {
+            left: -12px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .ticket-divider::after {
+            right: -12px;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .dashed-line {
+            flex-grow: 1;
+            border-bottom: 1.5px dashed var(--border-strong);
+            margin: 0 18px;
+        }
+
+        /* QR & CREDENTIALS */
+        .ticket-body-section {
+            padding: 18px 22px 24px;
+            text-align: center;
+        }
+
+        .scan-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .qr-box {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .qr-box img {
+            width: 176px;
+            height: 176px;
+            display: block;
+        }
+
+        .code-badge {
+            display: inline-block;
+            background: var(--bg-section);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.95rem;
+        }
+
+        .credentials-box {
+            background: var(--bg-section);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        .credentials-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .credentials-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* METADATA GRID */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 16px;
+            text-align: left;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .btn-map-toggle {
+            background: var(--bg-section);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-map-toggle:hover {
+            background: var(--bg-body);
+            border-color: var(--border-strong);
+            color: var(--primary);
+        }
+
+        .map-collapse-box {
+            background: var(--bg-section);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: left;
+        }
+
+        /* ACTION BUTTON */
+        .btn-download-pdf {
+            background-color: var(--primary);
+            border: none;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-download-pdf:hover {
+            background-color: var(--primary-hover);
+            color: #ffffff;
+        }
+
+        .swal2-popup {
+            border-radius: 14px !important;
+            background: var(--bg-card) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        .swal2-title,
+        .swal2-html-container {
+            color: var(--text-main) !important;
+        }
     </style>
 </head>
 <body>
 
     <div class="top-nav">
-        <button class="btn-back" onclick="window.location.href='/dashboard'"><i class="bi bi-arrow-left"></i></button>
-        <h5 class="mb-0 fw-bold">Detail E-Ticket</h5>
+        <div class="top-nav-inner">
+            <div class="top-nav-left">
+                <button class="btn-back" onclick="window.location.href='/dashboard'" aria-label="Kembali">
+                    <i class="bi bi-arrow-left"></i>
+                </button>
+                <h1 class="nav-title">Detail E-Ticket</h1>
+            </div>
+            <button class="btn-theme-toggle" id="theme-btn" onclick="toggleTheme()" aria-label="Ganti Tema">
+                <i class="bi bi-sun-fill" id="theme-icon"></i>
+            </button>
+        </div>
     </div>
 
     <div id="loadingArea" class="text-center py-5 mt-5">
-        <div class="spinner-border text-primary" role="status"></div>
-        <p class="mt-3 text-muted fw-medium">Menarik data tiket...</p>
+        <div class="spinner-border text-primary spinner-border-sm" style="width: 2rem; height: 2rem;" role="status"></div>
+        <p class="mt-3 text-muted small fw-medium">Menarik data tiket...</p>
     </div>
 
     <div class="ticket-wrapper" id="ticketWrapper" style="display: none;">
@@ -158,9 +420,9 @@
             <!-- Konten HTML Tiket akan dirender disini -->
         </div>
         
-        <div class="d-flex gap-2 mt-4">
-            <button onclick="downloadPDF()" class="btn btn-primary w-100 rounded-pill fw-bold py-2 shadow-sm">
-                <i class="bi bi-download me-2"></i> Simpan PDF
+        <div class="mt-3">
+            <button onclick="downloadPDF()" class="btn-download-pdf">
+                <i class="bi bi-download"></i> Simpan PDF
             </button>
         </div>
     </div>
@@ -170,7 +432,31 @@
         const ticketId = urlParams.get('id');
         let currentTicketData = null; 
 
+        function toggleTheme() {
+            const html = document.documentElement;
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-icon');
+            if (!icon) return;
+            if (theme === 'dark') {
+                icon.className = 'bi bi-sun-fill';
+                icon.style.color = '#facc15';
+            } else {
+                icon.className = 'bi bi-moon-stars-fill';
+                icon.style.color = '#111827';
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+
             if (!ticketId) {
                 Swal.fire({icon: 'error', title: 'Oops', text: 'Kode tiket tidak ditemukan di URL.'}).then(() => window.location.href = '/');
                 return;
@@ -198,9 +484,9 @@
                 renderTicketUI(ticket, user);
             } catch (error) {
                 document.getElementById('loadingArea').innerHTML = `
-                    <i class="bi bi-exclamation-triangle text-danger display-4"></i>
-                    <p class="mt-3 text-danger fw-bold">${error.message}</p>
-                    <button class="btn btn-outline-light btn-sm mt-2 rounded-pill px-4" onclick="window.location.href='/'">Kembali</button>
+                    <i class="bi bi-exclamation-circle text-danger display-5"></i>
+                    <p class="mt-3 text-danger fw-semibold small">${error.message}</p>
+                    <button class="btn btn-outline-secondary btn-sm mt-2 px-4" onclick="window.location.href='/'">Kembali</button>
                 `;
             }
         }
@@ -272,7 +558,6 @@
                 } catch (e) { dateStr = event.date; }
             }
 
-            // 👇 Logika Peta (Google Maps) 👇
             let locationText = event.location || 'TBA';
             let locCheck = locationText.toLowerCase().replace(/\s/g, ''); 
             let mapsQuery = encodeURIComponent(locationText);
@@ -280,19 +565,19 @@
             let gridLokasiHTML = '';
             if (locCheck !== 'tba' && locCheck !== 'comingsoon') {
                 let iframePeta = isStreaming ? '' : `
-                    <div class="mt-2" style="border-radius: 8px; overflow: hidden; position: relative; padding-bottom: 50%; height: 0;">
+                    <div class="mt-2" style="border-radius: 8px; overflow: hidden; position: relative; padding-bottom: 52%; height: 0;">
                         <iframe src="https://maps.google.com/maps?q=${mapsQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen="" loading="lazy"></iframe>
                     </div>
                 `;
 
                 gridLokasiHTML = `
-                    <div style="grid-column: span 2;">
-                        <button class="btn btn-sm btn-outline-secondary w-100 rounded-pill mb-1" type="button" data-bs-toggle="collapse" data-bs-target="#lokasiMap">
+                    <div style="grid-column: span 2; margin-top: 4px;">
+                        <button class="btn btn-map-toggle w-100" type="button" data-bs-toggle="collapse" data-bs-target="#lokasiMap">
                             <i class="bi bi-geo-alt me-1"></i> Lihat Lokasi Peta
                         </button>
                         <div class="collapse mt-2" id="lokasiMap">
-                            <div class="p-2 border rounded text-start" style="background: rgba(0,0,0,0.2); border-color: var(--border-color) !important;">
-                                <div class="info-value" style="font-size: 0.85rem;"><i class="bi bi-geo-alt-fill text-danger me-1"></i> ${locationText}</div>
+                            <div class="map-collapse-box">
+                                <div class="info-value" style="font-size: 0.82rem;"><i class="bi bi-geo-alt-fill text-danger me-1"></i> ${locationText}</div>
                                 ${iframePeta}
                             </div>
                         </div>
@@ -300,7 +585,6 @@
                 `;
             }
 
-            // Simpan data lengkap untuk fitur PDF
             currentTicketData = {
                 eventImg: eventImg,
                 eventName: event.name, 
@@ -321,30 +605,30 @@
             };
 
             const html = `
-                <img src="${eventImg}" class="ticket-poster" alt="Event Poster">
+                <div class="ticket-poster-wrap">
+                    <img src="${eventImg}" class="ticket-poster" alt="Event Poster">
+                </div>
                 
-                <div class="p-3 text-center">
-                    <span class="badge bg-primary text-white mb-2 rounded-pill px-3 py-1">${tierName}</span>
-                    <h4 class="fw-bold mb-1">${event.name}</h4>
-                    <p class="text-muted small mb-0"><i class="bi bi-geo-alt-fill text-danger"></i> ${locationText}</p>
+                <div class="ticket-header-info">
+                    <span class="tier-pill">${tierName}</span>
+                    <h2 class="ticket-event-title">${event.name}</h2>
+                    <p class="ticket-event-loc"><i class="bi bi-geo-alt"></i> ${locationText}</p>
                 </div>
 
                 <div class="ticket-divider"><div class="dashed-line"></div></div>
 
-                <div class="p-4 text-center">
+                <div class="ticket-body-section">
                     ${isStreaming 
-                        ? `<div class="mb-3 p-3 bg-dark border rounded text-start">
-                               <small class="text-muted d-block mb-1">ACCOUNT CREDENTIALS:</small>
-                               <div class="fw-bold" style="white-space: pre-wrap;">${currentTicketData.secretData}</div>
+                        ? `<div class="credentials-box">
+                               <span class="credentials-label">Account Credentials</span>
+                               <div class="credentials-value">${currentTicketData.secretData}</div>
                            </div>` 
-                        : `<p class="small text-muted fw-bold mb-2">Tunjukkan QR Code ini di Pintu Masuk</p>
-                           <div class="qr-box shadow-sm"><img src="${qrUrl}" alt="QR Code" crossorigin="anonymous"></div>`
+                        : `<div class="scan-hint">Tunjukkan QR Code ini di pintu masuk</div>
+                           <div class="qr-box"><img src="${qrUrl}" alt="QR Code" crossorigin="anonymous"></div>`
                     }
                     
-                    <div class="mt-2 mb-3">
-                        <span class="badge bg-light text-dark border fw-bold" style="font-family: monospace; letter-spacing: 2px; font-size: 1rem;">
-                            ${ticket.ticketCode}
-                        </span>
+                    <div class="mt-1">
+                        <span class="code-badge">${ticket.ticketCode}</span>
                     </div>
 
                     <div class="info-grid">
@@ -390,7 +674,6 @@
             document.getElementById('ticketWrapper').style.display = 'block';
         }
 
-        // 👇 Konverter Gambar ke Base64 Anti-Blokir CORS 👇
         async function urlToBase64(url) {
             if (!url || url.startsWith('data:')) return url;
 
@@ -418,7 +701,6 @@
             return url;
         }
 
-        // 👇 Logika Pembuatan PDF (Muat 1 Halaman A5) 👇
         async function downloadPDF() {
             if (!currentTicketData) return;
             const data = currentTicketData;
@@ -434,89 +716,87 @@
 
             const element = document.createElement('div');
             document.body.appendChild(element);
-            element.style.cssText = 'width: 500px; position: absolute; top: 0; left: -9999px; background: #ffffff; color: #000000; font-family: sans-serif;';
+            element.style.cssText = 'width: 500px; position: absolute; top: 0; left: -9999px; background: #ffffff; color: #111827; font-family: sans-serif;';
 
             let contentMiddle = '';
             let labelType = data.isStreaming ? "AKUN PREMIUM" : "TIKET MASUK";
             
             if (data.isStreaming) {
                 contentMiddle = `
-                    <div style="border: 2px solid #000; padding: 10px; margin: 10px 0; text-align: left; background-color: #f8f9fa; border-radius: 8px;">
-                        <p style="margin:0; font-size: 10px; font-weight: bold; color: #555;">ACCOUNT CREDENTIALS:</p>
-                        <p style="margin:6px 0 0 0; font-size: 12px; font-family: monospace; color: #000; line-height: 1.4; white-space: pre-wrap;">${data.secretData}</p>
+                    <div style="border: 1.5px solid #111827; padding: 10px 12px; margin: 10px 0; text-align: left; background-color: #f9fafb; border-radius: 8px;">
+                        <p style="margin:0; font-size: 9.5px; font-weight: bold; color: #6b7280; letter-spacing: 0.5px;">ACCOUNT CREDENTIALS:</p>
+                        <p style="margin:6px 0 0 0; font-size: 12px; font-family: monospace; color: #111827; line-height: 1.4; white-space: pre-wrap;">${data.secretData}</p>
                     </div>`;
             } else {
                 contentMiddle = `
                     <div style="margin: 10px 0;">
-                        <img src="${qrBase64}" style="width: 118px; height: 118px; border: 3px solid #333; padding: 4px; border-radius: 10px; display:block; margin: 0 auto;">
-                        <p style="font-size: 10px; color: #666; margin-top: 4px; margin-bottom: 0; font-weight: 500;">Tunjukkan QR Code &amp; KTP/Identitas di pintu masuk.</p>
+                        <img src="${qrBase64}" style="width: 118px; height: 118px; border: 2px solid #e5e7eb; padding: 5px; border-radius: 10px; display:block; margin: 0 auto;">
+                        <p style="font-size: 10px; color: #6b7280; margin-top: 5px; margin-bottom: 0; font-weight: 500;">Tunjukkan QR Code &amp; KTP/Identitas di pintu masuk.</p>
                     </div>`;
             }
 
             element.innerHTML = `
-                <div id="pdf-print-area-hidden" style="padding: 18px; background-color: #ffffff; border: 1px solid #ddd; page-break-inside: avoid;">
+                <div id="pdf-print-area-hidden" style="padding: 18px; background-color: #ffffff; border: 1px solid #e5e7eb; page-break-inside: avoid;">
                     
-                    <div style="border-bottom: 2px solid #0049CC; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
-                        <h2 style="margin:0; color: #0049CC; font-weight: 900; font-size: 19px; letter-spacing: 1px;">RCELLFEST</h2>
-                        <span style="background: #0049CC; color: white; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: bold; letter-spacing: 1px;">${labelType}</span>
+                    <div style="border-bottom: 2px solid #1d4ed8; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="margin:0; color: #111827; font-weight: 800; font-size: 18px; letter-spacing: -0.3px;">RCELLFEST <span style="color: #1d4ed8;">Tix</span></h2>
+                        <span style="background: #1d4ed8; color: white; padding: 4px 10px; border-radius: 6px; font-size: 9.5px; font-weight: bold; letter-spacing: 0.6px;">${labelType}</span>
                     </div>
                     
-                    <!-- Banner Event -->
-                    <div style="margin-bottom: 12px; height: 95px; border-radius: 8px; overflow: hidden; border: 1px solid #eee; background-color: #f8f9fa; background-image: url('${bannerBase64}'); background-size: cover; background-position: center center;"></div>
+                    <div style="margin-bottom: 12px; height: 95px; border-radius: 8px; overflow: hidden; border: 1px solid #e5e7eb; background-color: #f3f4f6; background-image: url('${bannerBase64}'); background-size: cover; background-position: center center;"></div>
 
                     <div style="text-align: center; margin-bottom: 12px;">
-                        <h1 style="margin: 0; font-size: 17px; line-height: 1.2; font-weight: bold; color: #000;">${data.eventName}</h1>
-                        <span style="display:inline-block; background: #ff9800; color: #000; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; margin-top: 6px; letter-spacing: 1px; text-transform: uppercase;">
-                            ${data.tierName} 
+                        <h1 style="margin: 0; font-size: 17px; line-height: 1.25; font-weight: bold; color: #111827;">${data.eventName}</h1>
+                        <span style="display:inline-block; background: #111827; color: #ffffff; padding: 3px 9px; border-radius: 4px; font-size: 9.5px; font-weight: bold; margin-top: 6px; letter-spacing: 0.8px; text-transform: uppercase;">
+                            ${data.tierName}
                         </span>
-                        <p style="margin: 6px 0 0 0; color: #555; font-size: 11px; font-weight: 500;">${data.date} | ${data.location}</p>
+                        <p style="margin: 6px 0 0 0; color: #4b5563; font-size: 11px; font-weight: 500;">${data.date} | ${data.location}</p>
                     </div>
 
-                    <!-- Kotak Informasi Pemegang Tiket (2 Baris Rapi) -->
-                    <div style="background: #f0f7ff; border: 1px solid #cce5ff; padding: 10px 12px; border-radius: 8px; margin-bottom: 10px; text-align: left;">
+                    <div style="background: #f9fafb; border: 1px solid #e5e7eb; padding: 10px 12px; border-radius: 8px; margin-bottom: 10px; text-align: left;">
                         <div style="display: flex; justify-content: space-between; gap: 6px;">
                             <div style="width: 31%;">
-                                <p style="margin:0; font-size: 8.5px; color:#555; font-weight:bold;">NAMA PEMESAN</p>
-                                <p style="margin:2px 0 0 0; font-size: 11px; color:#000; font-weight:bold; word-break: break-word;">${data.buyerName}</p>
+                                <p style="margin:0; font-size: 8.5px; color:#6b7280; font-weight:bold;">NAMA PEMESAN</p>
+                                <p style="margin:2px 0 0 0; font-size: 11px; color:#111827; font-weight:bold; word-break: break-word;">${data.buyerName}</p>
                             </div>
                             <div style="width: 31%;">
-                                <p style="margin:0; font-size: 8.5px; color:#555; font-weight:bold;">NIK</p>
-                                <p style="margin:2px 0 0 0; font-size: 11px; color:#000; font-weight:bold; font-family: monospace;">${data.buyerNik}</p>
+                                <p style="margin:0; font-size: 8.5px; color:#6b7280; font-weight:bold;">NIK</p>
+                                <p style="margin:2px 0 0 0; font-size: 11px; color:#111827; font-weight:bold; font-family: monospace;">${data.buyerNik}</p>
                             </div>
                             <div style="width: 22%;">
-                                <p style="margin:0; font-size: 8.5px; color:#555; font-weight:bold;">TGL LAHIR</p>
-                                <p style="margin:2px 0 0 0; font-size: 10.5px; color:#000; font-weight:bold;">${data.buyerBirthDate}</p>
+                                <p style="margin:0; font-size: 8.5px; color:#6b7280; font-weight:bold;">TGL LAHIR</p>
+                                <p style="margin:2px 0 0 0; font-size: 10.5px; color:#111827; font-weight:bold;">${data.buyerBirthDate}</p>
                             </div>
                             <div style="width: 16%;">
-                                <p style="margin:0; font-size: 8.5px; color:#555; font-weight:bold;">GENDER</p>
-                                <p style="margin:2px 0 0 0; font-size: 10.5px; color:#000; font-weight:bold;">${data.buyerGender}</p>
+                                <p style="margin:0; font-size: 8.5px; color:#6b7280; font-weight:bold;">GENDER</p>
+                                <p style="margin:2px 0 0 0; font-size: 10.5px; color:#111827; font-weight:bold;">${data.buyerGender}</p>
                             </div>
                         </div>
 
-                        <div style="display: flex; justify-content: space-between; gap: 6px; border-top: 1px dashed #b8daff; padding-top: 7px; margin-top: 7px;">
+                        <div style="display: flex; justify-content: space-between; gap: 6px; border-top: 1px dashed #d1d5db; padding-top: 7px; margin-top: 7px;">
                             <div style="width: 38%;">
-                                <p style="margin:0; font-size: 8.5px; color:#555; font-weight:bold;">NO. WHATSAPP</p>
-                                <p style="margin:2px 0 0 0; font-size: 11px; color:#000; font-weight:bold;">${data.buyerPhone}</p>
+                                <p style="margin:0; font-size: 8.5px; color:#6b7280; font-weight:bold;">NO. WHATSAPP</p>
+                                <p style="margin:2px 0 0 0; font-size: 11px; color:#111827; font-weight:bold;">${data.buyerPhone}</p>
                             </div>
                             <div style="width: 30%;">
-                                <p style="margin:0; font-size: 8.5px; color:#555; font-weight:bold;">JUMLAH</p>
-                                <p style="margin:2px 0 0 0; font-size: 11px; color:#ff0000; font-weight:bold;">${data.quantity || 1} TIKET</p>
+                                <p style="margin:0; font-size: 8.5px; color:#6b7280; font-weight:bold;">JUMLAH</p>
+                                <p style="margin:2px 0 0 0; font-size: 11px; color:#1d4ed8; font-weight:bold;">${data.quantity || 1} TIKET</p>
                             </div>
                             <div style="width: 32%;">
-                                <p style="margin:0; font-size: 8.5px; color:#555; font-weight:bold;">METODE BAYAR</p>
-                                <p style="margin:2px 0 0 0; font-size: 11px; color:#000; font-weight:bold;">${data.paymentMethod}</p>
+                                <p style="margin:0; font-size: 8.5px; color:#6b7280; font-weight:bold;">METODE BAYAR</p>
+                                <p style="margin:2px 0 0 0; font-size: 11px; color:#111827; font-weight:bold;">${data.paymentMethod}</p>
                             </div>
                         </div>
                     </div>
 
                     <div style="text-align: center;">${contentMiddle}</div>
                     
-                    <div style="background: #f8f9fa; padding: 10px; text-align: center; border-radius: 8px; border: 1px solid #eee;">
-                        <p style="margin:0; font-size: 8.5px; color: #999; font-weight:bold; letter-spacing: 1px;">KODE TIKET / BOOKING ID</p>
-                        <p style="margin:2px 0 0 0; font-size: 18px; font-weight: bold; letter-spacing: 4px; font-family: monospace; color: #000;">${data.code}</p>
+                    <div style="background: #f9fafb; padding: 10px; text-align: center; border-radius: 8px; border: 1px solid #e5e7eb;">
+                        <p style="margin:0; font-size: 8.5px; color: #6b7280; font-weight:bold; letter-spacing: 1px;">KODE TIKET / BOOKING ID</p>
+                        <p style="margin:2px 0 0 0; font-size: 18px; font-weight: bold; letter-spacing: 4px; font-family: monospace; color: #111827;">${data.code}</p>
                     </div>
                     
-                    <div style="margin-top: 10px; text-align: center; font-size: 8.5px; color: #aaa; border-top: 1px dashed #ccc; padding-top: 8px;">
+                    <div style="margin-top: 10px; text-align: center; font-size: 8.5px; color: #9ca3af; border-top: 1px dashed #d1d5db; padding-top: 8px;">
                         <p style="margin:0;">Printed automatically by RCELLFEST System. | www.rcellfest.my.id</p>
                     </div>
                 </div>
