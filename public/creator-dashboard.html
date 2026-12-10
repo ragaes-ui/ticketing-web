@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Creator Dashboard | RCELLFEST</title>
-    <!-- 👇 PENGATURAN PWA & KHUSUS APPLE iOS 👇 -->
+    <!-- PENGATURAN PWA & KHUSUS APPLE iOS -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#1d4ed8">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RCELLFEST">
@@ -23,10 +23,11 @@
         }
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><filter id='g'><feGaussianBlur stdDeviation='30' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><rect width='512' height='512' rx='100' fill='%23111' /><circle cx='256' cy='256' r='130' fill='%23ff00ff' filter='url(%23g)' opacity='0.6'/><circle cx='140' cy='160' r='18' fill='%2300ffff' /><circle cx='110' cy='200' r='10' fill='%23ff00ff' /><circle cx='380' cy='140' r='15' fill='%2300ffff' /><circle cx='410' cy='360' r='20' fill='%23ff00ff' /><circle cx='370' cy='390' r='12' fill='%2300ffff' /><circle cx='120' cy='370' r='14' fill='%2300ffff' /><text x='256' y='320' font-family='Impact, sans-serif' font-style='italic' font-size='160' fill='%23ffffff' stroke='%2300ffff' stroke-width='12' stroke-linejoin='round' text-anchor='middle'>RCM</text><path d='M190,320 C190,380 205,380 205,320' fill='%23ffffff' stroke='%2300ffff' stroke-width='8'/><path d='M260,320 C260,400 275,400 275,320' fill='%23ffffff' stroke='%2300ffff' stroke-width='8'/><path d='M330,320 C330,360 340,360 340,320' fill='%23ffffff' stroke='%2300ffff' stroke-width='8'/></svg>">
-    <!-- 📚 LIBRARIES SUPER LENGKAP -->
+
+    <!-- LIBRARIES -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -34,66 +35,533 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     
     <style>
-        /* =================================================== */
-        /* 🔥 VARIABEL WARNA (DARK & LIGHT MODE PROFESIONAL) 🔥 */
-        /* =================================================== */
+        /* ===================================================
+           DESIGN TOKENS (CLEAN SAAS WORKSPACE)
+           =================================================== */
         :root[data-theme="dark"] {
-            --bg-dark: #0a0a0a;      /* Hitam pekat premium ala OLED */
-            --bg-card: #141414;      /* Abu-abu super gelap untuk kedalaman kartu */
-            --primary: #3b82f6;      /* Biru yang lebih menyala di latar gelap */
-            --text-main: #f4f4f5;    /* Putih tajam tapi tidak menyilaukan mata */
-            --text-muted: #a1a1aa;    /* Abu-abu metalik elegan untuk teks deskripsi */
-            --border-color: #27272a; /* Garis batas tipis yang sangat halus */
-            --input-bg: #000000;     /* Kolom input hitam pekat agar menjorok ke dalam */
+            color-scheme: dark;
+            --bg-dark: #09090b;
+            --bg-card: #121215;
+            --bg-surface: #18181b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-soft: rgba(59, 130, 246, 0.14);
+            --text-main: #fafafa;
+            --text-secondary: #d4d4d8;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+            --border-strong: #3f3f46;
+            --input-bg: #18181b;
             --input-border: #3f3f46;
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
+            --shadow-modal: 0 16px 36px rgba(0, 0, 0, 0.55);
         }
 
         :root[data-theme="light"] {
-            --bg-dark: #f8fafc; 
+            color-scheme: light;
+            --bg-dark: #f9fafb;
             --bg-card: #ffffff;
-            --primary: #2563eb; 
-            --text-main: #0f172a; 
-            --text-muted: #64748b; 
-            --border-color: #e2e8f0;
-            --input-bg: #f1f5f9;
-            --input-border: #cbd5e1;
+            --bg-surface: #f3f4f6;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --primary-soft: #eff6ff;
+            --text-main: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --border-strong: #d1d5db;
+            --input-bg: #ffffff;
+            --input-border: #d1d5db;
+            --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.04);
+            --shadow-modal: 0 16px 36px rgba(0, 0, 0, 0.12);
         }
-        
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark); color: var(--text-main); margin: 0; display: flex; height: 100vh; overflow: hidden; transition: 0.3s; }
-        
-        .sidebar { width: 260px; background-color: var(--bg-card); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; transition: 0.3s; z-index: 1000; }
-        .sidebar-brand { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-weight: 900; color: var(--text-main); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); }
-        .sidebar-brand i { color: var(--primary); font-size: 1.5rem; margin-right: 8px; }
-        
-        .nav-sidebar { list-style: none; padding: 20px 0; margin: 0; flex-grow: 1; overflow-y: auto; }
-        .nav-item-side { padding: 12px 25px; color: var(--text-muted); cursor: pointer; font-weight: 500; transition: 0.2s; display: flex; align-items: center; gap: 15px; margin-bottom: 5px; border-right: 3px solid transparent; }
-        .nav-item-side:hover { color: var(--text-main); background: rgba(128,128,128,0.1); }
-        .nav-item-side.active { color: var(--primary); background: rgba(37, 99, 235, 0.1); border-right-color: var(--primary); font-weight: 700; }
-        
-        .main-content { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
-        .topbar { height: 76px; background-color: var(--bg-card); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; transition: 0.3s; }
-        .content-area { padding: 30px; overflow-y: auto; flex-grow: 1; }
-        
-        .card-custom { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); margin-bottom: 20px; transition: 0.3s; }
-        
-        .form-control, .form-select { background-color: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-main) !important; border-radius: 8px; padding: 12px 15px; transition: 0.3s; }
-        .form-control:focus, .form-select:focus { background-color: var(--input-bg); border-color: var(--primary); color: var(--text-main); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
-        
-        .text-muted, .text-white-50 { color: var(--text-muted) !important; } 
-        .form-label { color: var(--text-main) !important; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
-        ::placeholder { color: #94a3b8 !important; opacity: 1 !important; }
 
-        .modal-content { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; color: var(--text-main); }
-        .table-custom { --bs-table-bg: transparent; --bs-table-color: var(--text-main); --bs-table-border-color: var(--border-color); }
-        .img-preview-box { width: 100%; height: 140px; border: 2px dashed var(--border-color); border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 8px; background: var(--input-bg); }
-        .img-preview-box img { width: 100%; height: 100%; object-fit: cover; }
-        .tier-row { background: var(--input-bg); border: 1px solid var(--border-color); padding: 15px; border-radius: 16px; margin-bottom: 12px; position: relative; }
-        .btn-remove-tier { position: absolute; top: -8px; right: -8px; border-radius: 50%; width: 28px; height: 28px; padding: 0; font-size: 12px; display: flex; align-items: center; justify-content: center; }
-        .promo-ticket { border: 1px dashed #10b981; background: rgba(16, 185, 129, 0.05); border-radius: 16px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
 
-        @media (max-width: 768px) { .sidebar { position: fixed; left: -260px; height: 100%; } .sidebar.show { left: 0; } .topbar { padding: 0 15px; } .content-area { padding: 15px; } }
+        /* ===================================================
+           SIDEBAR
+           =================================================== */
+        .sidebar {
+            width: 256px;
+            background-color: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: left 0.25s ease, background-color 0.2s ease;
+            z-index: 1030;
+        }
 
-        /* 🔥 CSS TIKET GELANG (TSC PRINTER) 🔥 */
+        .sidebar-brand {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-brand img {
+            height: 34px;
+            width: 34px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-right: 10px;
+        }
+
+        .brand-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            line-height: 1.15;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: var(--primary);
+        }
+
+        .nav-sidebar {
+            list-style: none;
+            padding: 14px 12px;
+            margin: 0;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .nav-item-side {
+            padding: 10px 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.86rem;
+            border-radius: 8px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item-side i {
+            font-size: 1.05rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-item-side:hover {
+            color: var(--text-main);
+            background-color: var(--bg-surface);
+        }
+
+        .nav-item-side.active {
+            color: var(--primary);
+            background-color: var(--primary-soft);
+            font-weight: 700;
+        }
+
+        .sidebar-footer {
+            padding: 14px 12px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-side-action {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 9px 14px;
+            border-radius: 8px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-side-action:hover {
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+
+        .btn-side-action.logout {
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.28);
+            background: rgba(239, 68, 68, 0.06);
+        }
+
+        .btn-side-action.logout:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+
+        .sidebar-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1020;
+        }
+
+        .sidebar-backdrop.show {
+            display: block;
+        }
+
+        /* ===================================================
+           MAIN CONTENT & TOPBAR
+           =================================================== */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 64px;
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            flex-shrink: 0;
+        }
+
+        .topbar-btn {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 8px;
+            height: 34px;
+            padding: 0 11px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .topbar-btn:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-dark);
+        }
+
+        .eo-avatar {
+            width: 34px;
+            height: 34px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        .content-area {
+            padding: 26px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        /* ===================================================
+           CARDS, STATS & SECTIONS
+           =================================================== */
+        .card-custom {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-val {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .section-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        /* ===================================================
+           FORMS & INPUTS
+           =================================================== */
+        .form-label {
+            color: var(--text-secondary) !important;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+        }
+
+        .form-control,
+        .form-select {
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-main) !important;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 0.88rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-control-sm,
+        .form-select-sm {
+            padding: 7px 10px;
+            font-size: 0.82rem;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background-color: var(--input-bg);
+            border-color: var(--primary);
+            color: var(--text-main);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .input-group-text {
+            background-color: var(--bg-surface) !important;
+            border-color: var(--input-border) !important;
+            color: var(--text-muted);
+        }
+
+        option {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        ::placeholder {
+            color: var(--text-muted) !important;
+            opacity: 0.72 !important;
+        }
+
+        .text-muted,
+        .text-white-50 {
+            color: var(--text-muted) !important;
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+
+        /* ===================================================
+           TABLES, MODALS & PREVIEWS
+           =================================================== */
+        .table-custom {
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--text-main);
+            --bs-table-border-color: var(--border-color);
+            font-size: 0.86rem;
+        }
+
+        .table-custom thead th {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            background-color: var(--bg-surface);
+            padding: 11px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table-custom tbody td {
+            padding: 12px;
+            vertical-align: middle;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            color: var(--text-main);
+            box-shadow: var(--shadow-modal);
+        }
+
+        .img-preview-box {
+            width: 100%;
+            height: 136px;
+            border: 1.5px dashed var(--border-strong);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-top: 8px;
+            background: var(--bg-surface);
+        }
+
+        .img-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tier-row {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .btn-remove-tier {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .promo-ticket {
+            border: 1px dashed var(--border-strong);
+            background: var(--bg-surface);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        /* ===================================================
+           MENU LOADER & SWEETALERT
+           =================================================== */
+        #menuLoader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.18s ease, visibility 0.18s;
+        }
+
+        #menuLoader.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .spinner-custom {
+            width: 2.2rem;
+            height: 2.2rem;
+            color: var(--primary);
+        }
+
+        .swal-blur-backdrop {
+            backdrop-filter: blur(4px) !important;
+            -webkit-backdrop-filter: blur(4px) !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+        }
+
+        .swal-custom-popup,
+        .swal2-popup {
+            border-radius: 14px !important;
+            border: 1px solid var(--border-color) !important;
+            background: var(--bg-card) !important;
+            color: var(--text-main) !important;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -260px;
+                height: 100%;
+            }
+            .sidebar.show {
+                left: 0;
+            }
+            .topbar {
+                padding: 0 14px;
+            }
+            .content-area {
+                padding: 16px;
+            }
+            .card-custom {
+                padding: 16px;
+            }
+        }
+
+        /* ===================================================
+           CSS TIKET GELANG (TSC PRINTER - UTUH)
+           =================================================== */
         #printGelangArea { display: none; }
         @media print {
             body > *:not(#printGelangArea) { display: none !important; }
@@ -115,42 +583,15 @@
             .gelang-bottom .date-text { font-size: 9px; font-weight: bold; color: #000; }
             @page { size: 250mm 25mm; margin: 0; }
         }
-        /* ========================================== */
-        /* 🔥 EFEK LOADING TRANSISI MENU 🔥 */
-        /* ========================================== */
-        #menuLoader {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bg-dark); z-index: 99999;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s;
-        }
-        #menuLoader.show { opacity: 1; visibility: visible; }
-        .spinner-custom { width: 3rem; height: 3rem; color: var(--primary); }
-        /* ========================================== */
-        /* 🔥 POPUP STANDAR PROFESIONAL 🔥 */
-        /* ========================================== */
-        .swal-blur-backdrop {
-            backdrop-filter: blur(5px) !important;
-            -webkit-backdrop-filter: blur(5px) !important;
-            background: rgba(0, 0, 0, 0.5) !important;
-        }
-        .swal-custom-popup {
-            border: 1px solid var(--border-color) !important;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3) !important;
-            padding-top: 1rem !important;
-        }
     </style>
-<!-- CEK LOGIN INSTAN & ANTI-BACK CACHE -->
-<!-- ANTI-BACK CACHE & HIDE PAGE -->
-<!-- ANTI-BACK CACHE & HIDE PAGE -->
+
+    <!-- ANTI-BACK CACHE & HIDE PAGE -->
     <style id="antiBocor"> html { display: none !important; } </style>
     <script>
         function verifikasiKeamanan() {
             if (!localStorage.getItem('organizerData') || !localStorage.getItem('organizerToken')) {
-                // Jika tidak ada token, paksa ke halaman login
                 window.location.replace('/creator-auth');
             } else {
-                // Jika aman, hapus CSS penutup layar
                 const pelindung = document.getElementById('antiBocor');
                 if (pelindung) pelindung.remove();
             }
@@ -158,137 +599,153 @@
         
         verifikasiKeamanan();
 
-        // Jika browser memaksa memuat dari memori (BFCache), paksa muat ulang halaman
         window.addEventListener('pageshow', function (event) {
             if (event.persisted) {
                 window.location.reload();
             }
         });
 
-        // ==========================================
-        // OBAT ANTI PANAS & HEMAT BATERAI (VISIBILITY API)
-        // ==========================================
         let isAppAwake = true;
-
         document.addEventListener("visibilitychange", () => {
             if (document.hidden) {
                 isAppAwake = false;
-                console.log("Dasbor ditidurkan. Menghemat baterai...");
             } else {
                 isAppAwake = true;
-                console.log("Dasbor dibangunkan. Memuat data terbaru...");
             }
         });
     </script>
 </head>
 <body>
-<!-- 👇 WADAH LOADING TRANSISI MENU 👇 -->
+    <!-- LOADING TRANSISI MENU -->
     <div id="menuLoader">
         <div class="spinner-border spinner-custom" role="status"></div>
-        <div class="mt-3 fw-bold text-muted small" style="letter-spacing: 2px;">MEMUAT...</div>
+        <div class="mt-2 fw-semibold text-muted small">Memuat...</div>
     </div>
-    <!-- 👆 ---------------------------- 👆 -->
+
+    <!-- BACKDROP SIDEBAR MOBILE -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileSidebar(false)"></div>
+
     <!-- SIDEBAR -->
     <div class="sidebar" id="sidebar">
-        
-        <!-- BAGIAN LOGO (Sudah ditutup rapi) -->
         <div class="sidebar-brand">
             <div class="d-flex align-items-center">
-                <!-- Pastikan link src gambar di bawah ini aktif/benar -->
-                <img src="https://i.ibb.co/GvpPC8Fg/rcm-logo.jpg" alt="Logo RCM" style="height: 38px; width: auto; margin-right: 12px; border-radius: 8px;">
-                
+                <img src="https://i.ibb.co/GvpPC8Fg/rcm-logo.jpg" alt="Logo RCM">
                 <div class="d-flex flex-column justify-content-center text-start">
-                    <span style="font-size: 1rem; font-weight: 900; letter-spacing: 0.5px; line-height: 1.1;">RCELLFEST</span>
-                    <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">CREATOR MANAGER</span>
+                    <span class="brand-title">RCELLFEST</span>
+                    <span class="brand-sub">CREATOR MANAGER</span>
                 </div>
             </div>
-            
-            <button class="btn btn-sm btn-outline-secondary d-md-none border-0" onclick="document.getElementById('sidebar').classList.remove('show')">
+            <button class="btn btn-sm d-md-none border-0 text-muted" onclick="toggleMobileSidebar(false)">
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>
         
-        <!-- BAGIAN MENU TENGAH -->
         <ul class="nav-sidebar">
-            <li class="nav-item-side active" onclick="switchMenu('dashboard')"><i class="bi bi-grid-1x2-fill fs-5"></i> <span data-i18n="menu_dash">Ringkasan Dasbor</span></li>
-            <li class="nav-item-side" onclick="switchMenu('create')"><i class="bi bi-calendar-plus-fill fs-5"></i> <span data-i18n="menu_create">Buat Event Baru</span></li>
-            <li class="nav-item-side" onclick="switchMenu('myevents')"><i class="bi bi-collection-play-fill fs-5"></i> <span data-i18n="menu_events">Event Saya</span></li>
-            <li class="nav-item-side" onclick="switchMenu('buyers')"><i class="bi bi-receipt fs-5"></i> <span data-i18n="menu_buyers">Pesanan & Tiket</span></li>
-            <li class="nav-item-side" onclick="switchMenu('promo')"><i class="bi bi-ticket-perforated fs-5"></i> <span data-i18n="menu_promo">Kelola Promo</span></li>
-            <li class="nav-item-side" onclick="switchMenu('scanner')"><i class="bi bi-qr-code-scan fs-5"></i> <span data-i18n="menu_scan">Scan Tiket</span></li>
-            <li class="nav-item-side" onclick="switchMenu('rundown')"><i class="bi bi-calendar2-range fs-5"></i> <span data-i18n="menu_rundown">Kelola Rundown</span></li>
+            <li class="nav-item-side active" onclick="switchMenu('dashboard')"><i class="bi bi-grid-1x2"></i> <span data-i18n="menu_dash">Ringkasan Dasbor</span></li>
+            <li class="nav-item-side" onclick="switchMenu('create')"><i class="bi bi-calendar-plus"></i> <span data-i18n="menu_create">Buat Event Baru</span></li>
+            <li class="nav-item-side" onclick="switchMenu('myevents')"><i class="bi bi-collection-play"></i> <span data-i18n="menu_events">Event Saya</span></li>
+            <li class="nav-item-side" onclick="switchMenu('buyers')"><i class="bi bi-receipt"></i> <span data-i18n="menu_buyers">Pesanan & Tiket</span></li>
+            <li class="nav-item-side" onclick="switchMenu('promo')"><i class="bi bi-ticket-perforated"></i> <span data-i18n="menu_promo">Kelola Promo</span></li>
+            <li class="nav-item-side" onclick="switchMenu('scanner')"><i class="bi bi-qr-code-scan"></i> <span data-i18n="menu_scan">Scan Tiket</span></li>
+            <li class="nav-item-side" onclick="switchMenu('rundown')"><i class="bi bi-calendar2-range"></i> <span data-i18n="menu_rundown">Kelola Rundown</span></li>
         </ul>
 
-        <!-- BAGIAN TOMBOL BAWAH -->
-        <div class="p-3 border-top" style="border-color: var(--border-color) !important;">
-            <button onclick="openSettingsModal()" class="btn btn-outline-info w-100 rounded-pill fw-bold mb-2">
-                <i class="bi bi-gear-fill me-2"></i> <span data-i18n="btn_settings">Pengaturan</span>
+        <div class="sidebar-footer">
+            <button onclick="openSettingsModal()" class="btn-side-action">
+                <i class="bi bi-gear"></i> <span data-i18n="btn_settings">Pengaturan</span>
             </button>
-            <button onclick="logoutCreator()" class="btn btn-outline-danger w-100 rounded-pill fw-bold">
-                <i class="bi bi-box-arrow-left me-2"></i> <span data-i18n="btn_logout">Keluar</span>
+            <button onclick="logoutCreator()" class="btn-side-action logout">
+                <i class="bi bi-box-arrow-left"></i> <span data-i18n="btn_logout">Keluar</span>
             </button>
         </div>
-
     </div>
 
     <!-- MAIN CONTENT -->
     <div class="main-content">
-<!-- TOPBAR -->
+        <!-- TOPBAR -->
         <div class="topbar">
-            <!-- Kiri: Tombol Hamburger & Judul -->
             <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-outline-secondary d-md-none border-0 p-1" onclick="document.getElementById('sidebar').classList.toggle('show')">
-                    <i class="bi bi-list fs-3"></i>
+                <button class="topbar-btn d-md-none px-2" onclick="toggleMobileSidebar(true)" aria-label="Menu">
+                    <i class="bi bi-list fs-5"></i>
                 </button>
-                <h5 class="fw-bold m-0 d-none d-sm-block" id="pageTitle" data-i18n="menu_dash">Ringkasan Dasbor</h5>
+                <h6 class="fw-bold m-0" id="pageTitle" data-i18n="menu_dash">Ringkasan Dasbor</h6>
             </div>
             
-            <!-- Kanan: Tombol Tema, Bahasa & Profil -->
-            <div class="d-flex align-items-center gap-2 gap-md-3">
-                <button onclick="toggleTheme()" class="btn btn-sm btn-outline-secondary rounded-circle border-0 fs-5" id="theme-btn" title="Ubah Tema" style="width: 35px; height: 35px; padding: 0;">
-                    <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+            <div class="d-flex align-items-center gap-2">
+                <button onclick="toggleTheme()" class="topbar-btn" id="theme-btn" title="Ubah Tema" style="width: 34px; padding: 0;">
+                    <i class="bi bi-sun-fill" id="theme-icon"></i>
                 </button>
-                <button onclick="toggleLanguage()" class="btn btn-sm btn-primary rounded-pill fw-bold px-2 px-md-3" id="lang-btn" title="Ubah Bahasa" style="font-size: 0.8rem;">ID</button>
+                <button onclick="toggleLanguage()" class="topbar-btn" id="lang-btn" title="Ubah Bahasa">ID</button>
                 
-                <!-- Nama hanya muncul di laptop/tablet -->
-                <div class="text-end ms-1 d-none d-md-block">
-                    <h6 class="m-0 fw-bold" id="eoNameDisplay">Loading...</h6>
-                    <small class="text-success"><i class="bi bi-check-circle-fill"></i> <span data-i18n="txt_verified">Verified Organizer</span></small>
+                <div class="text-end ms-2 d-none d-md-block">
+                    <div class="fw-bold" style="font-size: 0.86rem; line-height: 1.2;" id="eoNameDisplay">Loading...</div>
+                    <small class="text-success" style="font-size: 0.72rem; font-weight: 600;"><i class="bi bi-patch-check-fill"></i> <span data-i18n="txt_verified">Verified Organizer</span></small>
                 </div>
-                <!-- Ikon Profil selalu muncul -->
-                <div style="width: 35px; height: 35px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 0.9rem; flex-shrink: 0;">EO</div>
+                <div class="eo-avatar">EO</div>
             </div>
         </div>
 
-        <!-- ============================================== -->
-        <!-- AREA 1: DASHBOARD -->
-        <!-- ============================================== -->
+        <!-- ==============================================
+             AREA 1: DASHBOARD
+             ============================================== -->
         <div class="content-area" id="dashboardArea">
-            <h3 class="fw-bold mb-1"><span data-i18n="dash_hello">Halo,</span> <span id="dashEoName" class="text-primary">Kreator</span>! 👋</h3>
-            <p class="text-muted mb-4" data-i18n="dash_desc">Selamat datang di pusat kendali penjualan event Anda.</p>
-            
-            <div class="row g-4 mb-4">
-                <div class="col-md-4"><div class="card-custom text-center" style="border-bottom: 4px solid var(--primary); padding: 20px;"><h6 class="fw-bold mb-2 text-muted" style="font-size: 0.75rem; letter-spacing: 1.5px;" data-i18n="stat_rev">TOTAL PENDAPATAN</h6><h3 class="fw-bold text-primary m-0" id="statPendapatan">Rp 0</h3></div></div>
-                <div class="col-md-4"><div class="card-custom text-center" style="border-bottom: 4px solid #10b981; padding: 20px;"><h6 class="fw-bold mb-2 text-muted" style="font-size: 0.75rem; letter-spacing: 1.5px;" data-i18n="stat_sold">TIKET TERJUAL</h6><h3 class="fw-bold text-success m-0" id="statTiket">0</h3></div></div>
-                <div class="col-md-4"><div class="card-custom text-center" style="border-bottom: 4px solid #f59e0b; padding: 20px;"><h6 class="fw-bold mb-2 text-muted" style="font-size: 0.75rem; letter-spacing: 1.5px;" data-i18n="stat_total">TOTAL EVENT ANDA</h6><h3 class="fw-bold text-warning m-0" id="statTotalEvents">0</h3></div></div>
+            <div class="mb-4">
+                <h4 class="fw-bold mb-1" style="letter-spacing: -0.4px;">
+                    <span data-i18n="dash_hello">Halo,</span> <span id="dashEoName" style="color: var(--primary);">Kreator</span>
+                </h4>
+                <p class="text-muted small mb-0" data-i18n="dash_desc">Selamat datang di pusat kendali penjualan event Anda.</p>
             </div>
             
-            <div class="row g-4 mb-4">
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-label">
+                            <span data-i18n="stat_rev">TOTAL PENDAPATAN</span>
+                            <i class="bi bi-wallet2 text-primary fs-6"></i>
+                        </div>
+                        <h3 class="stat-val" id="statPendapatan">Rp 0</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-label">
+                            <span data-i18n="stat_sold">TIKET TERJUAL</span>
+                            <i class="bi bi-ticket-perforated text-success fs-6"></i>
+                        </div>
+                        <h3 class="stat-val text-success" id="statTiket">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-label">
+                            <span data-i18n="stat_total">TOTAL EVENT ANDA</span>
+                            <i class="bi bi-calendar2-event text-warning fs-6"></i>
+                        </div>
+                        <h3 class="stat-val text-warning" id="statTotalEvents">0</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-3">
                 <div class="col-lg-8">
-                    <div class="card-custom h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h6 class="fw-bold text-info m-0" data-i18n="chart_title">Grafik Pendapatan (7 Hari)</h6>
-                            <button onclick="cetakLaporanEO()" class="btn btn-danger btn-sm rounded-pill px-3 fw-bold"><i class="bi bi-file-pdf me-1"></i> PDF</button>
+                    <div class="card-custom h-100 mb-0">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h6 class="fw-bold m-0" data-i18n="chart_title">Grafik Pendapatan (7 Hari)</h6>
+                            <button onclick="cetakLaporanEO()" class="btn btn-outline-danger btn-sm px-3">
+                                <i class="bi bi-file-pdf me-1"></i> PDF
+                            </button>
                         </div>
                         <div style="height: 280px;"><canvas id="revenueChart"></canvas></div>
                     </div>
                 </div>
                 <div class="col-lg-4">
-                    <div class="card-custom h-100">
-                        <h6 class="fw-bold text-info mb-3" data-i18n="recent_trx">Transaksi Terakhir</h6>
+                    <div class="card-custom h-100 mb-0">
+                        <h6 class="fw-bold mb-3" data-i18n="recent_trx">Transaksi Terakhir</h6>
                         <div class="table-responsive" style="max-height: 280px; overflow-y: auto;">
-                            <table class="table table-custom small align-middle text-nowrap">
-                                <tbody id="tabelLaporanEO"><tr><td class="text-center py-4 text-muted" data-i18n="txt_no_trx">Belum ada transaksi</td></tr></tbody>
+                            <table class="table table-custom small align-middle text-nowrap mb-0">
+                                <tbody id="tabelLaporanEO">
+                                    <tr><td class="text-center py-4 text-muted" data-i18n="txt_no_trx">Belum ada transaksi</td></tr>
+                                </tbody>
                             </table>
                         </div>
                     </div>
@@ -296,38 +753,68 @@
             </div>
         </div>
 
-        <!-- ============================================== -->
-        <!-- AREA 2: BUAT EVENT BARU -->
-        <!-- ============================================== -->
+        <!-- ==============================================
+             AREA 2: BUAT EVENT BARU
+             ============================================== -->
         <div class="content-area d-none" id="createEventArea">
-            <div class="card-custom">
+            <div class="card-custom" style="max-width: 880px;">
                 <form id="formEvent">
                     <div class="mb-3">
                         <label class="form-label" data-i18n="lbl_banner">Poster Event / Banner</label>
                         <input type="file" id="eventImageFile" class="form-control" accept="image/*" onchange="previewLocalImage(this, 'addPreview', 'addTxt')">
-                        <small class="text-info mt-1 d-block" style="font-size: 0.75rem;">*Gambar akan otomatis masuk ke Supabase</small>
-                        <div class="img-preview-box"><img id="addPreview" style="display:none;"> <span id="addTxt" class="text-muted small"><i class="bi bi-image fs-4"></i></span></div>
+                        <small class="text-muted mt-1 d-block" style="font-size: 0.74rem;">*Gambar akan otomatis diunggah ke penyimpanan cloud</small>
+                        <div class="img-preview-box">
+                            <img id="addPreview" style="display:none;">
+                            <span id="addTxt" class="text-muted small"><i class="bi bi-image fs-4"></i></span>
+                        </div>
                     </div>
-                    <div class="mb-3 p-3 mt-3" style="border: 1px dashed var(--border-color); border-radius: 12px;"><label class="form-label text-info"><i class="bi bi-people-fill me-1"></i> <span data-i18n="lbl_lineup">Poster Line Up</span></label><div id="addLineups"></div><button type="button" class="btn btn-sm btn-outline-info mt-2" onclick="addLineupRow('addLineups')"><i class="bi bi-plus-lg"></i> <span data-i18n="btn_add_lineup">Tambah</span></button></div>
-                    <div class="row g-3 mb-3"><div class="col-md-6"><label class="form-label" data-i18n="lbl_category">Kategori</label><select id="category" class="form-select"><option value="General">General</option><option value="Konser">Konser</option><option value="Olahraga">Olahraga</option><option value="Streaming">Streaming</option></select></div><div class="col-md-6"><label class="form-label text-warning"><i class="bi bi-bank me-1"></i> <span data-i18n="lbl_tax">Pajak Event (%)</span></label><input type="number" id="taxRate" class="form-control" placeholder="0" min="0" max="100"></div></div>
-                    <div class="mb-3"><label class="form-label" data-i18n="lbl_event_name">Nama Event</label><input type="text" id="name" class="form-control" required></div>
 
-                    <!-- 👇 INPUT MEDIA SOSIAL & LOGO PENYELENGGARA 👇 -->
-                    <div class="mb-3 p-3" style="background: rgba(59, 130, 246, 0.05); border: 1px dashed rgba(59, 130, 246, 0.35); border-radius: 12px;">
-                        <label class="form-label text-info mb-2 d-block"><i class="bi bi-share-fill me-1"></i> Media Sosial & Logo EO (Opsional)</label>
+                    <div class="section-box mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label class="form-label mb-0"><i class="bi bi-people text-primary me-1"></i> <span data-i18n="lbl_lineup">Poster Line Up</span></label>
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="addLineupRow('addLineups')">
+                                <i class="bi bi-plus-lg"></i> <span data-i18n="btn_add_lineup">Tambah</span>
+                            </button>
+                        </div>
+                        <div id="addLineups"></div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label" data-i18n="lbl_category">Kategori</label>
+                            <select id="category" class="form-select">
+                                <option value="General">General</option>
+                                <option value="Konser">Konser</option>
+                                <option value="Olahraga">Olahraga</option>
+                                <option value="Streaming">Streaming</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" data-i18n="lbl_tax">Pajak Event (%)</label>
+                            <input type="number" id="taxRate" class="form-control" placeholder="0" min="0" max="100">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" data-i18n="lbl_event_name">Nama Event</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+
+                    <!-- INPUT MEDIA SOSIAL & LOGO PENYELENGGARA -->
+                    <div class="section-box mb-3">
+                        <label class="form-label mb-2 d-block"><i class="bi bi-share text-primary me-1"></i> Media Sosial & Logo EO (Opsional)</label>
                         
-<div class="mb-3">
-                            <label class="small text-muted fw-bold mb-1 d-block">Logo Penyelenggara / EO</label>
+                        <div class="mb-3">
+                            <label class="small text-muted fw-semibold mb-1 d-block">Logo Penyelenggara / EO</label>
                             <div class="d-flex align-items-center gap-3">
                                 <div id="addLogoWrapper" class="position-relative" style="display: none; flex-shrink: 0;">
-                                    <img id="addLogoPreview" style="width: 48px; height: 48px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-color);">
-                                    <button type="button" onclick="resetAddLogo()" class="btn btn-danger p-0 rounded-circle position-absolute shadow-sm" style="width: 20px; height: 20px; top: -6px; right: -6px; font-size: 0.7rem; line-height: 1;" title="Batal Pilih Logo">
+                                    <img id="addLogoPreview" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color);">
+                                    <button type="button" onclick="resetAddLogo()" class="btn btn-danger p-0 rounded-circle position-absolute" style="width: 20px; height: 20px; top: -6px; right: -6px; font-size: 0.7rem; line-height: 1;" title="Batal Pilih Logo">
                                         <i class="bi bi-x"></i>
                                     </button>
                                 </div>
                                 <div class="flex-grow-1">
                                     <input type="file" id="organizerLogoFile" class="form-control form-control-sm" accept="image/*" onchange="previewAddLogo(this)">
-                                    <small class="text-info d-block mt-1" style="font-size: 0.7rem;">*Opsional, logo akan otomatis diunggah ke Supabase</small>
                                 </div>
                             </div>
                         </div>
@@ -335,31 +822,31 @@
                         <div class="row g-2">
                             <div class="col-md-6">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text text-success" style="background-color: var(--input-bg); border-color: var(--input-border);"><i class="bi bi-whatsapp"></i></span>
+                                    <span class="input-group-text text-success"><i class="bi bi-whatsapp"></i></span>
                                     <input type="text" id="whatsapp" class="form-control form-control-sm" placeholder="No. WA Admin (62812...)">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text" style="background-color: var(--input-bg); border-color: var(--input-border); color: #E1306C;"><i class="bi bi-instagram"></i></span>
+                                    <span class="input-group-text" style="color: #E1306C;"><i class="bi bi-instagram"></i></span>
                                     <input type="url" id="instagram" class="form-control form-control-sm" placeholder="Link Instagram (https://...)">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text text-info" style="background-color: var(--input-bg); border-color: var(--input-border);"><i class="bi bi-tiktok"></i></span>
+                                    <span class="input-group-text"><i class="bi bi-tiktok"></i></span>
                                     <input type="url" id="tiktok" class="form-control form-control-sm" placeholder="Link TikTok">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text text-danger" style="background-color: var(--input-bg); border-color: var(--input-border);"><i class="bi bi-youtube"></i></span>
+                                    <span class="input-group-text text-danger"><i class="bi bi-youtube"></i></span>
                                     <input type="url" id="youtube" class="form-control form-control-sm" placeholder="Link YouTube">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text text-primary" style="background-color: var(--input-bg); border-color: var(--input-border);"><i class="bi bi-globe2"></i></span>
+                                    <span class="input-group-text text-primary"><i class="bi bi-globe2"></i></span>
                                     <input type="url" id="website" class="form-control form-control-sm" placeholder="Link Website">
                                 </div>
                             </div>
@@ -368,75 +855,109 @@
 
                     <div class="mb-3"><label class="form-label" data-i18n="lbl_location">Lokasi / Venue</label><input type="text" id="location" class="form-control" required></div>
                     <div class="mb-3"><label class="form-label" data-i18n="lbl_maps">Link Google Maps</label><input type="text" id="mapsUrl" class="form-control"></div>
-                    <div class="row g-2 mb-3"><div class="col-6"><label class="form-label" data-i18n="lbl_start_date">Tgl Mulai</label><input type="date" id="date" class="form-control" required></div><div class="col-6"><label class="form-label" data-i18n="lbl_end_date">Tgl Selesai</label><input type="date" id="endDate" class="form-control"></div></div>
-                    <div class="row g-2 mb-3"><div class="col-6"><label class="form-label" data-i18n="lbl_start_time">Jam Mulai</label><input type="time" id="startTime" class="form-control" required></div><div class="col-6"><label class="form-label" data-i18n="lbl_end_time">Jam Selesai</label><input type="time" id="endTime" class="form-control" required></div></div>
+                    
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label" data-i18n="lbl_start_date">Tgl Mulai</label><input type="date" id="date" class="form-control" required></div>
+                        <div class="col-6"><label class="form-label" data-i18n="lbl_end_date">Tgl Selesai</label><input type="date" id="endDate" class="form-control"></div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label" data-i18n="lbl_start_time">Jam Mulai</label><input type="time" id="startTime" class="form-control" required></div>
+                        <div class="col-6"><label class="form-label" data-i18n="lbl_end_time">Jam Selesai</label><input type="time" id="endTime" class="form-control" required></div>
+                    </div>
+                    
                     <div class="mb-3"><label class="form-label" data-i18n="lbl_open_date">Waktu Buka Tiket</label><input type="datetime-local" id="salesOpenDate" class="form-control"></div>
                     <div class="mb-3"><label class="form-label" data-i18n="lbl_desc">Deskripsi Event</label><textarea id="description" class="form-control" rows="3"></textarea></div>
-                    <div class="mb-3" id="streamingAccountBox" style="display: none;"><label class="form-label text-danger"><i class="bi bi-lock-fill"></i> <span data-i18n="lbl_secret">Data Rahasia (Streaming)</span></label><textarea id="secretData" class="form-control border-danger" rows="2"></textarea></div>
-                    <div class="mb-4 mt-4 pt-3 border-top border-secondary"><div class="d-flex justify-content-between align-items-center mb-3"><label class="form-label text-warning m-0" data-i18n="lbl_tickets">Tiket & Stok</label><button type="button" class="btn btn-sm btn-outline-warning rounded-pill py-0 px-3" onclick="addTierRow('addTiers')"><i class="bi bi-plus"></i> <span data-i18n="btn_add">Tambah</span></button></div><div id="addTiers"></div></div>
-                    <button type="submit" class="btn btn-primary w-100 py-3 fs-6 rounded-pill fw-bold" id="btnSubmitEvent"><i class="bi bi-rocket-takeoff me-2"></i> <span data-i18n="btn_publish">Terbitkan Event</span></button>
+                    
+                    <div class="mb-3" id="streamingAccountBox" style="display: none;">
+                        <label class="form-label text-danger"><i class="bi bi-lock-fill"></i> <span data-i18n="lbl_secret">Data Rahasia (Streaming)</span></label>
+                        <textarea id="secretData" class="form-control border-danger" rows="2"></textarea>
+                    </div>
+
+                    <div class="mb-4 mt-4 pt-3 border-top" style="border-color: var(--border-color) !important;">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <label class="form-label m-0 fw-bold" data-i18n="lbl_tickets">Tiket & Stok</label>
+                            <button type="button" class="btn btn-sm btn-outline-primary px-3" onclick="addTierRow('addTiers')">
+                                <i class="bi bi-plus"></i> <span data-i18n="btn_add">Tambah</span>
+                            </button>
+                        </div>
+                        <div id="addTiers"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fs-6 fw-semibold" id="btnSubmitEvent">
+                        <i class="bi bi-check2-circle me-1"></i> <span data-i18n="btn_publish">Terbitkan Event</span>
+                    </button>
                 </form>
             </div>
         </div>
 
-        <!-- ============================================== -->
-        <!-- AREA 3: DAFTAR EVENT SAYA -->
-        <!-- ============================================== -->
+        <!-- ==============================================
+             AREA 3: DAFTAR EVENT SAYA
+             ============================================== -->
         <div class="content-area d-none" id="myEventsArea">
             <div class="card-custom">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h5 class="fw-bold m-0"><i class="bi bi-collection-play-fill text-primary me-2"></i> <span data-i18n="menu_events">Daftar Event Saya</span></h5>
-                    <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="loadMyEvents()"><i class="bi bi-arrow-clockwise"></i> <span data-i18n="btn_refresh">Refresh</span></button>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold m-0"><i class="bi bi-collection-play text-primary me-2"></i> <span data-i18n="menu_events">Daftar Event Saya</span></h6>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="loadMyEvents()">
+                        <i class="bi bi-arrow-clockwise me-1"></i> <span data-i18n="btn_refresh">Refresh</span>
+                    </button>
                 </div>
-                <div class="table-responsive">
-                    <table class="table table-custom table-hover align-middle text-nowrap">
-                        <thead style="border-bottom: 2px solid var(--border-color);">
-                            <tr><th data-i18n="th_event_name">Nama Event</th><th data-i18n="th_date">Tanggal</th><th data-i18n="th_price">Harga Dasar</th><th data-i18n="th_status">Status</th><th class="text-end" data-i18n="th_action">Aksi</th></tr>
+                <div class="table-responsive rounded-3 border" style="border-color: var(--border-color) !important;">
+                    <table class="table table-custom table-hover align-middle text-nowrap mb-0">
+                        <thead>
+                            <tr>
+                                <th data-i18n="th_event_name">Nama Event</th>
+                                <th data-i18n="th_date">Tanggal</th>
+                                <th data-i18n="th_price">Harga Dasar</th>
+                                <th data-i18n="th_status">Status</th>
+                                <th class="text-end" data-i18n="th_action">Aksi</th>
+                            </tr>
                         </thead>
-                        <tbody id="myEventsTableBody"><tr><td colspan="5" class="text-center py-4" data-i18n="txt_loading">Memuat data...</td></tr></tbody>
+                        <tbody id="myEventsTableBody">
+                            <tr><td colspan="5" class="text-center py-4" data-i18n="txt_loading">Memuat data...</td></tr>
+                        </tbody>
                     </table>
                 </div>
             </div>
         </div>
 
-        <!-- ============================================== -->
-        <!-- 🔥 AREA BARU: PESANAN & TIKET (PEMBELI) 🔥 -->
-        <!-- ============================================== -->
+        <!-- ==============================================
+             AREA 4: PESANAN & TIKET (PEMBELI)
+             ============================================== -->
         <div class="content-area d-none" id="buyersArea">
             <div class="card-custom">
-                <h5 class="fw-bold text-success mb-4"><i class="bi bi-receipt me-2"></i><span data-i18n="menu_buyers">Data Pembeli Tiket</span></h5>
+                <h6 class="fw-bold mb-3"><i class="bi bi-receipt text-primary me-2"></i><span data-i18n="menu_buyers">Data Pembeli Tiket</span></h6>
                 
-                <div class="row g-3 mb-4 p-3 rounded-4" style="background: var(--input-bg); border: 1px solid var(--border-color);">
-                    <div class="col-md-2">
-                        <label class="small text-muted mb-1 fw-bold" data-i18n="lbl_filter_day">Filter Harian</label>
-                        <input type="date" id="filterDay" class="form-control form-control-sm">
-                    </div>
-                    <div class="col-md-2">
-                        <label class="small text-muted mb-1 fw-bold" data-i18n="lbl_filter_month">Filter Bulanan</label>
-                        <input type="month" id="filterMonth" class="form-control form-control-sm">
-                    </div>
-                    <!-- 👇 TAMBAHAN FILTER TAHUNAN 👇 -->
-                    <div class="col-lg-2 col-md-4">
-                        <label class="small text-muted mb-1 fw-bold">Tahunan</label>
-                        <select id="filterYear" class="form-control form-control-sm">
-                            <option value="">Semua Tahun</option>
-                            <!-- Tahun akan diisi otomatis oleh Javascript dari Database -->
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="small text-muted mb-1 fw-bold" data-i18n="lbl_filter_search">Cari Data</label>
-                        <input type="text" id="searchBuyer" class="form-control form-control-sm" placeholder="Ketik Nama, Event, atau Kode...">
-                    </div>
-                    <div class="col-md-4 d-flex align-items-end gap-2">
-                        <button class="btn btn-outline-secondary btn-sm flex-grow-1 py-2 fw-bold" onclick="resetBuyerFilter()" data-i18n="btn_reset">Reset</button>
-                        <button class="btn btn-danger btn-sm flex-grow-1 py-2 fw-bold" onclick="cetakPDFPembeli()"><i class="bi bi-file-pdf"></i> PDF</button>
-                        <button class="btn btn-warning btn-sm flex-grow-1 py-2 fw-bold text-dark" onclick="cetakSemuaGelang()"><i class="bi bi-printer"></i> Print</button>
+                <div class="section-box mb-4">
+                    <div class="row g-2">
+                        <div class="col-md-2">
+                            <label class="small text-muted mb-1 fw-semibold" data-i18n="lbl_filter_day">Filter Harian</label>
+                            <input type="date" id="filterDay" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="small text-muted mb-1 fw-semibold" data-i18n="lbl_filter_month">Filter Bulanan</label>
+                            <input type="month" id="filterMonth" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-lg-2 col-md-4">
+                            <label class="small text-muted mb-1 fw-semibold">Tahunan</label>
+                            <select id="filterYear" class="form-select form-select-sm">
+                                <option value="">Semua Tahun</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="small text-muted mb-1 fw-semibold" data-i18n="lbl_filter_search">Cari Data</label>
+                            <input type="text" id="searchBuyer" class="form-control form-control-sm" placeholder="Nama, Event, atau Kode...">
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end gap-2">
+                            <button class="btn btn-outline-secondary btn-sm flex-grow-1 py-2" onclick="resetBuyerFilter()" data-i18n="btn_reset">Reset</button>
+                            <button class="btn btn-danger btn-sm flex-grow-1 py-2" onclick="cetakPDFPembeli()"><i class="bi bi-file-pdf"></i> PDF</button>
+                            <button class="btn btn-warning btn-sm flex-grow-1 py-2 text-dark" onclick="cetakSemuaGelang()"><i class="bi bi-printer"></i> Print</button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="table-responsive rounded-3" style="max-height: 500px; overflow-y: auto;">
+                <div class="table-responsive rounded-3 border" style="max-height: 520px; overflow-y: auto; border-color: var(--border-color) !important;">
                     <table id="tabelDataPembeli" class="table table-custom mb-0 align-middle text-nowrap">
-                        <thead class="text-muted small" style="position: sticky; top: 0; background: var(--bg-card); z-index: 1;">
+                        <thead style="position: sticky; top: 0; z-index: 1;">
                             <tr>
                                 <th data-i18n="th_date_buy">Tgl. Pembelian</th>
                                 <th data-i18n="th_buyer">Pembeli</th>
@@ -446,117 +967,130 @@
                             </tr>
                         </thead>
                         <tbody id="tableBuyerList"></tbody>
-                        <tfoot id="tableBuyerFoot" style="position: sticky; bottom: 0; background: var(--bg-card); z-index: 1;"></tfoot>
+                        <tfoot id="tableBuyerFoot" style="position: sticky; bottom: 0; background: var(--bg-surface); z-index: 1;"></tfoot>
                     </table>
                 </div>
             </div>
         </div>
 
-        <!-- ============================================== -->
-        <!-- AREA 4: KELOLA PROMO -->
-        <!-- ============================================== -->
+        <!-- ==============================================
+             AREA 5: KELOLA PROMO
+             ============================================== -->
         <div class="content-area d-none" id="promoArea">
             <div class="card-custom">
-                <h5 class="fw-bold text-success mb-4"><i class="bi bi-ticket-perforated me-2"></i><span data-i18n="menu_promo">Kelola Kode Promo</span></h5>
-                <form id="formPromo" class="row g-3 mb-5 p-4 rounded-4" style="background: rgba(16, 185, 129, 0.05); border: 1px dashed rgba(16, 185, 129, 0.3);">
-                    <div class="col-md-4">
-                        <label class="form-label" data-i18n="lbl_promo_target">Target Event</label>
-                        <select id="promoEventId" class="form-select" onchange="updatePromoTierDropdown()" required></select>
-                    </div>
-                    <!-- 👇 UBAH JADI DROPDOWN OTOMATIS 👇 -->
-                    <div class="col-md-4">
-                        <label class="form-label text-info">Target Tipe Tiket</label>
-                        <select id="promoTierName" class="form-select">
-                            <option value="ALL">-- Berlaku Untuk Semua Tiket --</option>
-                        </select>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label" data-i18n="lbl_promo_code">Kode Promo</label>
-                        <input type="text" id="promoCode" class="form-control text-uppercase" placeholder="MABAR20" required>
-                    </div>
-                    
-                    <!-- 👇 TAMBAHAN PILIHAN TIPE DISKON 👇 -->
-                    <div class="col-md-4">
-                        <label class="form-label text-warning"><i class="bi bi-tags-fill"></i> Jenis Diskon</label>
-                        <select id="promoType" class="form-select" onchange="aturTipePromo()" required>
-                            <option value="nominal">Nominal (Potongan Rp)</option>
-                            <option value="persen">Persentase (%)</option>
-                        </select>
-                    </div>
-                    
-                    <div class="col-md-4">
-                        <label class="form-label" id="labelPromoDisc" data-i18n="lbl_promo_disc">Potongan (Rp)</label>
-                        <input type="text" id="promoDisc" class="form-control fw-bold" placeholder="20.000" required oninput="formatRupiah(this)">
-                    </div>
-                    
-                    <!-- 👇 BATAS MAKSIMAL DISKON (HANYA MUNCUL JIKA PERSEN) 👇 -->
-                    <div class="col-md-4" id="wrapMaxDisc" style="display: none;">
-                        <label class="form-label text-info">Maks. Potongan <small>(Opsional)</small></label>
-                        <input type="text" id="promoMaxDisc" class="form-control fw-bold" placeholder="Cth: 50.000" oninput="formatRupiah(this)">
-                    </div>
+                <h6 class="fw-bold mb-3"><i class="bi bi-ticket-perforated text-primary me-2"></i><span data-i18n="menu_promo">Kelola Kode Promo</span></h6>
+                <form id="formPromo" class="section-box mb-4">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label" data-i18n="lbl_promo_target">Target Event</label>
+                            <select id="promoEventId" class="form-select" onchange="updatePromoTierDropdown()" required></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Target Tipe Tiket</label>
+                            <select id="promoTierName" class="form-select">
+                                <option value="ALL">-- Berlaku Untuk Semua Tiket --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label" data-i18n="lbl_promo_code">Kode Promo</label>
+                            <input type="text" id="promoCode" class="form-control text-uppercase fw-bold" placeholder="MABAR20" required>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label">Jenis Diskon</label>
+                            <select id="promoType" class="form-select" onchange="aturTipePromo()" required>
+                                <option value="nominal">Nominal (Potongan Rp)</option>
+                                <option value="persen">Persentase (%)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label" id="labelPromoDisc" data-i18n="lbl_promo_disc">Potongan (Rp)</label>
+                            <input type="text" id="promoDisc" class="form-control fw-bold" placeholder="20.000" required oninput="formatRupiah(this)">
+                        </div>
+                        
+                        <div class="col-md-4" id="wrapMaxDisc" style="display: none;">
+                            <label class="form-label">Maks. Potongan <small class="text-muted">(Opsional)</small></label>
+                            <input type="text" id="promoMaxDisc" class="form-control fw-bold" placeholder="Cth: 50.000" oninput="formatRupiah(this)">
+                        </div>
 
-                    <div class="col-md-4">
-                        <label class="form-label" data-i18n="lbl_promo_quota">Batas Kuota</label>
-                        <input type="number" id="promoQuota" class="form-control" placeholder="100" required>
+                        <div class="col-md-4">
+                            <label class="form-label" data-i18n="lbl_promo_quota">Batas Kuota</label>
+                            <input type="number" id="promoQuota" class="form-control" placeholder="100" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Dari Tanggal</label>
+                            <input type="date" id="promoStartDate" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Sampai Tanggal</label>
+                            <input type="date" id="promoEndDate" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Jam Mulai (Opsional)</label>
+                            <input type="time" id="promoStartTime" class="form-control" title="Kosongkan jika berlaku 24 jam">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Jam Berakhir (Opsional)</label>
+                            <input type="time" id="promoEndTime" class="form-control" title="Kosongkan jika berlaku 24 jam">
+                        </div>
+                        <div class="col-12 mt-3">
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                <i class="bi bi-plus-lg me-1"></i> <span data-i18n="btn_create_promo">Buat Kode Promo</span>
+                            </button>
+                        </div>
                     </div>
-                    <div class="col-md-6 mt-3">
-                        <label class="form-label text-warning"><i class="bi bi-calendar-event"></i> Dari Tanggal</label>
-                        <input type="date" id="promoStartDate" class="form-control" style="color-scheme: dark;" required>
-                    </div>
-                    <div class="col-md-6 mt-3">
-                        <label class="form-label text-warning"><i class="bi bi-calendar-check-fill"></i> Sampai Tanggal</label>
-                        <input type="date" id="promoEndDate" class="form-control" style="color-scheme: dark;" required>
-                    </div>
-                    <!-- 👇 TAMBAHKAN 2 BARIS INI (INPUT JAM FLASH SALE) 👇 -->
-                    <div class="col-md-6 mt-3">
-                        <label class="form-label text-warning"><i class="bi bi-clock"></i> Jam Mulai (Opsional)</label>
-                        <input type="time" id="promoStartTime" class="form-control" style="color-scheme: dark;" title="Kosongkan jika berlaku 24 jam">
-                    </div>
-                    <div class="col-md-6 mt-3">
-                        <label class="form-label text-warning"><i class="bi bi-clock-fill"></i> Jam Berakhir (Opsional)</label>
-                        <input type="time" id="promoEndTime" class="form-control" style="color-scheme: dark;" title="Kosongkan jika berlaku 24 jam">
-                    </div>
-                    <div class="col-12 mt-3"><button type="submit" class="btn btn-success w-100 rounded-pill py-2 fw-bold"><i class="bi bi-plus-lg"></i> <span data-i18n="btn_create_promo">Buat Kode Promo</span></button></div>
                 </form>
-                <h6 class="fw-bold text-muted mb-3" data-i18n="txt_promo_list">Daftar Promo Event Anda</h6><div id="promoList" class="row g-3"></div>
+
+                <h6 class="fw-bold text-muted small text-uppercase mb-3" style="letter-spacing: 0.5px;" data-i18n="txt_promo_list">Daftar Promo Event Anda</h6>
+                <div id="promoList" class="row g-3"></div>
             </div>
         </div>
 
-        <!-- ============================================== -->
-        <!-- AREA 5: SCANNER TIKET -->
-        <!-- ============================================== -->
+        <!-- ==============================================
+             AREA 6: SCANNER TIKET
+             ============================================== -->
         <div class="content-area d-none" id="scannerArea">
             <div class="row justify-content-center">
-                <div class="col-md-8 col-lg-6">
-                    <div class="card-custom text-center">
-                        <h4 class="fw-bold mb-2"><i class="bi bi-qr-code-scan text-primary me-2"></i> <span data-i18n="menu_scan">Scanner Tiket</span></h4>
+                <div class="col-md-8 col-lg-5">
+                    <div class="card-custom text-center py-4">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 56px; height: 56px; background: var(--primary-soft); color: var(--primary);">
+                            <i class="bi bi-qr-code-scan fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1" data-i18n="menu_scan">Scanner Tiket</h5>
                         <p class="text-muted small mb-4" data-i18n="scan_desc">Pastikan kursor berada di dalam kotak di bawah ini sebelum memindai QR Code.</p>
-                        <div class="mb-4"><input type="text" id="scanInputData" class="form-control form-control-lg text-center fw-bold text-warning border-primary" placeholder="Scan Kode..." style="font-size: 1.2rem; letter-spacing: 2px;" autocomplete="off"></div>
-                        <button onclick="prosesScanManual()" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold" id="btnScanManual"><i class="bi bi-upc-scan me-2"></i> <span data-i18n="btn_verify">Verifikasi Tiket</span></button>
+                        
+                        <div class="mb-3">
+                            <input type="text" id="scanInputData" class="form-control form-control-lg text-center fw-bold" placeholder="Scan / Ketik Kode..." style="font-size: 1.15rem; letter-spacing: 2px; font-family: monospace;" autocomplete="off">
+                        </div>
+                        <button onclick="prosesScanManual()" class="btn btn-primary w-100 py-2" id="btnScanManual">
+                            <i class="bi bi-upc-scan me-2"></i> <span data-i18n="btn_verify">Verifikasi Tiket</span>
+                        </button>
                         <div id="scanResultAlert" class="mt-4" style="display: none;"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- ============================================== -->
-        <!-- AREA 6: KELOLA RUNDOWN EVENT -->
-        <!-- ============================================== -->
+        <!-- ==============================================
+             AREA 7: KELOLA RUNDOWN EVENT
+             ============================================== -->
         <div class="content-area d-none" id="rundownArea">
             <div class="card-custom">
                 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                     <div>
-                        <h5 class="fw-bold text-info m-0"><i class="bi bi-calendar2-range me-2"></i>Kelola Rundown Event</h5>
+                        <h6 class="fw-bold m-0"><i class="bi bi-calendar2-range text-primary me-2"></i>Kelola Rundown Event</h6>
                         <small class="text-muted">Buat susunan jadwal acara live (Multi-Hari & Jam Otomatis) untuk penonton event Anda.</small>
                     </div>
-                    <a href="https://rundown.rcellfest.my.id" target="_blank" class="btn btn-outline-info btn-sm rounded-pill px-3 fw-bold">
+                    <a href="https://rundown.rcellfest.my.id" target="_blank" class="btn btn-outline-secondary btn-sm px-3">
                         <i class="bi bi-box-arrow-up-right me-1"></i> Buka Web Rundown
                     </a>
                 </div>
 
-                <div class="p-4 rounded-4 mb-4" style="background: rgba(59, 130, 246, 0.05); border: 1px dashed rgba(59, 130, 246, 0.35);">
+                <div class="section-box mb-4">
                     <div class="mb-3">
-                        <label class="form-label text-warning"><i class="bi bi-lightning-charge-fill"></i> Pilih dari Event Saya (Isi Otomatis)</label>
+                        <label class="form-label"><i class="bi bi-lightning-charge text-warning me-1"></i> Pilih dari Event Saya (Isi Otomatis)</label>
                         <select id="eoRdSelectEvent" class="form-select" onchange="autoFillEoRundown(this)">
                             <option value="">-- Pilih Event Anda --</option>
                         </select>
@@ -566,7 +1100,7 @@
                         <div class="col-md-3">
                             <label class="form-label">Slug Link (Tanpa Spasi)</label>
                             <div class="input-group">
-                                <span class="input-group-text bg-dark border-secondary text-muted small">rundown.../</span>
+                                <span class="input-group-text small">rundown.../</span>
                                 <input type="text" id="eoRdSlug" class="form-control" placeholder="nama-event-anda">
                             </div>
                         </div>
@@ -576,78 +1110,76 @@
                         </div>
                         <div class="col-md-3">
                             <label class="form-label">Tgl Mulai Acara</label>
-                            <input type="date" id="eoRdStartDate" class="form-control" style="color-scheme: dark;" onchange="syncEoDefaultDates()">
+                            <input type="date" id="eoRdStartDate" class="form-control" onchange="syncEoDefaultDates()">
                         </div>
                         <div class="col-md-3">
                             <label class="form-label">Tgl Selesai (Jika > 1 Hari)</label>
-                            <input type="date" id="eoRdEndDate" class="form-control" style="color-scheme: dark;">
+                            <input type="date" id="eoRdEndDate" class="form-control">
                         </div>
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center mt-4 mb-2 flex-wrap gap-2">
-                        <label class="form-label text-info m-0"><i class="bi bi-clock-history me-1"></i> Susunan Tanggal & Jam Artis (Timeline)</label>
-                        <button type="button" class="btn btn-sm btn-outline-info rounded-pill px-3" onclick="addEoRundownRow()">
+                        <label class="form-label m-0 fw-bold"><i class="bi bi-clock text-primary me-1"></i> Susunan Tanggal & Jam Artis (Timeline)</label>
+                        <button type="button" class="btn btn-sm btn-outline-secondary px-3" onclick="addEoRundownRow()">
                             <i class="bi bi-plus-circle me-1"></i> Tambah Baris Sesi
                         </button>
                     </div>
 
                     <div id="eoRdRowsContainer" class="mb-3"></div>
 
-                    <button type="button" class="btn btn-primary w-100 rounded-pill py-2 fw-bold" onclick="saveEoRundown()">
+                    <button type="button" class="btn btn-primary w-100 py-2" onclick="saveEoRundown()">
                         <i class="bi bi-save me-1"></i> Simpan & Publish Rundown
                     </button>
                 </div>
 
-                <h6 class="fw-bold text-muted mb-3">Daftar Rundown Event Anda</h6>
+                <h6 class="fw-bold text-muted small text-uppercase mb-3" style="letter-spacing: 0.5px;">Daftar Rundown Event Anda</h6>
                 <div id="eoActiveRundownsList" class="row g-3"></div>
             </div>
         </div>
-    </div> <!-- ✅ PENUTUP .main-content YANG BENAR ADA DI SINI -->
+    </div> <!-- PENUTUP .main-content -->
 
-    <!-- 🔥 AREA INVISIBLE UNTUK CETAK GELANG 🔥 -->
+    <!-- AREA INVISIBLE UNTUK CETAK GELANG -->
     <div id="printGelangArea"></div>
 
     <!-- MODAL PENGATURAN -->
     <div class="modal fade" id="settingsModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content p-4">
-                <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-3 mb-4">
-                    <h5 class="fw-bold m-0"><i class="bi bi-gear-fill text-info me-2"></i> <span data-i18n="btn_settings">Pengaturan Akun & Keamanan</span></h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom" style="border-color: var(--border-color) !important;">
+                    <h6 class="fw-bold m-0"><i class="bi bi-gear text-primary me-2"></i> <span data-i18n="btn_settings">Pengaturan Akun & Keamanan</span></h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(var(--invert-icon, 1));"></button>
                 </div>                
                 <div class="row g-4">
-                    <!-- Kolom Kiri: Nama & Password -->
-                    <div class="col-md-6 border-end border-secondary">
+                    <div class="col-md-6 border-end" style="border-color: var(--border-color) !important;">
                         <div class="mb-4">
                             <label class="form-label" data-i18n="lbl_org_name">Nama Organizer</label>
                             <div class="input-group">
                                 <input type="text" id="settingName" class="form-control">
-                                <button class="btn btn-outline-info" onclick="saveEoName()" data-i18n="btn_update">Update</button>
+                                <button class="btn btn-primary" onclick="saveEoName()" data-i18n="btn_update">Update</button>
                             </div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label text-warning"><i class="bi bi-key-fill"></i> <span data-i18n="lbl_change_pass">Ganti Password</span></label>
+                        <div class="mb-2">
+                            <label class="form-label"><i class="bi bi-key text-warning me-1"></i> <span data-i18n="lbl_change_pass">Ganti Password</span></label>
                             <input type="password" id="settingOldPass" class="form-control mb-2" placeholder="Password Lama">
                             <input type="password" id="settingNewPass" class="form-control mb-2" placeholder="Password Baru">
-                            <button class="btn btn-warning w-100 fw-bold text-dark" onclick="saveEoPassword()" data-i18n="btn_save_pass">Simpan Password</button>
+                            <button class="btn btn-outline-secondary w-100" onclick="saveEoPassword()" data-i18n="btn_save_pass">Simpan Password</button>
                         </div>
                     </div>
                     
-                    <!-- Kolom Kanan: Keamanan PIN -->
                     <div class="col-md-6">
-                        <div class="mb-3">
-                            <label class="form-label text-success"><i class="bi bi-shield-lock-fill"></i> Atur PIN Keamanan</label>
-                            <p class="small text-muted mb-3" style="line-height: 1.4;">PIN 6-angka digunakan sebagai lapis keamanan ganda untuk mereset kata sandi jika Anda lupa.</p>
+                        <div class="mb-2">
+                            <label class="form-label"><i class="bi bi-shield-lock text-success me-1"></i> Atur PIN Keamanan</label>
+                            <p class="small text-muted mb-3" style="line-height: 1.5;">PIN 6-angka digunakan sebagai lapis keamanan ganda untuk mereset kata sandi jika Anda lupa.</p>
                             
-                            <input type="password" id="settingOldPin" class="form-control mb-2" placeholder="PIN Lama (Kosongkan jika baru pertama kali buat)" maxlength="6">
-                            <input type="password" id="settingNewPin" class="form-control mb-3 border-success" placeholder="Buat PIN Baru (6 Angka)" maxlength="6">
+                            <input type="password" id="settingOldPin" class="form-control mb-2" placeholder="PIN Lama (Kosongkan jika baru pertama buat)" maxlength="6">
+                            <input type="password" id="settingNewPin" class="form-control mb-3" placeholder="Buat PIN Baru (6 Angka)" maxlength="6">
                             
-                            <button class="btn btn-success w-100 fw-bold" onclick="saveEoPin()">Simpan PIN Keamanan</button>
+                            <button class="btn btn-primary w-100" onclick="saveEoPin()">Simpan PIN Keamanan</button>
                         </div>
                     </div>
                 </div>
-                <div class="mt-4 pt-3 border-top border-secondary text-end">
-                    <button type="button" class="btn btn-secondary fw-bold px-4 rounded-pill" data-bs-dismiss="modal">Tutup Pengaturan</button>
+                <div class="mt-4 pt-3 border-top text-end" style="border-color: var(--border-color) !important;">
+                    <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Tutup</button>
                 </div>
             </div>
         </div>
@@ -657,8 +1189,11 @@
     <div class="modal fade" id="editModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content p-4">
-                <div class="d-flex justify-content-between align-items-center mb-4"><h5 class="fw-bold m-0"><i class="bi bi-pencil-square text-info me-2"></i><span data-i18n="modal_edit">Edit Event</span></h5><button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(var(--invert-icon, 1));"></button></div>
-                <div style="max-height: 70vh; overflow-y: auto; overflow-x: hidden; padding-right: 10px;">
+                <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom" style="border-color: var(--border-color) !important;">
+                    <h6 class="fw-bold m-0"><i class="bi bi-pencil-square text-primary me-2"></i><span data-i18n="modal_edit">Edit Event</span></h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(var(--invert-icon, 1));"></button>
+                </div>
+                <div style="max-height: 68vh; overflow-y: auto; overflow-x: hidden; padding-right: 8px;">
                     <input type="hidden" id="editId">
                     <div class="mb-3">
                         <label class="form-label" data-i18n="lbl_banner">Poster Event / Banner</label>
@@ -666,27 +1201,38 @@
                         <input type="hidden" id="editImageUrl">
                         <div class="img-preview-box mt-2"><img id="editPreview"></div>
                     </div>
-                    <div class="mb-3 p-3" style="border: 1px dashed var(--border-color); border-radius: 12px;"><label class="form-label text-info"><i class="bi bi-people-fill me-1"></i> <span data-i18n="lbl_lineup">Poster Line Up</span></label><div id="editLineups"></div><button type="button" class="btn btn-sm btn-outline-info mt-2" onclick="addLineupRow('editLineups')"><i class="bi bi-plus-lg"></i> <span data-i18n="btn_add_lineup">Tambah</span></button></div>
-                    <div class="row g-2 mb-3"><div class="col-md-6"><label class="form-label text-warning" data-i18n="lbl_tax">Pajak Event (%)</label><input type="number" id="editTaxRate" class="form-control"></div><div class="col-md-6"><label class="form-label" data-i18n="lbl_category">Kategori</label><select id="editCategory" class="form-select"><option value="General">General</option><option value="Konser">Konser</option><option value="Olahraga">Olahraga</option><option value="Streaming">Streaming</option></select></div></div>
+
+                    <div class="section-box mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label class="form-label mb-0"><i class="bi bi-people text-primary me-1"></i> <span data-i18n="lbl_lineup">Poster Line Up</span></label>
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="addLineupRow('editLineups')"><i class="bi bi-plus-lg"></i> <span data-i18n="btn_add_lineup">Tambah</span></button>
+                        </div>
+                        <div id="editLineups"></div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6"><label class="form-label" data-i18n="lbl_tax">Pajak Event (%)</label><input type="number" id="editTaxRate" class="form-control"></div>
+                        <div class="col-md-6"><label class="form-label" data-i18n="lbl_category">Kategori</label><select id="editCategory" class="form-select"><option value="General">General</option><option value="Konser">Konser</option><option value="Olahraga">Olahraga</option><option value="Streaming">Streaming</option></select></div>
+                    </div>
                     <div class="mb-3"><label class="form-label" data-i18n="lbl_event_name">Nama Event</label><input type="text" id="editName" class="form-control"></div>
 
-                    <!-- 👇 EDIT MEDIA SOSIAL & LOGO PENYELENGGARA 👇 -->
-                    <div class="mb-3 p-3" style="background: rgba(59, 130, 246, 0.05); border: 1px dashed rgba(59, 130, 246, 0.35); border-radius: 12px;">
-                        <label class="form-label text-info mb-2 d-block"><i class="bi bi-share-fill me-1"></i> Media Sosial & Logo EO (Opsional)</label>
+                    <!-- EDIT MEDIA SOSIAL & LOGO PENYELENGGARA -->
+                    <div class="section-box mb-3">
+                        <label class="form-label mb-2 d-block"><i class="bi bi-share text-primary me-1"></i> Media Sosial & Logo EO (Opsional)</label>
                         
-                            <div class="mb-3">
-                            <label class="small text-muted fw-bold mb-1 d-block">Logo Penyelenggara / EO</label>
+                        <div class="mb-3">
+                            <label class="small text-muted fw-semibold mb-1 d-block">Logo Penyelenggara / EO</label>
                             <div class="d-flex align-items-center gap-3">
                                 <div id="editLogoWrapper" class="position-relative" style="display: none; flex-shrink: 0;">
-                                    <img id="editLogoPreview" style="width: 52px; height: 52px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border-color);">
-                                    <button type="button" id="btnHapusLogoEO" onclick="hapusLogoPenyelenggara()" class="btn btn-danger p-0 rounded-circle position-absolute shadow-sm" style="width: 20px; height: 20px; top: -6px; right: -6px; font-size: 0.7rem; line-height: 1;" title="Hapus Logo dari Supabase">
+                                    <img id="editLogoPreview" style="width: 52px; height: 52px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color);">
+                                    <button type="button" id="btnHapusLogoEO" onclick="hapusLogoPenyelenggara()" class="btn btn-danger p-0 rounded-circle position-absolute" style="width: 20px; height: 20px; top: -6px; right: -6px; font-size: 0.7rem; line-height: 1;" title="Hapus Logo dari Supabase">
                                         <i class="bi bi-x"></i>
                                     </button>
                                 </div>
                                 <div class="flex-grow-1">
                                     <input type="file" id="editOrganizerLogoFile" class="form-control form-control-sm" accept="image/*" onchange="previewEditLogo(this)">
                                     <input type="hidden" id="editOrganizerLogoUrl">
-                                    <small class="text-info d-block mt-1" style="font-size: 0.7rem;">*Kosongkan jika tidak ingin mengganti logo</small>
+                                    <small class="text-muted d-block mt-1" style="font-size: 0.72rem;">*Kosongkan jika tidak ingin mengganti logo</small>
                                 </div>
                             </div>
                         </div>
@@ -694,44 +1240,62 @@
                         <div class="row g-2">
                             <div class="col-md-6">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text text-success" style="background-color: var(--input-bg); border-color: var(--input-border);"><i class="bi bi-whatsapp"></i></span>
+                                    <span class="input-group-text text-success"><i class="bi bi-whatsapp"></i></span>
                                     <input type="text" id="editWhatsapp" class="form-control form-control-sm" placeholder="No. WA Admin (62812...)">
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text" style="background-color: var(--input-bg); border-color: var(--input-border); color: #E1306C;"><i class="bi bi-instagram"></i></span>
+                                    <span class="input-group-text" style="color: #E1306C;"><i class="bi bi-instagram"></i></span>
                                     <input type="url" id="editInstagram" class="form-control form-control-sm" placeholder="Link Instagram (https://...)">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text text-info" style="background-color: var(--input-bg); border-color: var(--input-border);"><i class="bi bi-tiktok"></i></span>
+                                    <span class="input-group-text"><i class="bi bi-tiktok"></i></span>
                                     <input type="url" id="editTiktok" class="form-control form-control-sm" placeholder="Link TikTok">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text text-danger" style="background-color: var(--input-bg); border-color: var(--input-border);"><i class="bi bi-youtube"></i></span>
+                                    <span class="input-group-text text-danger"><i class="bi bi-youtube"></i></span>
                                     <input type="url" id="editYoutube" class="form-control form-control-sm" placeholder="Link YouTube">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="input-group input-group-sm">
-                                    <span class="input-group-text text-primary" style="background-color: var(--input-bg); border-color: var(--input-border);"><i class="bi bi-globe2"></i></span>
+                                    <span class="input-group-text text-primary"><i class="bi bi-globe2"></i></span>
                                     <input type="url" id="editWebsite" class="form-control form-control-sm" placeholder="Link Website">
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mb-3"><label class="form-label" data-i18n="lbl_location">Lokasi</label><input type="text" id="editLocation" class="form-control"></div><div class="mb-3"><label class="form-label" data-i18n="lbl_maps">Link Maps</label><input type="text" id="editMapsUrl" class="form-control"></div>
-                    <div class="row g-2 mb-3"><div class="col-6"><label class="form-label" data-i18n="lbl_start_date">Tgl Mulai</label><input type="date" id="editDate" class="form-control"></div><div class="col-6"><label class="form-label" data-i18n="lbl_end_date">Tgl Selesai</label><input type="date" id="editEndDate" class="form-control"></div></div>
-                    <div class="row g-2 mb-3"><div class="col-6"><label class="form-label" data-i18n="lbl_start_time">Jam Mulai</label><input type="time" id="editStartTime" class="form-control"></div><div class="col-6"><label class="form-label" data-i18n="lbl_end_time">Jam Selesai</label><input type="time" id="editEndTime" class="form-control"></div></div>
-                    <div class="mb-3"><label class="form-label" data-i18n="lbl_open_date">Waktu Buka Tiket</label><input type="datetime-local" id="editSalesOpenDate" class="form-control"></div><div class="mb-3"><label class="form-label" data-i18n="lbl_desc">Deskripsi</label><textarea id="editDescription" class="form-control" rows="2"></textarea></div><div class="mb-3"><label class="form-label text-danger" data-i18n="lbl_secret">Data Rahasia</label><textarea id="editSecretData" class="form-control border-danger" rows="2"></textarea></div>
-                    <div class="mb-3 border-top border-secondary pt-3"><div class="d-flex justify-content-between align-items-center mb-2"><label class="form-label text-warning m-0" data-i18n="lbl_tickets">Tipe Tiket & Harga</label><button type="button" class="btn btn-sm btn-outline-warning rounded-pill py-0 px-3" onclick="addTierRow('editTiers')"><i class="bi bi-plus"></i></button></div><div id="editTiers"></div></div>
+                    <div class="mb-3"><label class="form-label" data-i18n="lbl_location">Lokasi</label><input type="text" id="editLocation" class="form-control"></div>
+                    <div class="mb-3"><label class="form-label" data-i18n="lbl_maps">Link Maps</label><input type="text" id="editMapsUrl" class="form-control"></div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label" data-i18n="lbl_start_date">Tgl Mulai</label><input type="date" id="editDate" class="form-control"></div>
+                        <div class="col-6"><label class="form-label" data-i18n="lbl_end_date">Tgl Selesai</label><input type="date" id="editEndDate" class="form-control"></div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label" data-i18n="lbl_start_time">Jam Mulai</label><input type="time" id="editStartTime" class="form-control"></div>
+                        <div class="col-6"><label class="form-label" data-i18n="lbl_end_time">Jam Selesai</label><input type="time" id="editEndTime" class="form-control"></div>
+                    </div>
+                    <div class="mb-3"><label class="form-label" data-i18n="lbl_open_date">Waktu Buka Tiket</label><input type="datetime-local" id="editSalesOpenDate" class="form-control"></div>
+                    <div class="mb-3"><label class="form-label" data-i18n="lbl_desc">Deskripsi</label><textarea id="editDescription" class="form-control" rows="2"></textarea></div>
+                    <div class="mb-3"><label class="form-label text-danger" data-i18n="lbl_secret">Data Rahasia</label><textarea id="editSecretData" class="form-control border-danger" rows="2"></textarea></div>
+                    
+                    <div class="mb-2 border-top pt-3" style="border-color: var(--border-color) !important;">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label class="form-label m-0 fw-bold" data-i18n="lbl_tickets">Tipe Tiket & Harga</label>
+                            <button type="button" class="btn btn-sm btn-outline-primary py-1 px-2" onclick="addTierRow('editTiers')"><i class="bi bi-plus"></i> Tambah</button>
+                        </div>
+                        <div id="editTiers"></div>
+                    </div>
                 </div>
-                <div class="mt-4 pt-3 border-top border-secondary"><button onclick="saveEditEvent()" class="btn btn-primary w-100 rounded-pill py-2 fw-bold" id="btnSaveEdit" data-i18n="btn_save_changes">Simpan Perubahan</button></div>
+                <div class="mt-3 pt-3 border-top" style="border-color: var(--border-color) !important;">
+                    <button onclick="saveEditEvent()" class="btn btn-primary w-100 py-2" id="btnSaveEdit" data-i18n="btn_save_changes">Simpan Perubahan</button>
+                </div>
             </div>
         </div>
     </div>
@@ -740,8 +1304,20 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <script>
+        function toggleMobileSidebar(show) {
+            const sb = document.getElementById('sidebar');
+            const bd = document.getElementById('sidebarBackdrop');
+            if (show) {
+                sb.classList.add('show');
+                if (bd) bd.classList.add('show');
+            } else {
+                sb.classList.remove('show');
+                if (bd) bd.classList.remove('show');
+            }
+        }
+
         // ==========================================
-        // 🌍 TRANSLATION DICTIONARY
+        // TRANSLATION DICTIONARY
         // ==========================================
         const translations = {
             id: {
@@ -749,63 +1325,58 @@
                 menu_dash: "Ringkasan Dasbor", menu_create: "Buat Event Baru", menu_events: "Event Saya", menu_promo: "Kelola Promo", menu_scan: "Scan Tiket", menu_buyers: "Pesanan & Tiket",
                 btn_settings: "Pengaturan", btn_logout: "Keluar", txt_verified: "Verified Organizer", dash_hello: "Halo,", dash_desc: "Selamat datang di pusat kendali penjualan event Anda.",
                 stat_rev: "TOTAL PENDAPATAN", stat_sold: "TIKET TERJUAL", stat_total: "TOTAL EVENT ANDA", chart_title: "Grafik Pendapatan (7 Hari)", recent_trx: "Transaksi Terakhir", txt_no_trx: "Belum ada transaksi",
-                lbl_banner: "Link Gambar Banner", lbl_lineup: "Poster Line Up Artis", btn_add_lineup: "Tambah Poster", lbl_category: "Kategori", lbl_tax: "Pajak Event (%)", lbl_event_name: "Nama Event", lbl_location: "Lokasi / Venue",
+                lbl_banner: "Poster Event / Banner", lbl_lineup: "Poster Line Up Artis", btn_add_lineup: "Tambah Poster", lbl_category: "Kategori", lbl_tax: "Pajak Event (%)", lbl_event_name: "Nama Event", lbl_location: "Lokasi / Venue",
                 lbl_maps: "Link Google Maps", lbl_start_date: "Tanggal Mulai", lbl_end_date: "Tanggal Selesai", lbl_start_time: "Jam Mulai", lbl_end_time: "Jam Selesai", lbl_open_date: "Waktu Buka Tiket",
                 lbl_desc: "Deskripsi", lbl_secret: "Data Rahasia (Streaming)", lbl_tickets: "Tiket & Stok", btn_add: "Tambah", btn_publish: "Terbitkan Event", btn_refresh: "Refresh",
                 th_event_name: "Nama Event", th_date: "Tanggal", th_price: "Harga Dasar", th_status: "Status", th_action: "Aksi", txt_loading: "Memuat data...", lbl_promo_target: "Target Event Promo", lbl_promo_code: "Kode Promo",
                 lbl_promo_disc: "Potongan Harga (Rp)", lbl_promo_quota: "Batas Kuota", lbl_promo_days: "Masa Aktif (Hari)", btn_create_promo: "Buat Kode Promo", txt_promo_list: "Daftar Promo Event Anda",
                 scan_desc: "Pastikan kursor berada di dalam kotak di bawah ini sebelum memindai QR Code.", btn_verify: "Verifikasi Tiket", lbl_org_name: "Nama Organizer", btn_update: "Update", lbl_change_pass: "Ganti Password", btn_save_pass: "Simpan Password",
                 modal_edit: "Edit Event", btn_save_changes: "Simpan Perubahan", lbl_filter_day: "Filter Harian", lbl_filter_month: "Filter Bulanan", lbl_filter_search: "Cari Data", btn_reset: "Reset",
-                th_date_buy: "Tgl. Pembelian", th_buyer: "Pembeli", th_event_ticket: "Event & Tiket", th_total: "Total Bayar", th_status_act: "Status / Aksi", txt_empty_buyer: "Tidak ada data transaksi.", lbl_total_trx: "Total Transaksi",
-                
+                th_date_buy: "Tgl. Pembelian", th_buyer: "Pembeli", th_event_ticket: "Event & Tiket", th_total: "Total Bayar", th_status_act: "Status / Aksi", txt_empty_buyer: "Tidak ada data transaksi.", lbl_total_trx: "Total Transaksi"
             },
             en: {
                 menu_rundown: "Manage Rundown",
                 menu_dash: "Dashboard Overview", menu_create: "Create New Event", menu_events: "My Events", menu_promo: "Manage Promo", menu_scan: "Scan Tickets", menu_buyers: "Orders & Tickets",
                 btn_settings: "Settings", btn_logout: "Logout", txt_verified: "Verified Organizer", dash_hello: "Hello,", dash_desc: "Welcome to your event sales control center.",
                 stat_rev: "TOTAL REVENUE", stat_sold: "TICKETS SOLD", stat_total: "YOUR TOTAL EVENTS", chart_title: "Revenue Chart (7 Days)", recent_trx: "Recent Transactions", txt_no_trx: "No transactions yet",
-                lbl_banner: "Banner Image Link", lbl_lineup: "Artist Line Up Poster", btn_add_lineup: "Add Poster", lbl_category: "Category", lbl_tax: "Event Tax (%)", lbl_event_name: "Event Name", lbl_location: "Location / Venue",
+                lbl_banner: "Event Poster / Banner", lbl_lineup: "Artist Line Up Poster", btn_add_lineup: "Add Poster", lbl_category: "Category", lbl_tax: "Event Tax (%)", lbl_event_name: "Event Name", lbl_location: "Location / Venue",
                 lbl_maps: "Google Maps Link", lbl_start_date: "Start Date", lbl_end_date: "End Date", lbl_start_time: "Start Time", lbl_end_time: "End Time", lbl_open_date: "Ticket Sales Open",
                 lbl_desc: "Description", lbl_secret: "Secret Data (Streaming)", lbl_tickets: "Tickets & Stock", btn_add: "Add", btn_publish: "Publish Event", btn_refresh: "Refresh",
                 th_event_name: "Event Name", th_date: "Date", th_price: "Base Price", th_status: "Status", th_action: "Action", txt_loading: "Loading data...", lbl_promo_target: "Target Event Promo", lbl_promo_code: "Promo Code",
                 lbl_promo_disc: "Discount (Rp)", lbl_promo_quota: "Quota Limit", lbl_promo_days: "Active Days", btn_create_promo: "Create Promo Code", txt_promo_list: "Your Event Promos",
                 scan_desc: "Ensure your cursor is inside the box below before scanning the QR Code.", btn_verify: "Verify Ticket", lbl_org_name: "Organizer Name", btn_update: "Update", lbl_change_pass: "Change Password", btn_save_pass: "Save Password",
                 modal_edit: "Edit Event", btn_save_changes: "Save Changes", lbl_filter_day: "Daily Filter", lbl_filter_month: "Monthly Filter", lbl_filter_search: "Search Data", btn_reset: "Reset",
-                th_date_buy: "Purchase Date", th_buyer: "Buyer", th_event_ticket: "Event & Ticket", th_total: "Total Paid", th_status_act: "Status / Action", txt_empty_buyer: "No transaction data.", lbl_total_trx: "Total Transactions",
-                
+                th_date_buy: "Purchase Date", th_buyer: "Buyer", th_event_ticket: "Event & Ticket", th_total: "Total Paid", th_status_act: "Status / Action", txt_empty_buyer: "No transaction data.", lbl_total_trx: "Total Transactions"
             }
         };
-        // 👇 FUNGSI SAPAAN WAKTU OTOMATIS 👇
+
         function updateTimeGreeting() {
             const hour = new Date().getHours();
             let sapaanId = "Halo,";
             let sapaanEn = "Hello,";
 
             if (hour >= 4 && hour < 11) { 
-                sapaanId = "Halo, Selamat Pagi"; 
+                sapaanId = "Selamat Pagi,"; 
                 sapaanEn = "Good Morning,"; 
             } else if (hour >= 11 && hour < 15) { 
-                sapaanId = "Halo, Selamat Siang,"; 
+                sapaanId = "Selamat Siang,"; 
                 sapaanEn = "Good Afternoon,"; 
             } else if (hour >= 15 && hour < 18) { 
-                sapaanId = "Halo, Selamat Sore,"; 
+                sapaanId = "Selamat Sore,"; 
                 sapaanEn = "Good Evening,"; 
             } else { 
-                sapaanId = "Halo, Selamat Malam,"; 
+                sapaanId = "Selamat Malam,"; 
                 sapaanEn = "Good Evening,"; 
             }
 
-            // Ubah kamus secara dinamis
             translations.id.dash_hello = sapaanId;
             translations.en.dash_hello = sapaanEn;
 
-            // Update langsung ke layar jika halaman sudah siap
             const lang = localStorage.getItem('creatorLang') || 'id';
             const helloEl = document.querySelector('[data-i18n="dash_hello"]');
             if (helloEl) helloEl.innerHTML = lang === 'id' ? sapaanId : sapaanEn;
         }
         
-        // Panggil pertama kali dan cek perubahan waktu tiap 1 menit
         updateTimeGreeting();
         setInterval(updateTimeGreeting, 60000); 
 
@@ -816,20 +1387,33 @@
         const settingsModal = new bootstrap.Modal(document.getElementById('settingsModal'));
 
         // ==========================================
-        // 🔥 INISIALISASI (THEME, LANG, LOGIN) 🔥
+        // INISIALISASI (THEME, LANG, LOGIN)
         // ==========================================
         document.addEventListener('DOMContentLoaded', async () => {
             const orgData = localStorage.getItem('organizerData');
-            if (!orgData) { Swal.fire({ icon: 'error', title: 'Akses Ditolak', text: 'Silakan login sebagai Kreator.', background: '#1e293b', color: '#fff', allowOutsideClick: false }).then(() => { window.location.href = '/creator-auth'; }); return; }
-            organizerInfo = JSON.parse(orgData); document.getElementById('eoNameDisplay').innerText = organizerInfo.organizerName || 'Organizer'; document.getElementById('dashEoName').innerText = organizerInfo.organizerName || 'Organizer'; document.getElementById('settingName').value = organizerInfo.organizerName || '';
+            if (!orgData) {
+                Swal.fire({ icon: 'error', title: 'Akses Ditolak', text: 'Silakan login sebagai Kreator.', background: '#121215', color: '#fafafa', allowOutsideClick: false })
+                    .then(() => { window.location.href = '/creator-auth'; });
+                return;
+            }
+            organizerInfo = JSON.parse(orgData);
+            document.getElementById('eoNameDisplay').innerText = organizerInfo.organizerName || 'Organizer';
+            document.getElementById('dashEoName').innerText = organizerInfo.organizerName || 'Organizer';
+            document.getElementById('settingName').value = organizerInfo.organizerName || '';
             
-            const savedTheme = localStorage.getItem('creatorTheme') || 'dark'; document.documentElement.setAttribute('data-theme', savedTheme); updateThemeIcon(savedTheme);
-            const savedLang = localStorage.getItem('creatorLang') || 'id'; updateLanguage(savedLang);
+            const savedTheme = localStorage.getItem('creatorTheme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+
+            const savedLang = localStorage.getItem('creatorLang') || 'id';
+            updateLanguage(savedLang);
+
             const lastMenu = localStorage.getItem('lastCreatorMenu') || 'dashboard';
             switchMenu(lastMenu);
             
             addTierRow('addTiers');
-            await loadMyEvents(); await loadDashboardStats();
+            await loadMyEvents();
+            await loadDashboardStats();
             
             const scanInput = document.getElementById('scanInputData');
             if (scanInput) scanInput.addEventListener('keypress', function (e) { if (e.key === 'Enter') { e.preventDefault(); prosesScanManual(); } });
@@ -853,10 +1437,47 @@
             let angka = input.value.replace(/[^0-9]/g, '');
             input.value = angka ? new Intl.NumberFormat('id-ID').format(angka) : '';
         }
-        function toggleTheme() { const html = document.documentElement; const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; html.setAttribute('data-theme', newTheme); localStorage.setItem('creatorTheme', newTheme); updateThemeIcon(newTheme); if(myChart) { myChart.options.scales.x.ticks.color = newTheme === 'dark' ? 'rgba(255,255,255,0.6)' : '#64748b'; myChart.options.scales.y.ticks.color = newTheme === 'dark' ? 'rgba(255,255,255,0.6)' : '#64748b'; myChart.options.scales.y.grid.color = newTheme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'; myChart.update(); } }
-        function updateThemeIcon(theme) { const icon = document.getElementById('theme-icon'); if (theme === 'dark') { icon.className = 'bi bi-sun-fill text-warning'; document.documentElement.style.setProperty('--invert-icon', '1'); } else { icon.className = 'bi bi-moon-stars-fill text-dark'; document.documentElement.style.setProperty('--invert-icon', '0'); } }
-        function toggleLanguage() { const newLang = (localStorage.getItem('creatorLang') || 'id') === 'id' ? 'en' : 'id'; localStorage.setItem('creatorLang', newLang); updateLanguage(newLang); }
-        function updateLanguage(lang) { const t = translations[lang]; document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if(t[key]) el.innerHTML = t[key]; }); document.getElementById('lang-btn').innerText = lang.toUpperCase(); }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const newTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('creatorTheme', newTheme);
+            updateThemeIcon(newTheme);
+            if(myChart) {
+                myChart.options.scales.x.ticks.color = newTheme === 'dark' ? '#a1a1aa' : '#6b7280';
+                myChart.options.scales.y.ticks.color = newTheme === 'dark' ? '#a1a1aa' : '#6b7280';
+                myChart.options.scales.y.grid.color = newTheme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+                myChart.update();
+            }
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-icon');
+            if (theme === 'dark') {
+                icon.className = 'bi bi-sun-fill text-warning';
+                document.documentElement.style.setProperty('--invert-icon', '1');
+            } else {
+                icon.className = 'bi bi-moon-stars-fill text-dark';
+                document.documentElement.style.setProperty('--invert-icon', '0');
+            }
+        }
+
+        function toggleLanguage() {
+            const newLang = (localStorage.getItem('creatorLang') || 'id') === 'id' ? 'en' : 'id';
+            localStorage.setItem('creatorLang', newLang);
+            updateLanguage(newLang);
+        }
+
+        function updateLanguage(lang) {
+            const t = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if(t[key]) el.innerHTML = t[key];
+            });
+            document.getElementById('lang-btn').innerText = lang.toUpperCase();
+        }
+
         function logoutCreator() { 
             localStorage.removeItem('organizerToken'); 
             localStorage.removeItem('organizerData'); 
@@ -881,66 +1502,185 @@
                 else if (menuName === 'myevents') { document.querySelectorAll('.nav-item-side')[2].classList.add('active'); document.getElementById('myEventsArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_events; loadMyEvents(); } 
                 else if (menuName === 'buyers') { document.querySelectorAll('.nav-item-side')[3].classList.add('active'); document.getElementById('buyersArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_buyers; loadBuyers(); } 
                 else if (menuName === 'promo') { document.querySelectorAll('.nav-item-side')[4].classList.add('active'); document.getElementById('promoArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_promo; loadPromos(); } 
-                else if (menuName === 'scanner') { document.querySelectorAll('.nav-item-side')[5].classList.add('active'); document.getElementById('scannerArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_scan; setTimeout(() => document.getElementById('scanInputData').focus(), 500); }
-                else if (menuName === 'rundown') { document.querySelectorAll('.nav-item-side')[6].classList.add('active'); document.getElementById('rundownArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = "Kelola Rundown"; loadCreatorRundowns(); }
+                else if (menuName === 'scanner') { document.querySelectorAll('.nav-item-side')[5].classList.add('active'); document.getElementById('scannerArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_scan; setTimeout(() => document.getElementById('scanInputData').focus(), 400); }
+                else if (menuName === 'rundown') { document.querySelectorAll('.nav-item-side')[6].classList.add('active'); document.getElementById('rundownArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_rundown; loadCreatorRundowns(); }
                 
-                if (window.innerWidth <= 768) { document.getElementById('sidebar').classList.remove('show'); }
+                if (window.innerWidth <= 768) { toggleMobileSidebar(false); }
                 loader.classList.remove('show');
-            }, 300);
+            }, 220);
         }
 
         async function loadDashboardStats() {
-            try { const res = await fetch('/api/creator/reports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ creatorId: organizerInfo.id }) }); if (res.ok) { const data = await res.json(); document.getElementById('statPendapatan').innerText = `Rp ${data.totalPendapatan.toLocaleString('id-ID')}`; document.getElementById('statTiket').innerText = data.totalTiket; document.getElementById('statTotalEvents').innerText = data.totalEvent; const tbody = document.getElementById('tabelLaporanEO'); if(data.transaksiTerbaru.length === 0) { tbody.innerHTML = `<tr><td class="text-center py-4 text-muted">${translations[localStorage.getItem('creatorLang') || 'id'].txt_no_trx}</td></tr>`; } else { tbody.innerHTML = data.transaksiTerbaru.map(trx => `<tr><td><div class="fw-bold">${trx.customerName}</div><div class="text-muted" style="font-size:0.7rem;">${trx.eventName}</div></td><td class="text-end"><span class="text-success fw-bold">+Rp ${trx.price.toLocaleString('id-ID')}</span><br><span class="badge bg-primary" style="font-size: 0.6rem;">${trx.paymentMethod}</span></td></tr>`).join(''); } renderChart(data.chartLabels, data.chartValues); } } catch (e) {}
+            try {
+                const res = await fetch('/api/creator/reports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ creatorId: organizerInfo.id }) });
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('statPendapatan').innerText = `Rp ${data.totalPendapatan.toLocaleString('id-ID')}`;
+                    document.getElementById('statTiket').innerText = data.totalTiket;
+                    document.getElementById('statTotalEvents').innerText = data.totalEvent;
+                    const tbody = document.getElementById('tabelLaporanEO');
+                    if(data.transaksiTerbaru.length === 0) {
+                        tbody.innerHTML = `<tr><td class="text-center py-4 text-muted">${translations[localStorage.getItem('creatorLang') || 'id'].txt_no_trx}</td></tr>`;
+                    } else {
+                        tbody.innerHTML = data.transaksiTerbaru.map(trx => `
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">${trx.customerName}</div>
+                                    <div class="text-muted" style="font-size:0.72rem;">${trx.eventName}</div>
+                                </td>
+                                <td class="text-end">
+                                    <span class="text-success fw-bold">+Rp ${trx.price.toLocaleString('id-ID')}</span><br>
+                                    <span class="badge bg-secondary bg-opacity-25 text-muted border" style="font-size: 0.62rem;">${trx.paymentMethod}</span>
+                                </td>
+                            </tr>`).join('');
+                    }
+                    renderChart(data.chartLabels, data.chartValues);
+                }
+            } catch (e) {}
         }
-        function renderChart(labels, values) { const ctx = document.getElementById('revenueChart'); if (myChart) myChart.destroy(); const theme = document.documentElement.getAttribute('data-theme'); const tickColor = theme === 'dark' ? 'rgba(255,255,255,0.6)' : '#64748b'; const gridColor = theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'; myChart = new Chart(ctx, { type: 'line', data: { labels: labels, datasets: [{ data: values, borderColor: '#00c6ff', backgroundColor: 'rgba(0,198,255,0.15)', fill: true, tension: 0.4, borderWidth: 3, pointBackgroundColor: '#0072ff', pointRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grid: { color: gridColor }, ticks: { color: tickColor } }, x: { grid: { display: false }, ticks: { color: tickColor } } } } }); }
-        function cetakLaporanEO() { const area = document.getElementById('dashboardArea'); const theme = document.documentElement.getAttribute('data-theme'); const bgColor = theme === 'dark' ? '#0f172a' : '#f1f5f9'; html2pdf().set({ margin: 0.5, filename: `Laporan_${organizerInfo.organizerName}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, backgroundColor: bgColor }, jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' } }).from(area).save(); }
+
+        function renderChart(labels, values) {
+            const ctx = document.getElementById('revenueChart');
+            if (myChart) myChart.destroy();
+            const theme = document.documentElement.getAttribute('data-theme');
+            const tickColor = theme === 'dark' ? '#a1a1aa' : '#6b7280';
+            const gridColor = theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.12)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#3b82f6',
+                        pointRadius: 3.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { color: gridColor }, ticks: { color: tickColor } },
+                        x: { grid: { display: false }, ticks: { color: tickColor } }
+                    }
+                }
+            });
+        }
+
+        function cetakLaporanEO() {
+            const area = document.getElementById('dashboardArea');
+            const theme = document.documentElement.getAttribute('data-theme');
+            const bgColor = theme === 'dark' ? '#09090b' : '#f9fafb';
+            html2pdf().set({ margin: 0.5, filename: `Laporan_${organizerInfo.organizerName}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, backgroundColor: bgColor }, jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' } }).from(area).save();
+        }
 
         async function loadBuyers() {
-            const tbody = document.getElementById('tableBuyerList'); const t = translations[localStorage.getItem('creatorLang') || 'id'];
-            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5"><div class="spinner-border text-info spinner-border-sm me-2"></div> ${t.txt_loading}</td></tr>`;
+            const tbody = document.getElementById('tableBuyerList');
+            const t = translations[localStorage.getItem('creatorLang') || 'id'];
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-5"><div class="spinner-border text-primary spinner-border-sm me-2"></div> ${t.txt_loading}</td></tr>`;
             try {
                 const res = await fetch('/api/creator/buyers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ creatorId: organizerInfo.id }) });
-                if (res.ok) { const responseData = await res.json(); if (responseData.success) { 
-                    myBuyersData = responseData.data || []; 
-                    currentFilteredBuyers = myBuyersData; 
-                    
-                    const uniqueYears = [...new Set(myBuyersData.map(b => new Date(b.date).getFullYear()))].sort((a, b) => b - a);
-                    const yearSelect = document.getElementById('filterYear');
-                    const selectedBefore = yearSelect.value;
-                    
-                    let optHtml = '<option value="">Semua Tahun</option>';
-                    uniqueYears.forEach(y => { if (!isNaN(y)) optHtml += `<option value="${y}">${y}</option>`; });
-                    
-                    yearSelect.innerHTML = optHtml;
-                    yearSelect.value = selectedBefore;
-                    renderBuyerTable(myBuyersData); 
-                } else { tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-4">Gagal memuat.</td></tr>`; } }
-            } catch (err) { tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-4">Koneksi terputus.</td></tr>`; }
+                if (res.ok) {
+                    const responseData = await res.json();
+                    if (responseData.success) { 
+                        myBuyersData = responseData.data || []; 
+                        currentFilteredBuyers = myBuyersData; 
+                        
+                        const uniqueYears = [...new Set(myBuyersData.map(b => new Date(b.date).getFullYear()))].sort((a, b) => b - a);
+                        const yearSelect = document.getElementById('filterYear');
+                        const selectedBefore = yearSelect.value;
+                        
+                        let optHtml = '<option value="">Semua Tahun</option>';
+                        uniqueYears.forEach(y => { if (!isNaN(y)) optHtml += `<option value="${y}">${y}</option>`; });
+                        
+                        yearSelect.innerHTML = optHtml;
+                        yearSelect.value = selectedBefore;
+                        renderBuyerTable(myBuyersData); 
+                    } else {
+                        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-4">Gagal memuat.</td></tr>`;
+                    }
+                }
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-4">Koneksi terputus.</td></tr>`;
+            }
         }
 
         function renderBuyerTable(data) {
-            const tbody = document.getElementById('tableBuyerList'); const tfoot = document.getElementById('tableBuyerFoot'); const t = translations[localStorage.getItem('creatorLang') || 'id'];
-            if (!data || data.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-5">${t.txt_empty_buyer}</td></tr>`; if(tfoot) tfoot.innerHTML = ''; return; }
+            const tbody = document.getElementById('tableBuyerList');
+            const tfoot = document.getElementById('tableBuyerFoot');
+            const t = translations[localStorage.getItem('creatorLang') || 'id'];
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-5">${t.txt_empty_buyer}</td></tr>`;
+                if(tfoot) tfoot.innerHTML = '';
+                return;
+            }
             let totalRupiah = 0; 
             tbody.innerHTML = data.map(b => {
-                totalRupiah += (b.price || 0); const dateStr = new Date(b.date).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-                const amanEventName = b.eventName ? b.eventName.replace(/'/g, "\\'") : '-'; const amanCustomerName = b.customerName ? b.customerName.replace(/'/g, "\\'") : '-'; const loc = (b.location || 'LOKASI TBA').replace(/'/g, "\\'"); 
-                return `<tr><td class="small">${dateStr}</td><td class="small"><b>${b.customerName || '-'}</b></td><td class="small"><b>${b.eventName || '-'}</b><br><span class="text-muted text-uppercase" style="font-size: 0.7rem;">KODE: ${b.ticketCode || '-'} | TIER: ${b.tierName}</span></td><td class="small fw-bold text-info">Rp ${(b.price || 0).toLocaleString('id-ID')}</td><td><span class="badge bg-success mb-1">${b.paymentMethod || 'VALID'}</span><br><button onclick="cetakGelang('${b.ticketCode}', '${amanEventName}', '${amanCustomerName}', '${b.tierName}', '${b.date}', '${loc}')" class="btn btn-sm btn-info py-0 px-2 fw-bold text-dark mt-1" style="font-size:0.7rem;" title="Cetak Tiket Gelang"><i class="bi bi-printer"></i> PRINT</button></td></tr>`;
+                totalRupiah += (b.price || 0);
+                const dateStr = new Date(b.date).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                const amanEventName = b.eventName ? b.eventName.replace(/'/g, "\\'") : '-';
+                const amanCustomerName = b.customerName ? b.customerName.replace(/'/g, "\\'") : '-';
+                const loc = (b.location || 'LOKASI TBA').replace(/'/g, "\\'"); 
+                return `<tr>
+                    <td class="small text-muted">${dateStr}</td>
+                    <td class="small"><b>${b.customerName || '-'}</b></td>
+                    <td class="small"><b>${b.eventName || '-'}</b><br><span class="text-muted text-uppercase" style="font-size: 0.72rem;">KODE: ${b.ticketCode || '-'} | TIER: ${b.tierName}</span></td>
+                    <td class="small fw-semibold">Rp ${(b.price || 0).toLocaleString('id-ID')}</td>
+                    <td>
+                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 mb-1">${b.paymentMethod || 'VALID'}</span><br>
+                        <button onclick="cetakGelang('${b.ticketCode}', '${amanEventName}', '${amanCustomerName}', '${b.tierName}', '${b.date}', '${loc}')" class="btn btn-sm btn-outline-secondary py-0 px-2 mt-1" style="font-size:0.72rem;" title="Cetak Tiket Gelang"><i class="bi bi-printer me-1"></i>PRINT</button>
+                    </td>
+                </tr>`;
             }).join('');
-            if(tfoot) { tfoot.innerHTML = `<tr class="border-top border-info border-2"><td colspan="3" class="text-end fw-bold py-3">${t.lbl_total_trx} (${data.length}):</td><td colspan="2" class="fw-bold text-warning fs-5 py-3">Rp ${totalRupiah.toLocaleString('id-ID')}</td></tr>`; }
+            if(tfoot) {
+                tfoot.innerHTML = `<tr class="border-top" style="border-color: var(--border-strong) !important;"><td colspan="3" class="text-end fw-semibold text-muted py-3">${t.lbl_total_trx} (${data.length}):</td><td colspan="2" class="fw-bold fs-6 py-3" style="color: var(--primary);">Rp ${totalRupiah.toLocaleString('id-ID')}</td></tr>`;
+            }
         }
 
         function filterBuyers() { 
-            const dVal = document.getElementById('filterDay').value; const mVal = document.getElementById('filterMonth').value; const yVal = document.getElementById('filterYear').value; const sVal = document.getElementById('searchBuyer').value.toLowerCase(); 
-            const filtered = myBuyersData.filter(b => { let mD = true; let mS = true; const bDate = new Date(b.date); if (dVal) mD = (bDate.toISOString().split('T')[0] === dVal); else if (mVal) mD = (bDate.toISOString().slice(0, 7) === mVal); else if (yVal) mD = (bDate.getFullYear().toString() === yVal); if (sVal) mS = `${b.customerName||''} ${b.eventName||''} ${b.ticketCode||''}`.toLowerCase().includes(sVal); return mD && mS; }); 
-            currentFilteredBuyers = filtered; renderBuyerTable(filtered); 
+            const dVal = document.getElementById('filterDay').value;
+            const mVal = document.getElementById('filterMonth').value;
+            const yVal = document.getElementById('filterYear').value;
+            const sVal = document.getElementById('searchBuyer').value.toLowerCase(); 
+            const filtered = myBuyersData.filter(b => {
+                let mD = true; let mS = true;
+                const bDate = new Date(b.date);
+                if (dVal) mD = (bDate.toISOString().split('T')[0] === dVal);
+                else if (mVal) mD = (bDate.toISOString().slice(0, 7) === mVal);
+                else if (yVal) mD = (bDate.getFullYear().toString() === yVal);
+                if (sVal) mS = `${b.customerName||''} ${b.eventName||''} ${b.ticketCode||''}`.toLowerCase().includes(sVal);
+                return mD && mS;
+            }); 
+            currentFilteredBuyers = filtered;
+            renderBuyerTable(filtered); 
         }
-        function resetBuyerFilter() { document.getElementById('filterDay').value = ''; document.getElementById('filterMonth').value = ''; document.getElementById('filterYear').value = ''; document.getElementById('searchBuyer').value = ''; currentFilteredBuyers = myBuyersData; renderBuyerTable(myBuyersData); }
+
+        function resetBuyerFilter() {
+            document.getElementById('filterDay').value = '';
+            document.getElementById('filterMonth').value = '';
+            document.getElementById('filterYear').value = '';
+            document.getElementById('searchBuyer').value = '';
+            currentFilteredBuyers = myBuyersData;
+            renderBuyerTable(myBuyersData);
+        }
 
         function cetakPDFPembeli() {
-            const { jsPDF } = window.jspdf; const doc = new jsPDF('landscape'); doc.setFontSize(16); doc.text(`Laporan Transaksi - ${organizerInfo.organizerName}`, 14, 15); doc.setFontSize(10); doc.text("Dicetak pada: " + new Date().toLocaleString('id-ID'), 14, 22);
-            doc.autoTable({ html: '#tabelDataPembeli', startY: 28, theme: 'grid', headStyles: { fillColor: [37, 99, 235] }, styles: { fontSize: 9 }, didParseCell: function(data) { if (data.cell.raw && data.cell.raw.innerText) data.cell.text = data.cell.raw.innerText; } });
-            const finalY = doc.lastAutoTable.finalY || 28; const tfoot = document.getElementById('tableBuyerFoot'); if (tfoot && tfoot.innerText) { doc.setFontSize(11); doc.setFont("helvetica", "bold"); doc.text(tfoot.innerText.replace(/\n/g, ' ').trim(), 14, finalY + 10); } doc.save(`Data_Transaksi_${organizerInfo.organizerName}.pdf`);
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('landscape');
+            doc.setFontSize(16);
+            doc.text(`Laporan Transaksi - ${organizerInfo.organizerName}`, 14, 15);
+            doc.setFontSize(10);
+            doc.text("Dicetak pada: " + new Date().toLocaleString('id-ID'), 14, 22);
+            doc.autoTable({ html: '#tabelDataPembeli', startY: 28, theme: 'grid', headStyles: { fillColor: [29, 78, 216] }, styles: { fontSize: 9 }, didParseCell: function(data) { if (data.cell.raw && data.cell.raw.innerText) data.cell.text = data.cell.raw.innerText; } });
+            const finalY = doc.lastAutoTable.finalY || 28;
+            const tfoot = document.getElementById('tableBuyerFoot');
+            if (tfoot && tfoot.innerText) { doc.setFontSize(11); doc.setFont("helvetica", "bold"); doc.text(tfoot.innerText.replace(/\n/g, ' ').trim(), 14, finalY + 10); }
+            doc.save(`Data_Transaksi_${organizerInfo.organizerName}.pdf`);
         }
 
         function getGelangHTML(ticketCode, eventName, customerName, tierName, dateStr, locationStr, index) {
@@ -948,10 +1688,27 @@
             let dayText = "DAY 1"; const textToSearch = (eventName + " " + tierName).toLowerCase(); const dayMatch = textToSearch.match(/day\s*[-_]?\s*([0-9]+)/); if(dayMatch) { dayText = "DAY " + dayMatch[1]; }
             return `<div class="gelang-item"><div class="gelang-qr-section"><div id="qr-${index}" class="qrcode-container" data-code="${ticketCode}"></div><div class="qr-text-box"><span class="lbl">TICKET CODE</span><span class="code">${ticketCode}</span></div></div><div class="gelang-brand"><h2>${eventName}</h2></div><div class="gelang-details"><p class="location-text"><i class="bi bi-geo-alt-fill"></i> ${locationStr}</p><div class="customer-box"><p class="customer-name">${customerName}</p></div><div class="gelang-bottom"><span class="tier-badge">${tierName}</span><span class="day-badge">${dayText}</span><span class="date-text">${tgl}</span></div></div></div>`;
         }
-        function cetakGelang(ticketCode, eventName, customerName, tierName, dateStr, locationStr) { const area = document.getElementById('printGelangArea'); area.innerHTML = getGelangHTML(ticketCode, eventName, customerName, tierName, dateStr, locationStr, 0); new QRCode(document.getElementById('qr-0'), { text: ticketCode, width: 100, height: 100, colorDark : "#000000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H }); setTimeout(() => { window.print(); }, 500); }
+
+        function cetakGelang(ticketCode, eventName, customerName, tierName, dateStr, locationStr) {
+            const area = document.getElementById('printGelangArea');
+            area.innerHTML = getGelangHTML(ticketCode, eventName, customerName, tierName, dateStr, locationStr, 0);
+            new QRCode(document.getElementById('qr-0'), { text: ticketCode, width: 100, height: 100, colorDark : "#000000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H });
+            setTimeout(() => { window.print(); }, 500);
+        }
+
         function cetakSemuaGelang() {
             if(currentFilteredBuyers.length === 0) return Swal.fire('Kosong', 'Tidak ada tiket!', 'info');
-            Swal.fire({ title: `Print ${currentFilteredBuyers.length} Gelang?`, text: "Pastikan printer thermal TSC siap!", icon: 'warning', showCancelButton: true, confirmButtonText: 'Print Semua', background: 'var(--bg-card)', color: 'var(--text-main)' }).then((r) => { if (r.isConfirmed) { const area = document.getElementById('printGelangArea'); let htmlList = ''; currentFilteredBuyers.forEach((b, i) => { htmlList += getGelangHTML(b.ticketCode, b.eventName, b.customerName, b.tierName, b.date, b.location, i); }); area.innerHTML = htmlList; currentFilteredBuyers.forEach((b, i) => { new QRCode(document.getElementById(`qr-${i}`), { text: b.ticketCode, width: 100, height: 100, colorDark : "#000000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H }); }); setTimeout(() => { window.print(); }, 1500); } });
+            Swal.fire({ title: `Print ${currentFilteredBuyers.length} Gelang?`, text: "Pastikan printer thermal TSC siap!", icon: 'warning', showCancelButton: true, confirmButtonText: 'Print Semua', confirmButtonColor: '#1d4ed8', background: 'var(--bg-card)', color: 'var(--text-main)' })
+                .then((r) => {
+                    if (r.isConfirmed) {
+                        const area = document.getElementById('printGelangArea');
+                        let htmlList = '';
+                        currentFilteredBuyers.forEach((b, i) => { htmlList += getGelangHTML(b.ticketCode, b.eventName, b.customerName, b.tierName, b.date, b.location, i); });
+                        area.innerHTML = htmlList;
+                        currentFilteredBuyers.forEach((b, i) => { new QRCode(document.getElementById(`qr-${i}`), { text: b.ticketCode, width: 100, height: 100, colorDark : "#000000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H }); });
+                        setTimeout(() => { window.print(); }, 1500);
+                    }
+                });
         }
 
         // ==========================================
@@ -1013,27 +1770,27 @@
                 const myPromos = allPromos.filter(p => p.eventId === 'ALL' || myEventIds.includes(p.eventId)); 
                 const promoListHTML = document.getElementById('promoList'); 
                 if(myPromos.length === 0) { 
-                    promoListHTML.innerHTML = `<div class="text-muted col-12">Belum ada promo.</div>`; 
+                    promoListHTML.innerHTML = `<div class="text-muted col-12 small">Belum ada promo.</div>`; 
                 } else { 
                     promoListHTML.innerHTML = myPromos.map(p => {
-                        const timeLimit = `<br><span class="text-warning small fw-bold mt-2 d-inline-block">
-                            <i class="bi bi-calendar-range"></i> Tgl: ${p.validFrom} s/d ${p.validUntil} <br>
-                            <i class="bi bi-clock-history"></i> Jam: ${p.startTime || '00:00'} - ${p.endTime || '23:59'} WIB
-                        </span>`;                        
+                        const timeLimit = `<div class="text-muted mt-2" style="font-size: 0.75rem;">
+                            <i class="bi bi-calendar-range me-1"></i>${p.validFrom} s/d ${p.validUntil}<br>
+                            <i class="bi bi-clock me-1"></i>${p.startTime || '00:00'} - ${p.endTime || '23:59'} WIB
+                        </div>`;                        
                         let diskonTeks = p.type === 'persen' ? `${p.discount}%` : `Rp ${p.discount.toLocaleString('id-ID')}`;
-                        let maxDiskonTeks = (p.type === 'persen' && p.maxDiscount) ? `<br><span class="text-info" style="font-size: 0.7rem;">(Maks Potong: Rp ${p.maxDiscount.toLocaleString('id-ID')})</span>` : '';
+                        let maxDiskonTeks = (p.type === 'persen' && p.maxDiscount) ? `<br><span class="text-primary" style="font-size: 0.72rem;">(Maks Potong: Rp ${p.maxDiscount.toLocaleString('id-ID')})</span>` : '';
 
                         return `
                     <div class="col-md-6 col-lg-4">
                         <div class="promo-ticket m-0 h-100">
                             <div>
-                                <b class="text-warning fs-5">${p.code}</b><br>
-                                <span class="badge bg-success text-white mt-1 mb-2" style="font-size: 0.65rem;"><i class="bi bi-tag-fill"></i> ${p.eventName || 'SEMUA EVENT SAYA'}</span><br>
-                                <span class="badge bg-secondary text-white mt-1 mb-2" style="font-size: 0.65rem;"><i class="bi bi-ticket-detailed"></i> ${p.tierName === 'ALL' ? 'SEMUA TIKET' : p.tierName}</span><br>
-                                <small class="text-muted">Diskon: <b class="text-white">${diskonTeks}</b>${maxDiskonTeks} <br>Sisa Kuota: <span class="fw-bold">${p.quota}</span></small>
+                                <div class="fw-bold fs-6 mb-1" style="font-family: monospace; letter-spacing: 1px;">${p.code}</div>
+                                <span class="badge bg-primary bg-opacity-25 text-primary mb-1" style="font-size: 0.66rem;">${p.eventName || 'SEMUA EVENT SAYA'}</span><br>
+                                <span class="badge bg-secondary bg-opacity-25 text-muted mb-2" style="font-size: 0.66rem;">${p.tierName === 'ALL' ? 'SEMUA TIKET' : p.tierName}</span><br>
+                                <small class="text-muted">Diskon: <b style="color: var(--text-main);">${diskonTeks}</b>${maxDiskonTeks}<br>Sisa Kuota: <span class="fw-bold" style="color: var(--text-main);">${p.quota}</span></small>
                                 ${timeLimit}
                             </div>
-                            <button onclick="hapusPromo('${p._id}')" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                            <button onclick="hapusPromo('${p._id}')" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                         </div>
                     </div>`
                     }).join(''); 
@@ -1078,11 +1835,43 @@
 
         // SETTINGS & LOGIC LAIN
         function openSettingsModal() { 
-            if (window.innerWidth <= 768) { document.getElementById('sidebar').classList.remove('show'); }
+            if (window.innerWidth <= 768) { toggleMobileSidebar(false); }
             settingsModal.show(); 
         }
-        async function saveEoName() { const newName = document.getElementById('settingName').value.trim(); if (!newName) return Swal.fire('Error', 'Nama kosong', 'warning'); try { const res = await fetch('/api/user/update-name', { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ userId: organizerInfo.id, newName: newName }) }); if (res.ok) { organizerInfo.organizerName = newName; localStorage.setItem('organizerData', JSON.stringify(organizerInfo)); document.getElementById('eoNameDisplay').innerText = newName; document.getElementById('dashEoName').innerText = newName; Swal.fire({ toast:true, position:'top-end', icon:'success', title:'Nama diubah', showConfirmButton:false, timer:2000, background: 'var(--bg-card)', color: 'var(--text-main)' }); } } catch (err) {} }
-        async function saveEoPassword() { const oldPass = document.getElementById('settingOldPass').value; const newPass = document.getElementById('settingNewPass').value; if (!oldPass || !newPass) return Swal.fire('Peringatan', 'Isi kedua kolom', 'warning'); try { const res = await fetch('/api/user/change-password', { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ userId: organizerInfo.id, oldPassword: oldPass, newPassword: newPass }) }); if (res.ok) { Swal.fire({ icon:'success', title:'Berhasil', text:'Password diubah!', background: 'var(--bg-card)', color: 'var(--text-main)' }); document.getElementById('settingOldPass').value = ''; document.getElementById('settingNewPass').value = ''; settingsModal.hide(); } else { const data = await res.json(); Swal.fire({ icon:'error', title:'Gagal', text: data.message, background: 'var(--bg-card)', color: 'var(--text-main)' }); } } catch (err) {} }
+
+        async function saveEoName() {
+            const newName = document.getElementById('settingName').value.trim();
+            if (!newName) return Swal.fire('Error', 'Nama kosong', 'warning');
+            try {
+                const res = await fetch('/api/user/update-name', { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ userId: organizerInfo.id, newName: newName }) });
+                if (res.ok) {
+                    organizerInfo.organizerName = newName;
+                    localStorage.setItem('organizerData', JSON.stringify(organizerInfo));
+                    document.getElementById('eoNameDisplay').innerText = newName;
+                    document.getElementById('dashEoName').innerText = newName;
+                    Swal.fire({ toast:true, position:'top-end', icon:'success', title:'Nama diubah', showConfirmButton:false, timer:2000, background: 'var(--bg-card)', color: 'var(--text-main)' });
+                }
+            } catch (err) {}
+        }
+
+        async function saveEoPassword() {
+            const oldPass = document.getElementById('settingOldPass').value;
+            const newPass = document.getElementById('settingNewPass').value;
+            if (!oldPass || !newPass) return Swal.fire('Peringatan', 'Isi kedua kolom', 'warning');
+            try {
+                const res = await fetch('/api/user/change-password', { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ userId: organizerInfo.id, oldPassword: oldPass, newPassword: newPass }) });
+                if (res.ok) {
+                    Swal.fire({ icon:'success', title:'Berhasil', text:'Password diubah!', background: 'var(--bg-card)', color: 'var(--text-main)' });
+                    document.getElementById('settingOldPass').value = '';
+                    document.getElementById('settingNewPass').value = '';
+                    settingsModal.hide();
+                } else {
+                    const data = await res.json();
+                    Swal.fire({ icon:'error', title:'Gagal', text: data.message, background: 'var(--bg-card)', color: 'var(--text-main)' });
+                }
+            } catch (err) {}
+        }
+
         async function saveEoPin() {
             const oldPin = document.getElementById('settingOldPin').value;
             const newPin = document.getElementById('settingNewPin').value;
@@ -1100,8 +1889,47 @@
                 }
             } catch (err) { Swal.fire('Error', 'Koneksi ke server terputus', 'error'); }
         }
-        async function prosesScanManual() { const input = document.getElementById('scanInputData'); const code = input.value.trim(); const alertBox = document.getElementById('scanResultAlert'); if (!code) return; const btn = document.getElementById('btnScanManual'); btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Memproses...`; btn.disabled = true; try { const response = await fetch('/api/validate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticketCode: code }) }); const data = await response.json(); alertBox.style.display = 'block'; if (data.valid) { alertBox.className = 'alert alert-success border-success text-start text-dark'; alertBox.innerHTML = `<h4 class="alert-heading fw-bold"><i class="bi bi-check-circle-fill me-2"></i> TIKET VALID!</h4><hr><p class="mb-1"><b>Nama:</b> ${data.data.name}</p><p class="mb-1"><b>Event:</b> ${data.data.event}</p><p class="mb-0 text-success fw-bold">${data.data.info || 'Akses Masuk Diizinkan.'}</p>`; input.value = ''; } else { alertBox.className = 'alert alert-danger border-danger text-start text-dark'; alertBox.innerHTML = `<h4 class="alert-heading fw-bold"><i class="bi bi-x-octagon-fill me-2"></i> ${data.message}</h4><hr><p class="mb-0">${data.detail}</p>`; input.select(); } } catch (error) { alertBox.style.display = 'block'; alertBox.className = 'alert alert-warning border-warning'; alertBox.innerHTML = `<i class="bi bi-wifi-off me-2"></i> Sinyal terputus.`; } finally { btn.innerHTML = `<i class="bi bi-upc-scan me-2"></i> Verifikasi Tiket`; btn.disabled = false; input.focus(); } }
-        function previewImage(u, i) { const img = document.getElementById(i); const txt = document.getElementById(i === 'addPreview' ? 'addTxt' : ''); let fUrl = u; if (u && u.includes('drive.google.com')) { const m = u.match(/[-\w]{25,}/); if (m) fUrl = `https://lh3.googleusercontent.com/d/${m[0]}`; } if(fUrl){ img.src = fUrl; img.style.display = 'block'; if(txt) txt.style.display = 'none'; } else { img.style.display = 'none'; if(txt) txt.style.display = 'block'; } }
+
+        async function prosesScanManual() {
+            const input = document.getElementById('scanInputData');
+            const code = input.value.trim();
+            const alertBox = document.getElementById('scanResultAlert');
+            if (!code) return;
+            const btn = document.getElementById('btnScanManual');
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Memproses...`;
+            btn.disabled = true;
+            try {
+                const response = await fetch('/api/validate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticketCode: code }) });
+                const data = await response.json();
+                alertBox.style.display = 'block';
+                if (data.valid) {
+                    alertBox.className = 'alert alert-success border-success text-start';
+                    alertBox.innerHTML = `<h6 class="alert-heading fw-bold mb-1"><i class="bi bi-check-circle-fill me-2"></i> TIKET VALID</h6><hr class="my-2"><p class="mb-1 small"><b>Nama:</b> ${data.data.name}</p><p class="mb-1 small"><b>Event:</b> ${data.data.event}</p><p class="mb-0 small fw-bold">${data.data.info || 'Akses Masuk Diizinkan.'}</p>`;
+                    input.value = '';
+                } else {
+                    alertBox.className = 'alert alert-danger border-danger text-start';
+                    alertBox.innerHTML = `<h6 class="alert-heading fw-bold mb-1"><i class="bi bi-x-octagon-fill me-2"></i> ${data.message}</h6><hr class="my-2"><p class="mb-0 small">${data.detail}</p>`;
+                    input.select();
+                }
+            } catch (error) {
+                alertBox.style.display = 'block';
+                alertBox.className = 'alert alert-warning border-warning small';
+                alertBox.innerHTML = `<i class="bi bi-wifi-off me-2"></i> Sinyal terputus.`;
+            } finally {
+                btn.innerHTML = `<i class="bi bi-upc-scan me-2"></i> Verifikasi Tiket`;
+                btn.disabled = false;
+                input.focus();
+            }
+        }
+
+        function previewImage(u, i) {
+            const img = document.getElementById(i);
+            const txt = document.getElementById(i === 'addPreview' ? 'addTxt' : '');
+            let fUrl = u;
+            if (u && u.includes('drive.google.com')) { const m = u.match(/[-\w]{25,}/); if (m) fUrl = `https://lh3.googleusercontent.com/d/${m[0]}`; }
+            if(fUrl){ img.src = fUrl; img.style.display = 'block'; if(txt) txt.style.display = 'none'; } else { img.style.display = 'none'; if(txt) txt.style.display = 'block'; }
+        }
+
         function previewLocalImage(input, imgId, txtId) {
             const img = document.getElementById(imgId);
             const txt = txtId ? document.getElementById(txtId) : null;
@@ -1124,16 +1952,16 @@
             return data.imageUrl;
         }
 
-function addLineupRow(containerId, existingUrl = '') { 
+        function addLineupRow(containerId, existingUrl = '') { 
             const isEdit = existingUrl !== '';
             const html = `
-                <div class="mb-2 lineup-row p-2 border border-secondary rounded" style="background: var(--input-bg);">
+                <div class="mb-2 lineup-row p-2 border rounded" style="background: var(--bg-card); border-color: var(--border-color) !important;">
                     <div class="d-flex gap-2 align-items-center">
-                        <input type="file" class="form-control form-control-sm lineup-file border-secondary" accept="image/*">
+                        <input type="file" class="form-control form-control-sm lineup-file" accept="image/*">
                         <input type="hidden" class="lineup-existing-url" value="${existingUrl}">
-                        <button class="btn btn-sm btn-danger border-secondary" type="button" onclick="hapusBarisLineup(this)"><i class="bi bi-trash"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" type="button" onclick="hapusBarisLineup(this)"><i class="bi bi-trash"></i></button>
                     </div>
-                    ${isEdit ? `<div class="mt-1 small text-info"><i class="bi bi-link-45deg"></i> File lama: <a href="${existingUrl}" target="_blank" class="text-info">Lihat Gambar</a> (Abaikan jika tak diganti)</div>` : ''}
+                    ${isEdit ? `<div class="mt-1 small text-muted"><i class="bi bi-link-45deg"></i> File lama: <a href="${existingUrl}" target="_blank" class="text-primary">Lihat Gambar</a> (Abaikan jika tak diganti)</div>` : ''}
                 </div>`;
             document.getElementById(containerId).insertAdjacentHTML('beforeend', html); 
         }
@@ -1142,7 +1970,6 @@ function addLineupRow(containerId, existingUrl = '') {
             const row = btn.closest('.lineup-row');
             const existingUrl = row.querySelector('.lineup-existing-url')?.value.trim();
 
-            // Jika foto baru yang belum di-upload, langsung hapus barisnya
             if (!existingUrl) {
                 row.remove();
                 return;
@@ -1153,7 +1980,7 @@ function addLineupRow(containerId, existingUrl = '') {
                 text: 'Gambar akan dihapus permanen dari Supabase!',
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#d33',
+                confirmButtonColor: '#dc2626',
                 confirmButtonText: 'Ya, Hapus!',
                 cancelButtonText: 'Batal',
                 background: 'var(--bg-card)',
@@ -1217,35 +2044,35 @@ function addLineupRow(containerId, existingUrl = '') {
 
             document.getElementById(id).insertAdjacentHTML('beforeend', `
                 <div class="tier-row">
-                    <button type="button" class="btn btn-danger btn-remove-tier shadow-sm" onclick="this.parentElement.remove()"><i class="bi bi-x"></i></button>
+                    <button type="button" class="btn btn-danger btn-remove-tier" onclick="this.parentElement.remove()"><i class="bi bi-x"></i></button>
                     <div class="row g-2 mb-2">
-                        <div class="col-7"><input type="text" class="form-control form-control-sm mb-2 tier-name" value="${cleanName}" placeholder="Nama Tiket (cth: Early Entry / VIP)" required></div>
-                        <div class="col-5"><input type="datetime-local" class="form-control form-control-sm mb-2 tier-open" value="${o}" title="Waktu Buka Tiket"></div>
+                        <div class="col-7"><input type="text" class="form-control form-control-sm tier-name" value="${cleanName}" placeholder="Nama Tiket (cth: Early Entry / VIP)" required></div>
+                        <div class="col-5"><input type="datetime-local" class="form-control form-control-sm tier-open" value="${o}" title="Waktu Buka Tiket"></div>
                     </div>
                     <div class="row g-2">
-                        <div class="col-4"><input type="text" class="form-control form-control-sm tier-price" value="${formatP}" placeholder="Harga (Rp)" required oninput="formatRupiah(this)"></div>
+                        <div class="col-4"><input type="text" class="form-control form-control-sm tier-price fw-semibold" value="${formatP}" placeholder="Harga (Rp)" required oninput="formatRupiah(this)"></div>
                         <div class="col-4"><input type="number" class="form-control form-control-sm tier-stock" value="${s}" placeholder="Stok" required></div>
                         <div class="col-4"><input type="number" class="form-control form-control-sm tier-min" value="${m}" placeholder="Min. Beli" required></div>
                     </div>
-                    <div class="row g-2 mt-2 pt-2 border-top border-secondary border-opacity-50">
+                    <div class="row g-2 mt-2 pt-2 border-top" style="border-color: var(--border-color) !important;">
                         <div class="col-12 col-md-5 d-flex align-items-center">
                             <div class="form-check form-switch m-0">
                                 <input class="form-check-input tier-is-early" type="checkbox" role="switch" ${isEarly ? 'checked' : ''} onchange="toggleEarlyTime(this)">
-                                <label class="form-check-label small fw-bold text-info ms-1"><i class="bi bi-alarm-fill"></i> Early Entry?</label>
+                                <label class="form-check-label small fw-semibold text-muted ms-1">Early Entry?</label>
                             </div>
                         </div>
                         <div class="col-12 col-md-7">
                             <div class="input-group input-group-sm tier-early-box" style="${isEarly ? 'display: flex;' : 'display: none;'}">
-                                <span class="input-group-text bg-dark border-secondary text-muted">Batas Jam:</span>
-                                <input type="time" class="form-control form-control-sm tier-early-time" style="color-scheme: dark;" value="${eeTime}" ${isEarly ? 'required' : ''}>
+                                <span class="input-group-text">Batas Jam:</span>
+                                <input type="time" class="form-control form-control-sm tier-early-time" value="${eeTime}" ${isEarly ? 'required' : ''}>
                             </div>
                         </div>
                     </div>
-                    <div class="row g-2 mt-1 pt-2 border-top border-secondary border-opacity-50">
+                    <div class="row g-2 mt-1 pt-2 border-top" style="border-color: var(--border-color) !important;">
                         <div class="col-12 col-md-5 d-flex align-items-center">
                             <div class="form-check form-switch m-0">
                                 <input class="form-check-input tier-is-locked" type="checkbox" role="switch" ${isLocked ? 'checked' : ''} onchange="toggleAccessCode(this)">
-                                <label class="form-check-label small fw-bold text-warning ms-1"><i class="bi bi-lock-fill"></i> Gembok Tiket?</label>
+                                <label class="form-check-label small fw-semibold text-muted ms-1">Gembok Tiket?</label>
                             </div>
                         </div>
                         <div class="col-12 col-md-7">
@@ -1270,7 +2097,13 @@ function addLineupRow(containerId, existingUrl = '') {
                 timeInput.value = '';
             }
         }
-        function toggleAccessCode(checkbox) { const input = checkbox.closest('.tier-row').querySelector('.tier-access-code'); if (checkbox.checked) { input.style.display = 'block'; input.setAttribute('required', 'true'); } else { input.style.display = 'none'; input.removeAttribute('required'); input.value = ''; } }
+
+        function toggleAccessCode(checkbox) {
+            const input = checkbox.closest('.tier-row').querySelector('.tier-access-code');
+            if (checkbox.checked) { input.style.display = 'block'; input.setAttribute('required', 'true'); }
+            else { input.style.display = 'none'; input.removeAttribute('required'); input.value = ''; }
+        }
+
         function getTiers(id) { 
             return Array.from(document.getElementById(id).querySelectorAll('.tier-row')).map(r => {
                 let nameVal = r.querySelector('.tier-name').value.replace(/\s*\(Max\s*[0-2][0-9]:[0-5][0-9]\)/ig, '').trim();
@@ -1344,7 +2177,7 @@ function addLineupRow(containerId, existingUrl = '') {
 
                 const res = await fetch('/api/events', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) }); 
                 if (res.ok) { 
-                    Swal.fire({ html: `<div class="mt-2"><i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i><h3 class="fw-bolder mt-3 mb-2">Event Berhasil Dibuat</h3><p class="text-muted" style="font-size: 0.95rem;">Event baru Anda telah berhasil dipublikasikan.</p></div>`, background: 'var(--bg-card)', color: 'var(--text-main)', showConfirmButton: true, confirmButtonText: 'Selesai', buttonsStyling: false, customClass: { popup: 'rounded-4 swal-custom-popup', confirmButton: 'btn btn-primary rounded-pill px-5 py-2 fw-bold mt-2', backdrop: 'swal-blur-backdrop' } }); 
+                    Swal.fire({ html: `<div class="mt-2"><i class="bi bi-check-circle-fill text-success" style="font-size: 3.5rem;"></i><h4 class="fw-bold mt-3 mb-2">Event Berhasil Dibuat</h4><p class="text-muted small">Event baru Anda telah berhasil dipublikasikan.</p></div>`, background: 'var(--bg-card)', color: 'var(--text-main)', showConfirmButton: true, confirmButtonText: 'Selesai', buttonsStyling: false, customClass: { popup: 'swal-custom-popup', confirmButton: 'btn btn-primary px-5 py-2 mt-2', backdrop: 'swal-blur-backdrop' } }); 
                     e.target.reset(); document.getElementById('addTiers').innerHTML = ''; addTierRow('addTiers'); 
                     document.getElementById('addLineups').innerHTML = ''; 
                     previewLocalImage(document.getElementById('eventImageFile'), 'addPreview', 'addTxt');
@@ -1355,8 +2188,57 @@ function addLineupRow(containerId, existingUrl = '') {
             finally { btn.innerHTML = originalText; btn.disabled = false; } 
         });
 
-        async function loadMyEvents() { const tbody = document.getElementById('myEventsTableBody'); tbody.innerHTML = '<tr><td colspan="5" class="text-center py-5"><span class="spinner-border text-primary"></span></td></tr>'; try { const res = await fetch('/api/events'); const allEvents = await res.json(); myEventsData = allEvents.filter(event => event.creatorId === organizerInfo.id); if (myEventsData.length === 0) { tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">Belum ada event.</td></tr>'; return; } tbody.innerHTML = myEventsData.map(event => { const harga = new Intl.NumberFormat('id-ID').format(event.price || 0); let statusBadge = event.availableSeats === -1 ? '<span class="badge bg-secondary">SELESAI</span>' : '<span class="badge bg-success">AKTIF</span>'; const namaAman = event.name ? event.name : "event"; const eventSlug = namaAman.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''); const linkPublic = `https://rcellfest.my.id/detail?event=${eventSlug}&id=${event._id}`; return `<tr><td><div class="d-flex align-items-center gap-3"><img src="${event.image || 'https://placehold.co/50'}" style="width:50px; height:50px; object-fit:cover; border-radius:8px;"><div class="fw-bold text-wrap" style="max-width: 200px;">${event.name}</div></div></td><td>${event.date ? event.date.split('T')[0] : '-'}</td><td class="text-success fw-bold">Rp ${harga}</td><td>${statusBadge}</td><td class="text-end"><a href="${linkPublic}" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-3 me-1" title="Lihat Halaman Tiket"><i class="bi bi-globe"></i></a><button class="btn btn-sm btn-outline-info rounded-pill px-3 me-1" onclick="bukaModalEdit('${event._id}')" title="Edit Event"><i class="bi bi-pencil-square"></i></button><button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="hapusEvent('${event._id}')" title="Hapus Event"><i class="bi bi-trash"></i></button></td></tr>`; }).join(''); } catch (err) { tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-danger">Gagal memuat event.</td></tr>'; } }
-        async function hapusEvent(id) { Swal.fire({ title: 'Hapus Event?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33', confirmButtonText: 'Ya', background: 'var(--bg-card)', color: 'var(--text-main)' }).then(async (result) => { if (result.isConfirmed) { await fetch(`/api/events/${id}`, { method: 'DELETE' }); await loadMyEvents(); loadDashboardStats(); } }); }
+        async function loadMyEvents() {
+            const tbody = document.getElementById('myEventsTableBody');
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center py-5"><span class="spinner-border text-primary spinner-border-sm"></span></td></tr>';
+            try {
+                const res = await fetch('/api/events');
+                const allEvents = await res.json();
+                myEventsData = allEvents.filter(event => event.creatorId === organizerInfo.id);
+                if (myEventsData.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">Belum ada event.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = myEventsData.map(event => {
+                    const harga = new Intl.NumberFormat('id-ID').format(event.price || 0);
+                    let statusBadge = event.availableSeats === -1
+                        ? '<span class="badge bg-secondary">SELESAI</span>'
+                        : '<span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25">AKTIF</span>';
+                    const namaAman = event.name ? event.name : "event";
+                    const eventSlug = namaAman.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+                    const linkPublic = `https://rcellfest.my.id/detail?event=${eventSlug}&id=${event._id}`;
+                    return `<tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="${event.image || 'https://placehold.co/50'}" style="width:44px; height:44px; object-fit:cover; border-radius:8px; border: 1px solid var(--border-color);">
+                                <div class="fw-semibold text-wrap" style="max-width: 220px;">${event.name}</div>
+                            </div>
+                        </td>
+                        <td class="text-muted">${event.date ? event.date.split('T')[0] : '-'}</td>
+                        <td class="fw-semibold">Rp ${harga}</td>
+                        <td>${statusBadge}</td>
+                        <td class="text-end">
+                            <a href="${linkPublic}" target="_blank" class="btn btn-sm btn-outline-secondary me-1" title="Lihat Halaman Tiket"><i class="bi bi-globe"></i></a>
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="bukaModalEdit('${event._id}')" title="Edit Event"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="hapusEvent('${event._id}')" title="Hapus Event"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>`;
+                }).join('');
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-danger">Gagal memuat event.</td></tr>';
+            }
+        }
+
+        async function hapusEvent(id) {
+            Swal.fire({ title: 'Hapus Event?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#dc2626', confirmButtonText: 'Ya, Hapus', cancelButtonText: 'Batal', background: 'var(--bg-card)', color: 'var(--text-main)' })
+                .then(async (result) => {
+                    if (result.isConfirmed) {
+                        await fetch(`/api/events/${id}`, { method: 'DELETE' });
+                        await loadMyEvents();
+                        loadDashboardStats();
+                    }
+                });
+        }
         
         function bukaModalEdit(id) { 
             const ev = myEventsData.find(e => e._id === id); 
@@ -1401,6 +2283,7 @@ function addLineupRow(containerId, existingUrl = '') {
                 editModal.show(); 
             } 
         }
+
         function previewAddLogo(input) {
             const wrapper = document.getElementById('addLogoWrapper');
             const img = document.getElementById('addLogoPreview');
@@ -1440,7 +2323,6 @@ function addLineupRow(containerId, existingUrl = '') {
             const wrapper = document.getElementById('editLogoWrapper');
             const previewImg = document.getElementById('editLogoPreview');
 
-            // Jika belum tersimpan di server (hanya preview file lokal yang baru dipilih)
             if (!currentLogoUrl) {
                 fileInput.value = '';
                 previewImg.src = '';
@@ -1453,7 +2335,7 @@ function addLineupRow(containerId, existingUrl = '') {
                 text: 'Logo penyelenggara akan dihapus permanen dari Supabase!',
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#d33',
+                confirmButtonColor: '#dc2626',
                 confirmButtonText: 'Ya, Hapus!',
                 cancelButtonText: 'Batal',
                 background: 'var(--bg-card)',
@@ -1482,7 +2364,6 @@ function addLineupRow(containerId, existingUrl = '') {
                     return Swal.fire('Gagal', data.message || 'Gagal menghapus logo di Supabase.', 'error');
                 }
 
-                // Bersihkan form & update array lokal myEventsData
                 document.getElementById('editOrganizerLogoUrl').value = '';
                 fileInput.value = '';
                 previewImg.src = '';
@@ -1505,6 +2386,7 @@ function addLineupRow(containerId, existingUrl = '') {
                 Swal.fire('Error', 'Koneksi ke server terputus.', 'error');
             }
         }
+
         async function saveEditEvent() { 
             const id = document.getElementById('editId').value; 
             const tiers = getTiers('editTiers'); 
@@ -1524,30 +2406,27 @@ function addLineupRow(containerId, existingUrl = '') {
                 const logoFile = document.getElementById('editOrganizerLogoFile').files[0];
                 if (logoFile) finalOrganizerLogoUrl = await uploadToSupabase(logoFile);
 
-let finalLineupUrls = [];
-const lineupRows = document.querySelectorAll('#editLineups .lineup-row');
-for (let row of lineupRows) {
-    const fileInput = row.querySelector('.lineup-file');
-    const hiddenUrl = row.querySelector('.lineup-existing-url').value;
-    
-    if (fileInput && fileInput.files[0]) {
-        // 1. Upload file baru ke Supabase & masukkan ke daftar simpan
-        const url = await uploadToSupabase(fileInput.files[0]);
-        finalLineupUrls.push(url);
+                let finalLineupUrls = [];
+                const lineupRows = document.querySelectorAll('#editLineups .lineup-row');
+                for (let row of lineupRows) {
+                    const fileInput = row.querySelector('.lineup-file');
+                    const hiddenUrl = row.querySelector('.lineup-existing-url').value;
+                    
+                    if (fileInput && fileInput.files[0]) {
+                        const url = await uploadToSupabase(fileInput.files[0]);
+                        finalLineupUrls.push(url);
 
-        // 2. Jika menimpa file lama, hapus file lama dari Supabase
-        if (hiddenUrl) {
-            await fetch('/api/delete-image', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ imageUrl: hiddenUrl })
-            }).catch(() => {});
-        }
-    } else if (hiddenUrl) {
-        // Pertahankan URL lama jika tidak diganti
-        finalLineupUrls.push(hiddenUrl);
-    }
-}
+                        if (hiddenUrl) {
+                            await fetch('/api/delete-image', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ imageUrl: hiddenUrl })
+                            }).catch(() => {});
+                        }
+                    } else if (hiddenUrl) {
+                        finalLineupUrls.push(hiddenUrl);
+                    }
+                }
 
                 const data = { 
                     name: document.getElementById('editName').value, category: document.getElementById('editCategory').value, date: document.getElementById('editDate').value, endDate: document.getElementById('editEndDate').value || null, 
@@ -1567,12 +2446,12 @@ for (let row of lineupRows) {
 
                 await fetch(`/api/events/${id}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) }); 
                 editModal.hide(); await loadMyEvents(); 
-                Swal.fire({ html: `<div class="mt-2 pb-2"><i class="bi bi-check2-circle text-success" style="font-size: 3.5rem;"></i><h4 class="fw-bolder mt-2 mb-1">Pembaruan Berhasil</h4><p class="text-muted small mb-0">Perubahan data event telah disimpan.</p></div>`, background: 'var(--bg-card)', color: 'var(--text-main)', showConfirmButton: false, timer: 2500, customClass: { popup: 'rounded-4 swal-custom-popup', backdrop: 'swal-blur-backdrop' } }); 
+                Swal.fire({ html: `<div class="mt-2 pb-2"><i class="bi bi-check2-circle text-success" style="font-size: 3.5rem;"></i><h4 class="fw-bold mt-2 mb-1">Pembaruan Berhasil</h4><p class="text-muted small mb-0">Perubahan data event telah disimpan.</p></div>`, background: 'var(--bg-card)', color: 'var(--text-main)', showConfirmButton: false, timer: 2500, customClass: { popup: 'swal-custom-popup', backdrop: 'swal-blur-backdrop' } }); 
             } catch(err) { Swal.fire('Error', err.message || 'Gagal menyimpan perubahan.', 'error'); } finally { btn.innerHTML = originalText; btn.disabled = false; }
         }
 
         // ==========================================
-        // ⏳ MANAJEMEN RUNDOWN KHUSUS EO
+        // MANAJEMEN RUNDOWN KHUSUS EO
         // ==========================================
         let eoRundownsList = [];
         let eoRdLineups = [];
@@ -1581,12 +2460,12 @@ for (let row of lineupRows) {
             const box = document.getElementById('eoRdLineupPreview');
             if (!box) return;
             if (eoRdLineups.length === 0) {
-                box.innerHTML = `<small class="text-muted">Belum ada poster lineup (Otomatis terisi jika pilih event yang punya lineup, atau klik Upload Poster).</small>`;
+                box.innerHTML = `<small class="text-muted">Belum ada poster lineup.</small>`;
                 return;
             }
             box.innerHTML = eoRdLineups.map((url, idx) => `
                 <div class="position-relative d-inline-block">
-                    <img src="${url}" class="rounded-3 border border-secondary" style="width: 75px; height: 75px; object-fit: cover;">
+                    <img src="${url}" class="rounded-3 border" style="width: 75px; height: 75px; object-fit: cover; border-color: var(--border-color) !important;">
                     <button type="button" onclick="eoRdLineups.splice(${idx}, 1); renderEoRdLineups();" class="btn btn-danger p-0 rounded-circle position-absolute" style="width: 20px; height: 20px; top: -6px; right: -6px; font-size: 0.7rem; line-height: 1;">
                         <i class="bi bi-x"></i>
                     </button>
@@ -1662,7 +2541,7 @@ for (let row of lineupRows) {
             const hiddenUrl = row.querySelector('.rd-img-url');
             
             hiddenUrl.value = '';
-            previewImg.src = 'https://placehold.co/80x80/1e293b/ffffff?text=Foto';
+            previewImg.src = 'https://placehold.co/80x80/18181b/a1a1aa?text=Foto';
             btn.classList.add('d-none');
         }
 
@@ -1677,16 +2556,16 @@ for (let row of lineupRows) {
                 endT = parts[1] ? parts[1].trim() : '';
             }
             const defaultDate = dateVal || document.getElementById('eoRdStartDate')?.value || '';
-            const defaultAvatar = 'https://placehold.co/80x80/1e293b/ffffff?text=Foto';
+            const defaultAvatar = 'https://placehold.co/80x80/18181b/a1a1aa?text=Foto';
 
             const row = document.createElement('div');
             row.className = 'row g-2 mb-2 align-items-center eo-rd-row p-2 rounded-3';
-            row.style.background = 'var(--input-bg)';
+            row.style.background = 'var(--bg-card)';
             row.style.border = '1px solid var(--border-color)';
             row.innerHTML = `
                 <div class="col-auto text-center position-relative">
                     <label style="cursor: pointer; position: relative; display: inline-block;" title="Klik untuk Upload Foto Artis">
-                        <img src="${imgUrl || defaultAvatar}" class="rd-img-preview rounded-3 border border-secondary" style="width: 42px; height: 42px; object-fit: cover; transition: 0.2s;">
+                        <img src="${imgUrl || defaultAvatar}" class="rd-img-preview rounded-2 border" style="width: 40px; height: 40px; object-fit: cover; border-color: var(--border-strong) !important;">
                         <span class="position-absolute bottom-0 end-0 badge rounded-circle bg-primary p-1" style="font-size: 0.55rem; transform: translate(20%, 20%);">
                             <i class="bi bi-camera-fill"></i>
                         </span>
@@ -1698,17 +2577,17 @@ for (let row of lineupRows) {
                     </button>
                 </div>
                 <div class="col-md-2">
-                    <input type="date" class="form-control form-control-sm rd-date" style="color-scheme: dark;" value="${defaultDate}" title="Tanggal Tampil">
+                    <input type="date" class="form-control form-control-sm rd-date" value="${defaultDate}" title="Tanggal Tampil">
                 </div>
                 <div class="col-md-3">
                     <div class="input-group input-group-sm">
-                        <input type="time" class="form-control rd-start" style="color-scheme: dark;" value="${startT}" title="Jam Mulai">
-                        <span class="input-group-text bg-dark border-secondary text-muted">-</span>
-                        <input type="time" class="form-control rd-end" style="color-scheme: dark;" value="${endT}" title="Jam Selesai">
+                        <input type="time" class="form-control rd-start" value="${startT}" title="Jam Mulai">
+                        <span class="input-group-text">-</span>
+                        <input type="time" class="form-control rd-end" value="${endT}" title="Jam Selesai">
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <input type="text" class="form-control form-control-sm rd-title fw-bold" placeholder="Nama Artis / Kegiatan" value="${title}">
+                    <input type="text" class="form-control form-control-sm rd-title fw-semibold" placeholder="Nama Artis / Kegiatan" value="${title}">
                 </div>
                 <div class="col-md-2">
                     <input type="text" class="form-control form-control-sm rd-stage" placeholder="Main Stage" value="${stage}">
@@ -1717,7 +2596,7 @@ for (let row of lineupRows) {
                     <input type="text" class="form-control form-control-sm rd-desc" placeholder="Info" value="${desc}">
                 </div>
                 <div class="col-auto text-end">
-                    <button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.eo-rd-row').remove()"><i class="bi bi-trash"></i></button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="this.closest('.eo-rd-row').remove()"><i class="bi bi-trash"></i></button>
                 </div>
             `;
             container.appendChild(row);
@@ -1761,16 +2640,16 @@ for (let row of lineupRows) {
                 eoRundownsList = result.data;
                 listEl.innerHTML = eoRundownsList.map(rd => `
                     <div class="col-md-6">
-                        <div class="promo-ticket m-0 h-100" style="border-color: var(--primary); background: rgba(59, 130, 246, 0.05);">
+                        <div class="promo-ticket m-0 h-100">
                             <div>
-                                <b class="text-info fs-6">${rd.eventName}</b>
-                                <span class="badge bg-primary ms-2">${rd.schedules ? rd.schedules.length : 0} Sesi</span><br>
-                                <small class="text-muted d-block mb-1"><i class="bi bi-calendar3 me-1"></i> ${rd.eventDate || 'TBA'}</small>
-                                <a href="https://rundown.rcellfest.my.id/${rd.slug}" target="_blank" class="small text-warning text-decoration-underline">rundown.rcellfest.my.id/${rd.slug}</a>
+                                <b class="fs-6">${rd.eventName}</b>
+                                <span class="badge bg-primary bg-opacity-25 text-primary ms-2">${rd.schedules ? rd.schedules.length : 0} Sesi</span><br>
+                                <small class="text-muted d-block my-1"><i class="bi bi-calendar3 me-1"></i> ${rd.eventDate || 'TBA'}</small>
+                                <a href="https://rundown.rcellfest.my.id/${rd.slug}" target="_blank" class="small text-primary text-decoration-none">rundown.rcellfest.my.id/${rd.slug} <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a>
                             </div>
                             <div class="d-flex gap-1">
-                                <button onclick="editEoRundown('${rd._id}')" class="btn btn-sm btn-outline-info"><i class="bi bi-pencil"></i></button>
-                                <button onclick="deleteEoRundown('${rd._id}')" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+                                <button onclick="editEoRundown('${rd._id}')" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></button>
+                                <button onclick="deleteEoRundown('${rd._id}')" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
                             </div>
                         </div>
                     </div>
@@ -1833,7 +2712,7 @@ for (let row of lineupRows) {
                 });
                 const data = await res.json();
                 if (data.success) {
-                    Swal.fire({ icon: 'success', title: 'Rundown Disimpan!', html: `Link aktif:<br><a href="https://rundown.rcellfest.my.id/${data.data.slug}" target="_blank" class="text-info fw-bold">rundown.rcellfest.my.id/${data.data.slug}</a>`, background: 'var(--bg-card)', color: 'var(--text-main)' });
+                    Swal.fire({ icon: 'success', title: 'Rundown Disimpan!', html: `Link aktif:<br><a href="https://rundown.rcellfest.my.id/${data.data.slug}" target="_blank" class="text-primary fw-bold">rundown.rcellfest.my.id/${data.data.slug}</a>`, background: 'var(--bg-card)', color: 'var(--text-main)' });
                     document.getElementById('eoRdSlug').value = ''; document.getElementById('eoRdEventName').value = '';
                     document.getElementById('eoRdStartDate').value = ''; document.getElementById('eoRdEndDate').value = '';
                     document.getElementById('eoRdRowsContainer').innerHTML = ''; addEoRundownRow();
