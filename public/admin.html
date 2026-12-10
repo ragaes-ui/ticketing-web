@@ -963,102 +963,106 @@
     <div id="printGelangArea"></div>
 
     <!-- MODAL EDIT PRODUK -->
+<!-- MODAL EDIT PRODUK -->
     <div class="modal fade" id="editModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content p-4">
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom" style="border-color: var(--border-color) !important;">
-                    <h6 class="fw-bold m-0"><i class="bi bi-pencil-square me-2 text-primary"></i><span data-i18n="modal_edit_title">Edit Produk</span></h6>
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-bottom px-4 py-3" style="border-color: var(--border-color) !important;">
+                    <h6 class="modal-title fw-bold m-0"><i class="bi bi-pencil-square me-2 text-primary"></i><span data-i18n="modal_edit_title">Edit Produk</span></h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-                <input type="hidden" id="editId">
-                <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_img">Link Gambar</label>
-                <div class="mb-2"><input type="text" id="editImage" class="form-control" oninput="previewImage(this.value, 'editPreview')"></div>
-                <div class="img-preview-box mb-3"><img id="editPreview"></div>
-                
-                <div class="section-box mb-3">
-                    <label class="small text-white-50 fw-semibold mb-2 d-block"><i class="bi bi-people me-1 text-primary"></i> Poster Line Up Artis (Opsional)</label>
-                    <div id="editLineups"></div>
-                    <button type="button" class="btn btn-sm btn-outline-light mt-1 w-100" onclick="addLineupRow('editLineups')"><i class="bi bi-plus-lg me-1"></i> Tambah Poster Line Up</button>
+
+                <div class="modal-body px-4 py-3">
+                    <input type="hidden" id="editId">
+                    <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_img">Link Gambar</label>
+                    <div class="mb-2"><input type="text" id="editImage" class="form-control" oninput="previewImage(this.value, 'editPreview')"></div>
+                    <div class="img-preview-box mb-3"><img id="editPreview"></div>
+                    
+                    <div class="section-box mb-3">
+                        <label class="small text-white-50 fw-semibold mb-2 d-block"><i class="bi bi-people me-1 text-primary"></i> Poster Line Up Artis (Opsional)</label>
+                        <div id="editLineups"></div>
+                        <button type="button" class="btn btn-sm btn-outline-light mt-1 w-100" onclick="addLineupRow('editLineups')"><i class="bi bi-plus-lg me-1"></i> Tambah Poster Line Up</button>
+                    </div>
+
+                    <label class="small text-white-50 fw-semibold mb-1">Pajak Event (%)</label>
+                    <div class="mb-3"><input type="number" id="editTaxRate" class="form-control"></div>
+                    <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_name">Nama Event</label>
+                    <div class="mb-3"><input type="text" id="editName" class="form-control"></div>
+                    <label class="small text-white-50 fw-semibold mb-1">Nama Penyelenggara</label>
+                    <div class="mb-3"><input type="text" id="editOrganizer" class="form-control"></div>
+
+                    <!-- EDIT MEDIA SOSIAL & LOGO PENYELENGGARA -->
+                    <div class="section-box mb-3">
+                        <label class="small text-white-50 fw-semibold mb-2 d-block"><i class="bi bi-share me-1 text-primary"></i> Media Sosial & Logo EO (Opsional)</label>
+                        <div class="input-group input-group-sm mb-2">
+                            <span class="input-group-text"><i class="bi bi-image"></i></span>
+                            <input type="url" id="editOrganizerLogo" class="form-control form-control-sm" placeholder="URL Logo EO (https://...)">
+                        </div>
+                        <div class="input-group input-group-sm mb-2">
+                            <span class="input-group-text text-success"><i class="bi bi-whatsapp"></i></span>
+                            <input type="text" id="editWhatsapp" class="form-control form-control-sm" placeholder="No. WA Admin (62812...)">
+                        </div>
+                        <div class="input-group input-group-sm mb-2">
+                            <span class="input-group-text" style="color: #E1306C;"><i class="bi bi-instagram"></i></span>
+                            <input type="url" id="editInstagram" class="form-control form-control-sm" placeholder="Link Instagram">
+                        </div>
+                        <div class="input-group input-group-sm mb-2">
+                            <span class="input-group-text text-white"><i class="bi bi-tiktok"></i></span>
+                            <input type="url" id="editTiktok" class="form-control form-control-sm" placeholder="Link TikTok">
+                        </div>
+                        <div class="input-group input-group-sm mb-2">
+                            <span class="input-group-text text-danger"><i class="bi bi-youtube"></i></span>
+                            <input type="url" id="editYoutube" class="form-control form-control-sm" placeholder="Link YouTube">
+                        </div>
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text text-primary"><i class="bi bi-globe2"></i></span>
+                            <input type="url" id="editWebsite" class="form-control form-control-sm" placeholder="Link Website Resmi">
+                        </div>
+                    </div>
+
+                    <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_loc">Lokasi</label>
+                    <div class="mb-3"><input type="text" id="editLocation" class="form-control"></div>
+                    <label class="small text-white-50 fw-semibold mb-1">Link Google Maps</label>
+                    <div class="mb-3"><input type="text" id="editMapsUrl" class="form-control" placeholder="https://maps.app.goo.gl/..."></div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_date">Tanggal Mulai</label>
+                            <input type="date" id="editDate" class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label class="small text-white-50 fw-semibold mb-1">Tanggal Selesai</label>
+                            <input type="date" id="editEndDate" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="small text-white-50 fw-semibold mb-1">Jam Mulai</label>
+                            <input type="time" id="editStartTime" class="form-control">
+                        </div>
+                        <div class="col-6">
+                            <label class="small text-white-50 fw-semibold mb-1">Jam Selesai</label>
+                            <input type="time" id="editEndTime" class="form-control">
+                        </div>
+                    </div>
+                    <label class="small text-white-50 fw-semibold mb-1">Waktu Buka Tiket (Opsional)</label>
+                    <div class="mb-3"><input type="datetime-local" id="editSalesOpenDate" class="form-control"></div>
+                    <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_desc">Deskripsi</label>
+                    <div class="mb-3"><textarea id="editDescription" class="form-control" rows="2"></textarea></div>
+
+                    <label class="small text-danger fw-semibold mb-1"><i class="bi bi-lock-fill"></i> Data Rahasia (Streaming)</label>
+                    <div class="mb-3"><textarea id="editSecretData" class="form-control border-danger" rows="2"></textarea></div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <label class="small text-white-50 fw-semibold m-0">Tipe Tiket & Harga</label>
+                        <button type="button" class="btn btn-sm btn-outline-light py-1 px-2" onclick="addTierRow('editTiers')">
+                            <i class="bi bi-plus-circle me-1"></i> Tambah Tipe Tiket
+                        </button>
+                    </div>
+                    <div id="editTiers"></div>
                 </div>
 
-                <label class="small text-white-50 fw-semibold mb-1">Pajak Event (%)</label>
-                <div class="mb-3"><input type="number" id="editTaxRate" class="form-control"></div>
-                <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_name">Nama Event</label>
-                <div class="mb-3"><input type="text" id="editName" class="form-control"></div>
-                <label class="small text-white-50 fw-semibold mb-1">Nama Penyelenggara</label>
-                <div class="mb-3"><input type="text" id="editOrganizer" class="form-control"></div>
-
-                <!-- EDIT MEDIA SOSIAL & LOGO PENYELENGGARA -->
-                <div class="section-box mb-3">
-                    <label class="small text-white-50 fw-semibold mb-2 d-block"><i class="bi bi-share me-1 text-primary"></i> Media Sosial & Logo EO (Opsional)</label>
-                    <div class="input-group input-group-sm mb-2">
-                        <span class="input-group-text"><i class="bi bi-image"></i></span>
-                        <input type="url" id="editOrganizerLogo" class="form-control form-control-sm" placeholder="URL Logo EO (https://...)">
-                    </div>
-                    <div class="input-group input-group-sm mb-2">
-                        <span class="input-group-text text-success"><i class="bi bi-whatsapp"></i></span>
-                        <input type="text" id="editWhatsapp" class="form-control form-control-sm" placeholder="No. WA Admin (62812...)">
-                    </div>
-                    <div class="input-group input-group-sm mb-2">
-                        <span class="input-group-text" style="color: #E1306C;"><i class="bi bi-instagram"></i></span>
-                        <input type="url" id="editInstagram" class="form-control form-control-sm" placeholder="Link Instagram">
-                    </div>
-                    <div class="input-group input-group-sm mb-2">
-                        <span class="input-group-text text-white"><i class="bi bi-tiktok"></i></span>
-                        <input type="url" id="editTiktok" class="form-control form-control-sm" placeholder="Link TikTok">
-                    </div>
-                    <div class="input-group input-group-sm mb-2">
-                        <span class="input-group-text text-danger"><i class="bi bi-youtube"></i></span>
-                        <input type="url" id="editYoutube" class="form-control form-control-sm" placeholder="Link YouTube">
-                    </div>
-                    <div class="input-group input-group-sm">
-                        <span class="input-group-text text-primary"><i class="bi bi-globe2"></i></span>
-                        <input type="url" id="editWebsite" class="form-control form-control-sm" placeholder="Link Website Resmi">
-                    </div>
-                </div>
-
-                <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_loc">Lokasi</label>
-                <div class="mb-3"><input type="text" id="editLocation" class="form-control"></div>
-                <label class="small text-white-50 fw-semibold mb-1">Link Google Maps</label>
-                <div class="mb-3"><input type="text" id="editMapsUrl" class="form-control" placeholder="https://maps.app.goo.gl/..."></div>
-                <div class="row g-2 mb-3">
-                    <div class="col-6">
-                        <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_date">Tanggal Mulai</label>
-                        <input type="date" id="editDate" class="form-control">
-                    </div>
-                    <div class="col-6">
-                        <label class="small text-white-50 fw-semibold mb-1">Tanggal Selesai</label>
-                        <input type="date" id="editEndDate" class="form-control">
-                    </div>
-                </div>
-                <div class="row g-2 mb-3">
-                    <div class="col-6">
-                        <label class="small text-white-50 fw-semibold mb-1">Jam Mulai</label>
-                        <input type="time" id="editStartTime" class="form-control">
-                    </div>
-                    <div class="col-6">
-                        <label class="small text-white-50 fw-semibold mb-1">Jam Selesai</label>
-                        <input type="time" id="editEndTime" class="form-control">
-                    </div>
-                </div>
-                <label class="small text-white-50 fw-semibold mb-1">Waktu Buka Tiket (Opsional)</label>
-                <div class="mb-3"><input type="datetime-local" id="editSalesOpenDate" class="form-control"></div>
-                <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_desc">Deskripsi</label>
-                <div class="mb-3"><textarea id="editDescription" class="form-control" rows="2"></textarea></div>
-
-                <label class="small text-danger fw-semibold mb-1"><i class="bi bi-lock-fill"></i> Data Rahasia (Streaming)</label>
-                <div class="mb-3"><textarea id="editSecretData" class="form-control border-danger" rows="2"></textarea></div>
-                
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                    <label class="small text-white-50 fw-semibold m-0">Tipe Tiket & Harga</label>
-                    <button type="button" class="btn btn-sm btn-outline-light py-1 px-2" onclick="addTierRow('editTiers')">
-                        <i class="bi bi-plus-circle me-1"></i> Tambah Tipe Tiket
-                    </button>
-                </div>
-                <div id="editTiers"></div>
-
-                <div class="mt-3 pt-3 border-top" style="border-color: var(--border-color) !important;">
-                    <button onclick="saveEdit()" class="btn btn-primary w-100 py-2" data-i18n="btn_save">Simpan Perubahan</button>
+                <div class="modal-footer border-top px-4 py-3" style="border-color: var(--border-color) !important;">
+                    <button onclick="saveEdit()" class="btn btn-primary w-100 py-2 m-0" data-i18n="btn_save">Simpan Perubahan</button>
                 </div>
             </div>
         </div>
