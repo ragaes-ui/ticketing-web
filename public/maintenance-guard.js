@@ -5,7 +5,7 @@
         const isAdmin = localStorage.getItem('adminToken');
 
         // Path sesuai nama file di folder public/ (spasi di-encode jadi %20)
-        const maintGifUrl = '/Maintenance%20web.gif';
+        const maintGifUrl = '/maintenance-web.gif';
 
         if (data.isActive && !isAdmin) {
             const hasEndTime = Boolean(data.endTime);
