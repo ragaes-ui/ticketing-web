@@ -197,7 +197,7 @@
             color: #facc15 !important;
         }
 
-        /* FLOATING PILL NAVBAR (KHUSUS DESKTOP) */
+/* FLOATING PILL NAVBAR (KHUSUS DESKTOP) */
         @media (min-width: 992px) {
             .navbar.fixed-top {
                 width: max-content !important;
@@ -205,16 +205,31 @@
                 height: auto !important;
                 top: 52px !important;
                 left: 50% !important;
-                transform: translateX(-50%) !important;
+                transform: translateX(-50%) scale(1) !important;
                 border-radius: 999px !important;
                 padding: 8px 20px !important;
                 box-shadow: var(--shadow-md) !important;
                 border: 1px solid var(--border-color) !important;
+                transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
             }
 
             .navbar.fixed-top .container {
                 gap: 28px;
                 padding: 0 6px;
+                transition: gap 0.3s ease;
+            }
+
+            /* Efek mengecil saat scroll ke bawah */
+            .navbar.fixed-top.shrink {
+                min-width: 560px;
+                top: 44px !important;
+                padding: 5px 14px !important;
+                transform: translateX(-50%) scale(0.92) !important;
+                opacity: 0.96;
+            }
+
+            .navbar.fixed-top.shrink .container {
+                gap: 14px;
             }
 
             body {
@@ -2126,18 +2141,20 @@
             }
         }
 
-        let lastScrollTop = 0;
+let lastScrollTop = 0;
         const mobileNav = document.querySelector('.mobile-bottom-nav');
+        const desktopNav = document.querySelector('.navbar.fixed-top');
 
         window.addEventListener('scroll', () => {
-            if (!mobileNav) return;
             const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
             if (currentScroll < 0) return;
 
             if (currentScroll > lastScrollTop && currentScroll > 60) {
-                mobileNav.classList.add('shrink');
-            } else if (currentScroll < lastScrollTop) {
-                mobileNav.classList.remove('shrink');
+                if (mobileNav) mobileNav.classList.add('shrink');
+                if (desktopNav) desktopNav.classList.add('shrink');
+            } else if (currentScroll < lastScrollTop || currentScroll <= 20) {
+                if (mobileNav) mobileNav.classList.remove('shrink');
+                if (desktopNav) desktopNav.classList.remove('shrink');
             }
             lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
         }, { passive: true });
