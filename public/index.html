@@ -22,7 +22,7 @@
             });
         }
     </script>
-<script src="/maintenance-guard.js"></script>
+    <script src="/maintenance-guard.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -459,11 +459,34 @@
             height: 100%;
             background-size: cover;
             background-position: center;
-            transition: transform 0.35s ease;
+            transition: transform 0.35s ease, filter 0.25s ease;
         }
 
         .card-event:hover .card-img-top {
             transform: scale(1.03);
+        }
+
+        /* Styling khusus kartu Event Terdahulu */
+        .event-card-past .card-img-top {
+            filter: grayscale(70%) brightness(0.8);
+        }
+        .event-card-past:hover .card-img-top {
+            filter: grayscale(20%) brightness(0.95);
+        }
+        .badge-past-event {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.88);
+            color: #e4e4e7;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 3px 8px;
+            border-radius: 5px;
+            backdrop-filter: blur(6px);
+            z-index: 3;
         }
 
         .pinned-badge-img {
@@ -1051,10 +1074,14 @@
                 <i class="bi bi-play-btn"></i>
                 <span data-i18n="cat_streaming">Streaming</span>
             </div>
+            <div class="category-item" id="btn-cat-Terdahulu" onclick="filterCategory('Terdahulu')">
+                <i class="bi bi-clock-history"></i>
+                <span data-i18n="cat_past">Event Terdahulu</span>
+            </div>
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="section-heading m-0" data-i18n="section_hot">Pilihan Hari Ini</h4>
+            <h4 class="section-heading m-0" id="eventSectionHeading" data-i18n="section_hot">Pilihan Hari Ini</h4>
             <a href="javascript:void(0)" class="text-decoration-none fw-semibold small text-primary" onclick="filterCategory('All')">
                 <span data-i18n="link_view_all">Lihat Semua</span> <i class="bi bi-arrow-right"></i>
             </a>
@@ -1259,6 +1286,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         let allEvents = [];
+        let currentCategory = 'All';
         let detailModal; 
         
         const translations = {
@@ -1267,7 +1295,7 @@
                 nav_explore: "Jelajah", nav_about: "Tentang Kami", nav_guide: "Panduan & Bantuan", nav_login: "Masuk", nav_my_ticket: "Profil Saya", nav_logout: "Keluar",
                 hero_title: "Satu sentuhan, untuk semua solusi event anda.", hero_subtitle: "Jelajahi konser musik, olahraga, workshop, hingga layanan streaming resmi.",
                 search_placeholder: "Cari konser, artis, atau lokasi...", btn_search: "Cari",
-                cat_all: "Semua", cat_concert: "Konser", cat_sports: "Olahraga", cat_workshop: "Workshop", cat_streaming: "Streaming",
+                cat_all: "Semua", cat_concert: "Konser", cat_sports: "Olahraga", cat_workshop: "Workshop", cat_streaming: "Streaming", cat_past: "Event Terdahulu",
                 section_hot: "Pilihan Hari Ini", link_view_all: "Lihat Semua", loading_text: "Memuat event...",
                 partner_title: "Partner Pembayaran Resmi", footer_about: "Tentang", footer_organizer: "Penyelenggara", footer_career: "Karir", footer_create: "Buat Event", footer_guide: "Panduan", footer_follow: "Ikuti Kami",
                 modal_desc_title: "Deskripsi & Info", modal_price_label: "Harga", btn_buy_ticket: "Beli Tiket", btn_buy_account: "Beli Akun", btn_sold_out: "HABIS", btn_buy_short: "BELI",
@@ -1278,13 +1306,33 @@
                 nav_explore: "Explore", nav_about: "About Us", nav_guide: "Help & Guide", nav_login: "Sign In", nav_my_ticket: "My Profile", nav_logout: "Logout",
                 hero_title: "One touch, for all your event solutions.", hero_subtitle: "Explore music concerts, sports, workshops, and official streaming accounts.",
                 search_placeholder: "Search concerts, artists, or venue...", btn_search: "Search",
-                cat_all: "All", cat_concert: "Concerts", cat_sports: "Sports", cat_workshop: "Workshop", cat_streaming: "Streaming",
+                cat_all: "All", cat_concert: "Concerts", cat_sports: "Sports", cat_workshop: "Workshop", cat_streaming: "Streaming", cat_past: "Past Events",
                 section_hot: "Today's Picks", link_view_all: "View All", loading_text: "Loading events...",
                 partner_title: "Official Payment Partners", footer_about: "About", footer_organizer: "Organizer", footer_career: "Career", footer_create: "Create Event", footer_guide: "Guide", footer_follow: "Follow Us",
                 modal_desc_title: "Description & Info", modal_price_label: "Price", btn_buy_ticket: "Buy Ticket", btn_buy_account: "Buy Account", btn_sold_out: "SOLD OUT", btn_buy_short: "BUY",
                 txt_tba: "Venue TBA", txt_date_tba: "Date TBA", alert_login_title: "Login Required", alert_login_text: "Please login to purchase.", alert_confirm_title: "Confirm"
             }
         };
+
+        // Helper: Deteksi apakah event sudah selesai (manual atau lewat tanggal/jam WIB)
+        function isEventFinished(ev) {
+            if (!ev) return false;
+            if (ev.availableSeats === -1) return true;
+            if (ev.availableSeats === -2) return false;
+
+            const targetRaw = ev.endDate || ev.date;
+            if (!targetRaw) return false;
+
+            const dateOnly = typeof targetRaw === 'string'
+                ? targetRaw.split('T')[0]
+                : new Date(targetRaw).toISOString().split('T')[0];
+
+            const endTimeStr = (ev.endTime && /^\d{2}:\d{2}$/.test(ev.endTime)) ? ev.endTime : '23:59';
+            const eventEndWib = new Date(`${dateOnly}T${endTimeStr}:00+07:00`);
+            if (isNaN(eventEndWib.getTime())) return false;
+
+            return new Date() > eventEndWib;
+        }
 
         document.addEventListener('DOMContentLoaded', async () => {
             detailModal = new bootstrap.Modal(document.getElementById('eventDetailModal'));
@@ -1414,7 +1462,7 @@
         function changeLang(lang) {
             localStorage.setItem('lang', lang);
             updateLanguage(lang);
-            if(allEvents.length > 0) renderEvents(allEvents);
+            if(allEvents.length > 0) filterCategory(currentCategory);
         }
 
         function checkLoginStatus() {
@@ -1460,7 +1508,7 @@
                 let dataEventCetak = await res.json();
                 dataEventCetak.sort((a, b) => (b.isPinned === true ? 1 : 0) - (a.isPinned === true ? 1 : 0));
                 allEvents = dataEventCetak;
-                renderEvents(allEvents);
+                filterCategory('All');
                 updateHeroSlider(allEvents); 
             } catch (err) { 
                 console.error("Gagal memuat event:", err);
@@ -1471,14 +1519,29 @@
         }
 
         function filterCategory(category) {
+            currentCategory = category;
             document.querySelectorAll('.category-item').forEach(el => el.classList.remove('active'));
             const btn = document.getElementById(`btn-cat-${category}`);
             if(btn) btn.classList.add('active');
-            if (category === 'All') { 
-                renderEvents(allEvents); 
-            } else { 
-                const filtered = allEvents.filter(e => (e.category || 'General') === category); 
-                renderEvents(filtered); 
+
+            const lang = localStorage.getItem('lang') || 'id';
+            const t = translations[lang];
+            const headingEl = document.getElementById('eventSectionHeading');
+            if (headingEl) {
+                headingEl.innerText = category === 'Terdahulu' ? t.cat_past : t.section_hot;
+            }
+
+            if (category === 'Terdahulu') {
+                const pastEvents = allEvents
+                    .filter(e => isEventFinished(e))
+                    .sort((a, b) => new Date(b.endDate || b.date || 0) - new Date(a.endDate || a.date || 0));
+                renderEvents(pastEvents);
+            } else if (category === 'All') {
+                const activeOnly = allEvents.filter(e => !isEventFinished(e));
+                renderEvents(activeOnly);
+            } else {
+                const filtered = allEvents.filter(e => !isEventFinished(e) && (e.category || 'General') === category);
+                renderEvents(filtered);
             }
         }
 
@@ -1520,7 +1583,9 @@
             const t = translations[lang];
 
             const activeEvents = currentRenderData.filter(e => e.availableSeats !== -2);
-            const soonEvents = currentRenderData.filter(e => e.availableSeats === -2);
+            const soonEvents = currentCategory === 'Terdahulu'
+                ? []
+                : currentRenderData.filter(e => e.availableSeats === -2);
 
             if (soonEvents.length > 0 && sectionSoon) {
                 sectionSoon.style.display = 'block';
@@ -1532,7 +1597,9 @@
             }
 
             if (activeEvents.length === 0) {
-                const emptyMsg = lang === 'id' ? 'Tidak ada event untuk kategori ini.' : 'No events found for this category.';
+                const emptyMsg = currentCategory === 'Terdahulu'
+                    ? (lang === 'id' ? 'Belum ada event terdahulu.' : 'No past events yet.')
+                    : (lang === 'id' ? 'Tidak ada event untuk kategori ini.' : 'No events found for this category.');
                 const btnMsg = lang === 'id' ? 'Lihat Semua Event' : 'View All Events';
                 container.innerHTML = `<div class="col-12 text-center py-5"><p class="text-muted">${emptyMsg}</p><button onclick="filterCategory('All')" class="btn btn-outline-primary btn-sm px-4">${btnMsg}</button></div>`;
                 if(scrollContainer) {
@@ -1585,8 +1652,8 @@
         }
 
         function buildCard(event, lang, t) {
-            const harga = new Intl.NumberFormat('id-ID').format(event.price);
-            const isFinished = event.availableSeats === -1;
+            const harga = new Intl.NumberFormat('id-ID').format(event.price || 0);
+            const isFinished = isEventFinished(event);
             const isComingSoon = event.availableSeats === -2;
             const isSoldOut = event.availableSeats === 0;
             
@@ -1600,7 +1667,9 @@
             const catName = event.category || 'General'; 
             const locationName = event.location || t.txt_tba;
             const imageUrl = getEventImage(event);
-            const hargaLabel = (event.tickets && event.tickets.length > 1) ? `Mulai Rp ${harga}` : `Rp ${harga}`;
+            const hargaLabel = isFinished
+                ? (lang === 'id' ? 'Penjualan Berakhir' : 'Sales Ended')
+                : ((event.tickets && event.tickets.length > 1) ? `Mulai Rp ${harga}` : `Rp ${harga}`);
             
             const namaAman = event.name ? event.name : "event";
             const eventSlug = namaAman.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
@@ -1611,9 +1680,8 @@
             let btnAction = `onclick="event.stopPropagation(); window.location.href='${linkDetail}'"`;
             let timerHtml = '';
             const now = new Date();
-            const waktuSelesaiEvent = new Date(`${event.date}T${event.endTime || '23:59'}`);
 
-            if (now > waktuSelesaiEvent) {
+            if (isFinished) {
                 btnText = lang === 'id' ? 'Event Selesai' : 'Ended';
                 btnClass = 'btn-outline-book disabled';
                 btnAction = 'disabled';
@@ -1628,9 +1696,6 @@
             else if (isComingSoon) {
                 btnText = lang === 'id' ? 'Belum Dimulai' : 'Coming Soon';
                 btnClass += ' disabled'; btnAction = 'disabled';
-            } else if (isFinished) { 
-                btnText = lang === 'id' ? 'Event Selesai' : 'Ended';
-                btnClass += ' disabled'; btnAction = 'disabled';
             } else if (isSoldOut) {
                 btnText = t.btn_sold_out;
                 btnClass += ' disabled'; btnAction = 'disabled';
@@ -1638,14 +1703,17 @@
                 btnText = lang === 'id' ? 'Beli Akun' : 'Buy Account'; 
             }
 
-            const pinBadge = event.isPinned ? `<span class="pinned-badge-img"><i class="bi bi-pin-angle-fill"></i></span>` : '';
+            const pastCardClass = isFinished ? 'event-card-past' : '';
+            const leftBadge = isFinished
+                ? `<span class="badge-past-event"><i class="bi bi-check2-circle me-1"></i>${lang === 'id' ? 'SELESAI' : 'ENDED'}</span>`
+                : (event.isPinned ? `<span class="pinned-badge-img"><i class="bi bi-pin-angle-fill"></i></span>` : '');
 
             return `
             <div class="col-6 col-md-4 col-lg-3">
-                <div class="card-event" onclick="window.location.href='${linkDetail}'">
+                <div class="card-event ${pastCardClass}" onclick="window.location.href='${linkDetail}'">
                     <div class="card-img-wrapper">
                         <div class="card-img-top" style="background-image: url('${imageUrl}');"></div>
-                        ${pinBadge}
+                        ${leftBadge}
                         <span class="category-badge-img">${catName}</span>
                     </div>
                     <div class="card-body">
@@ -1656,7 +1724,7 @@
                             <span class="text-truncate">${locationName}</span>
                         </div>
                         <div class="card-footer-meta">
-                            <div class="price-val">${hargaLabel}</div>
+                            <div class="price-val ${isFinished ? 'text-muted fw-semibold' : ''}" style="${isFinished ? 'font-size: 0.84rem;' : ''}">${hargaLabel}</div>
                             <div id="btn-container-${event._id}">
                                 <button ${btnAction} class="${btnClass}">${btnText}</button>
                                 ${timerHtml}
@@ -1717,7 +1785,8 @@
                 return;
             }
 
-            const slideEvents = data.filter(e => e.availableSeats !== -2).slice(0, 5);
+            // Hanya tampilkan event aktif di Hero Slider (kecualikan Coming Soon & Event Terdahulu)
+            const slideEvents = data.filter(e => e.availableSeats !== -2 && !isEventFinished(e)).slice(0, 5);
             if (slideEvents.length === 0) {
                 sliderWrapper.style.display = 'none'; 
                 return;
@@ -1785,7 +1854,7 @@
             priceTag.innerText = "Rp 0";
             tierContainer.innerHTML = '';
             
-            const isFinished = event.availableSeats === -1;
+            const isFinished = isEventFinished(event);
             const isComingSoon = event.availableSeats === -2;
             const isEventSoldOut = event.availableSeats === 0;
 
@@ -1877,8 +1946,15 @@
         }
 
         function searchEvent() {
-            const keyword = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = allEvents.filter(e => e.name.toLowerCase().includes(keyword) || (e.location && e.location.toLowerCase().includes(keyword)));
+            const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!keyword) {
+                filterCategory(currentCategory);
+                return;
+            }
+            const filtered = allEvents.filter(e =>
+                (e.name && e.name.toLowerCase().includes(keyword)) ||
+                (e.location && e.location.toLowerCase().includes(keyword))
+            );
             renderEvents(filtered);
         }
         
