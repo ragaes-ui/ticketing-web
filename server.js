@@ -36,29 +36,23 @@ const topupSchema = new mongoose.Schema({
 const Topup = mongoose.models.Topup || mongoose.model('Topup', topupSchema);
 
 // --- MODEL BARU: KODE PROMO ---
-// --- MODEL BARU: KODE PROMO ---
 const promoSchema = new mongoose.Schema({
     code: { type: String, required: true, unique: true, uppercase: true }, 
-    // 👇 TAMBAHKAN 2 BARIS INI 👇
     type: { type: String, enum: ['nominal', 'persen'], default: 'nominal' },
     maxDiscount: { type: Number, default: null },
-    // 👆 ----------------------- 👆
     discount: { type: Number, required: true }, 
     quota: { type: Number, default: 100 }, 
     expiresAt: { type: Date, required: true },
     eventId: { type: String, default: 'ALL' },
     eventName: { type: String, default: 'SEMUA EVENT' },
     tierName: { type: String, default: 'ALL' },
-    
-    // 👇 WAJIB DITAMBAHKAN AGAR TANGGAL TERSIMPAN 👇
     validFrom: { type: String, default: null },
     validUntil: { type: String, default: null },
-    // 👆 ---------------------------------------- 👆
-    
     startTime: { type: String, default: null }, 
     endTime: { type: String, default: null }
 });
 const Promo = mongoose.models.Promo || mongoose.model('Promo', promoSchema);
+
 // --- MODEL BARU: PENAMPUNG KODE OTP ---
 const otpSchema = new mongoose.Schema({
     email: { type: String, required: true },
@@ -66,6 +60,7 @@ const otpSchema = new mongoose.Schema({
     expiresAt: { type: Date, required: true }
 });
 const Otp = mongoose.models.Otp || mongoose.model('Otp', otpSchema);
+
 // --- MODEL BARU: RIWAYAT TRANSFER TIKET ---
 const transferSchema = new mongoose.Schema({
     senderId: String,
@@ -76,6 +71,7 @@ const transferSchema = new mongoose.Schema({
     timestamp: { type: Date, default: Date.now }
 });
 const TransferHistory = mongoose.models.TransferHistory || mongoose.model('TransferHistory', transferSchema);
+
 // --- MODEL BARU: RUNDOWN EVENT ---
 const rundownSchema = new mongoose.Schema({
     slug: { type: String, required: true, unique: true, lowercase: true },
@@ -95,6 +91,18 @@ const rundownSchema = new mongoose.Schema({
     updatedAt: { type: Date, default: Date.now }
 });
 const Rundown = mongoose.models.Rundown || mongoose.model('Rundown', rundownSchema);
+
+// --- MODEL BARU: URL SHORTENER ---
+const shortLinkSchema = new mongoose.Schema({
+    slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    targetUrl: { type: String, required: true, trim: true },
+    title: { type: String, default: '' },
+    creatorId: { type: String, default: 'admin-pusat' },
+    clicks: { type: Number, default: 0 },
+    createdAt: { type: Date, default: Date.now }
+});
+const ShortLink = mongoose.models.ShortLink || mongoose.model('ShortLink', shortLinkSchema);
+
 const app = express();
 app.set('trust proxy', true);
 app.use(cors());
@@ -109,9 +117,7 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 // Multer dengan memoryStorage agar kompatibel dengan Serverless Vercel
 const upload = multer({ storage: multer.memoryStorage() });
 // 👆 -------------------------------------------- 👆
-// ==========================================
-// POLISI LALU LINTAS SUBDOMAIN (RCM)
-// ==========================================
+
 // ==========================================
 // POLISI LALU LINTAS SUBDOMAIN (RCM)
 // ==========================================
@@ -130,7 +136,7 @@ app.use((req, res, next) => {
             return res.sendFile(path.join(process.cwd(), 'public', 'creator-dashboard.html'));
         }
     }
-   // 👇 2. SUBDOMAIN RUNDOWN (rundown.rcellfest.my.id/namaevent) 👇
+    // 👇 2. SUBDOMAIN RUNDOWN (rundown.rcellfest.my.id/namaevent) 👇
     if (host && host.includes('rundown.rcellfest.my.id')) {
         // Biarkan lewat jika sedang memanggil API atau file gambar/css
         if (!req.path.startsWith('/api') && !req.path.includes('.')) {
@@ -139,16 +145,7 @@ app.use((req, res, next) => {
     } 
     next();
 });
-// ==========================================
-// 🛡️ KONFIGURASI KEYCLOAK SSO (SINGLE SIGN-ON)
-// ==========================================
-// ==========================================
-// 🛠️ KONEKSI DATABASE (Global Cache Anti-Bocor)
-// ==========================================
-// Kita pindah ke atas agar bisa dipakai bersama oleh Sesi & API
-// ==========================================
-// 🛠️ KONEKSI DATABASE (Global Cache Anti-Zombie Vercel)
-// ==========================================
+
 // ==========================================
 // 🛠️ KONEKSI DATABASE (Global Cache Anti-Zombie Vercel)
 // ==========================================
@@ -261,15 +258,12 @@ app.use(async (req, res, next) => {
 
 // ==========================================
 // KONFIGURASI MIDTRANS
-// (KODE SETELAH INI BIARKAN SEPERTI ASLINYA)
-
-// ==========================================
-// KONFIGURASI MIDTRANS
 // ==========================================
 let snap = new midtransClient.Snap({
     isProduction : false, 
     serverKey : 'SB-Mid-server-bJeyNsEecyuBT4Lm6KC55-zg' 
 });
+
 // ==========================================
 // KONFIGURASI EMAIL & FUNGSI KIRIM TIKET
 // ==========================================
@@ -425,9 +419,9 @@ const sendTicketEmail = async (customerEmail, ticketData) => {
         console.error("Gagal kirim tiket:", err);
     }
 };
+
 // 📧 FUNGSI KIRIM NOTIFIKASI LOGIN
 const sendLoginEmail = async (userEmail, userName) => {
-    // Ambil waktu saat ini (WIB)
     const loginTime = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
 
     const mailOptions = {
@@ -458,26 +452,22 @@ const sendLoginEmail = async (userEmail, userName) => {
     }
 };
 
-
 // ==========================================
 // --- ROUTES API ---
-// ==========================================
 // ==========================================
 // 🚀 PUBLIC API UNTUK PIHAK KETIGA (WEB LAIN)
 // ==========================================
 const cekApiKeyPublic = (req, res, next) => {
-    // Ambil kunci dari header request
     const apiKeyClient = req.headers['x-api-key'];
-    const apiKeyServer = process.env.API_KEY_RCELLFEST; // Ngambil dari .env / Vercel
+    const apiKeyServer = process.env.API_KEY_RCELLFEST;
 
-    // Kalau kuncinya kosong atau nggak cocok, tolak!
     if (!apiKeyClient || apiKeyClient !== apiKeyServer) {
         return res.status(401).json({ 
             success: false, 
             message: "Akses Ditolak! API Key tidak valid atau tidak disertakan." 
         });
     }
-    next(); // Kalau cocok, silakan masuk
+    next();
 };
 
 // ==========================================
@@ -496,7 +486,6 @@ app.get('/api/v1/public/events/:id', cekApiKeyPublic, async (req, res) => {
             return res.status(404).json({ success: false, message: "Event tidak ditemukan!" });
         }
 
-        // Format data yang aman dikirim ke website luar (tanpa data rahasia)
         const safeEventData = {
             id: event._id,
             eventName: event.name,
@@ -526,7 +515,7 @@ app.get('/api/v1/public/events/:id', cekApiKeyPublic, async (req, res) => {
         res.status(500).json({ success: false, message: "Server Error", error: err.message });
     }
 });
-// ==========================================
+
 // API KHUSUS CEK PING SERVER
 app.get('/api/ping', (req, res) => {
     res.status(200).send('pong');
@@ -537,7 +526,6 @@ const proteksiApiInternal = (req, res, next) => {
     const fetchMode = req.headers['sec-fetch-mode'];
     const referer = req.headers['referer'] || '';
 
-    // 1. Tolak jika dibuka langsung di tab browser (Address Bar)
     if (fetchMode === 'navigate' || req.headers['sec-fetch-dest'] === 'document') {
         return res.status(403).json({ 
             error: "Akses Ditolak!", 
@@ -545,7 +533,6 @@ const proteksiApiInternal = (req, res, next) => {
         });
     }
 
-    // 2. Tolak jika dipanggil dari luar website (tidak ada referer dari web kita)
     if (!referer) {
         return res.status(403).json({ 
             error: "Akses Ilegal!", 
@@ -553,8 +540,9 @@ const proteksiApiInternal = (req, res, next) => {
         });
     }
 
-    next(); // Jika aman (dipanggil oleh fetch HTML kita), silakan lanjut!
+    next();
 };
+
 app.get('/api/image-base64', async (req, res) => {
     try {
         const imageUrl = req.query.url;
@@ -574,14 +562,13 @@ app.get('/api/image-base64', async (req, res) => {
         res.status(500).json({ error: 'Gagal konversi gambar' });
     }
 });
+
 // --- API BACA SEMUA EVENT (Dilindungi Satpam) ---
 app.get('/api/events', proteksiApiInternal, async (req, res) => {
     try { 
         const events = await Event.find(); 
         const publicEvents = events.map(ev => {
             const eventObj = ev.toObject();
-            
-            // 🚨 WAJIB: Hapus secretData agar tidak bocor saat di-Inspect Element!
             delete eventObj.secretData;
 
             if (eventObj.category === 'Streaming') {
@@ -612,8 +599,6 @@ app.get('/api/events/:id', proteksiApiInternal, async (req, res) => {
         if (!event) return res.status(404).json({ message: "Event tidak ditemukan" });
         
         const eventObj = event.toObject();
-
-        // 🚨 WAJIB: Hapus secretData agar tidak bocor saat di-Inspect Element!
         delete eventObj.secretData;
 
         if (eventObj.category === 'Streaming') {
@@ -674,9 +659,7 @@ app.post('/api/events', async (req, res) => {
         res.json(newEvent);
     } catch (err) { res.status(500).json({ error: err.message }); }
 });
-// ==========================================
-// 📸 API UPLOAD GAMBAR KE SUPABASE
-// ==========================================
+
 // ==========================================
 // 📸 API UPLOAD GAMBAR KE SUPABASE (VERSI BASE64 ANTI-VERCEL BUG)
 // ==========================================
@@ -686,7 +669,6 @@ app.post('/api/upload-image', async (req, res) => {
         
         if (!imageBase64) return res.status(400).json({ success: false, message: 'Gambar belum dipilih atau terputus!' });
 
-        // Bersihkan header Base64 dari Frontend
         const base64Data = imageBase64.replace(/^data:image\/\w+;base64,/, "");
         const buffer = Buffer.from(base64Data, 'base64');
 
@@ -695,7 +677,7 @@ app.post('/api/upload-image', async (req, res) => {
 
         const { data, error } = await supabase
             .storage
-            .from('rcell-images') // Pastikan nama bucket sesuai
+            .from('rcell-images')
             .upload(newFileName, buffer, {
                 contentType: mimeType,
                 upsert: false 
@@ -719,6 +701,7 @@ app.post('/api/upload-image', async (req, res) => {
         res.status(500).json({ success: false, message: err.message });
     }
 });
+
 // ==========================================
 // 🗑️ API HAPUS GAMBAR / LOGO DARI SUPABASE
 // ==========================================
@@ -730,7 +713,6 @@ app.post('/api/delete-image', async (req, res) => {
             return res.status(400).json({ success: false, message: 'URL gambar kosong.' });
         }
 
-        // 1. Hapus file fisik dari Supabase Storage jika URL berasal dari Supabase
         if (imageUrl.includes('supabase.co')) {
             const fileName = imageUrl.split('?')[0].split('/').pop();
             const { error } = await supabase.storage
@@ -743,7 +725,6 @@ app.post('/api/delete-image', async (req, res) => {
             }
         }
 
-        // 2. Jika sedang dalam mode Edit Event (ada eventId), kosongkan juga field organizerLogo di MongoDB
         if (eventId && mongoose.Types.ObjectId.isValid(eventId)) {
             await Event.findByIdAndUpdate(eventId, { $set: { organizerLogo: "" } });
         }
@@ -761,13 +742,11 @@ app.put('/api/events/:id', async (req, res) => {
         
         const oldEvent = await Event.findById(req.params.id);
 
-        // Hapus logo lama dari Supabase jika EO mengganti dengan logo baru
         if (oldEvent && oldEvent.organizerLogo && oldEvent.organizerLogo.includes('supabase.co') && req.body.organizerLogo && req.body.organizerLogo !== oldEvent.organizerLogo) {
             const oldLogoFile = oldEvent.organizerLogo.split('?')[0].split('/').pop();
             await supabase.storage.from('rcell-images').remove([oldLogoFile]);
         }
 
-        // LOGIKA PENYELAMAT KODE RAHASIA
         if (req.body.tickets && oldEvent && oldEvent.tickets) {
             req.body.tickets = req.body.tickets.map((newTicket) => {
                 const oldTicket = oldEvent.tickets.find(t => t.tierName === newTicket.tierName);
@@ -792,7 +771,6 @@ app.delete('/api/events/:id', async (req, res) => {
         if (event.image && event.image.includes('supabase.co')) {
             urlsToDelete.push(event.image);
         }
-        // Ikut hapus file logo EO jika ada di Supabase
         if (event.organizerLogo && event.organizerLogo.includes('supabase.co')) {
             urlsToDelete.push(event.organizerLogo);
         }
@@ -814,7 +792,6 @@ app.delete('/api/events/:id', async (req, res) => {
     catch (error) { res.status(500).json({ error: error.message }); }
 });
 
-// --- API AUTHENTICATION & HISTORY ---
 // ==========================================
 // 🔥 API KHUSUS CREATOR / ORGANIZER 🔥
 // ==========================================
@@ -822,8 +799,6 @@ app.post('/api/creator/register', async (req, res) => {
     try {
         const { organizerName, email, phone, password, role, recaptchaToken } = req.body;
         
-        // 👇 SATPAM RECAPTCHA 👇
-// 👇 SATPAM CLOUDFLARE TURNSTILE 👇
         if (!recaptchaToken) return res.status(400).json({ success: false, message: "Verifikasi keamanan (Turnstile) belum selesai!" });
         
         const CLOUDFLARE_SECRET_KEY = "0x4AAAAAAEvyKgbdx_OsoemObWsg22C9l1E"; 
@@ -837,7 +812,6 @@ app.post('/api/creator/register', async (req, res) => {
         const cfData = await cfRes.json();
         
         if (!cfData.success) return res.status(400).json({ success: false, message: "Sistem mendeteksi aktivitas bot/mencurigakan!" });
-        // 👆 ----------------- 👆
 
         const cekEmail = await User.findOne({ email });
         if(cekEmail) return res.status(400).json({ success: false, message: "Email sudah terdaftar!" });
@@ -856,8 +830,6 @@ app.post('/api/creator/login', async (req, res) => {
     try {
         const { email, password, recaptchaToken } = req.body;
 
-        // 👇 SATPAM RECAPTCHA 👇
-// 👇 SATPAM CLOUDFLARE TURNSTILE 👇
         if (!recaptchaToken) return res.status(400).json({ success: false, message: "Verifikasi keamanan (Turnstile) belum selesai!" });
         
         const CLOUDFLARE_SECRET_KEY = "0x4AAAAAAEvyKgbdx_OsoemObWsg22C9l1E"; 
@@ -871,7 +843,6 @@ app.post('/api/creator/login', async (req, res) => {
         const cfData = await cfRes.json();
         
         if (!cfData.success) return res.status(400).json({ success: false, message: "Sistem mendeteksi aktivitas bot/mencurigakan!" });
-        // 👆 ----------------- 👆
 
         const user = await User.findOne({ email });
         if (!user) return res.status(400).json({ success: false, message: "Akun tidak ditemukan!" });
@@ -884,6 +855,7 @@ app.post('/api/creator/login', async (req, res) => {
         res.json({ success: true, token: "token-eo-" + user._id, data: { id: user._id, organizerName: user.fullName || user.username, email: user.email, role: user.role } });
     } catch (error) { res.status(500).json({ success: false, message: error.message }); }
 });
+
 // ==========================================
 // 📊 API LAPORAN & GRAFIK KHUSUS KREATOR/EO
 // ==========================================
@@ -891,11 +863,9 @@ app.post('/api/creator/reports', async (req, res) => {
     try {
         const { creatorId } = req.body;
         
-        // 1. Cari semua event milik EO ini
         const myEvents = await Event.find({ creatorId: creatorId });
         const myEventIds = myEvents.map(e => e._id.toString());
 
-        // 2. Cari semua transaksi (Order) yang tiketnya berasal dari event milik EO ini
         const myOrders = await Order.find({ 
             eventId: { $in: myEventIds }, 
             status: { $in: ['valid', 'used'] } 
@@ -909,7 +879,6 @@ app.post('/api/creator/reports', async (req, res) => {
             totalTiket += (order.quantity || 1);
         });
 
-        // 3. Siapkan data Transaksi Terakhir (Maksimal 10)
         const transaksiTerbaru = myOrders.slice(0, 10).map(order => ({
             date: order.createdAt || order._id.getTimestamp(),
             customerName: order.customerName || '-',
@@ -918,7 +887,6 @@ app.post('/api/creator/reports', async (req, res) => {
             paymentMethod: order.paymentMethod || 'MIDTRANS'
         }));
 
-        // 4. Siapkan data Grafik 7 Hari Terakhir
         const chartData = {};
         const hariIni = new Date();
         for (let i = 6; i >= 0; i--) {
@@ -951,6 +919,7 @@ app.post('/api/creator/reports', async (req, res) => {
         res.status(500).json({ success: false, message: "Gagal mengambil data laporan." });
     }
 });
+
 // ==========================================
 // 🎟️ API DATA PEMBELI KHUSUS EO
 // ==========================================
@@ -958,17 +927,14 @@ app.post('/api/creator/buyers', async (req, res) => {
     try {
         const { creatorId } = req.body;
         
-        // 1. Cari event milik EO ini
         const myEvents = await Event.find({ creatorId: creatorId });
         const myEventIds = myEvents.map(e => e._id.toString());
 
-        // 2. Cari semua order tiket yang valid/used untuk event-event tersebut
         const myOrders = await Order.find({ 
             eventId: { $in: myEventIds }, 
             status: { $in: ['valid', 'used'] } 
         }).sort({ _id: -1 }).populate('eventId');
 
-        // 3. Format datanya untuk dikirim ke frontend
         const dataPembeli = myOrders.map(order => ({
             date: order.createdAt || order._id.getTimestamp(),
             customerName: order.customerName || '-',
@@ -990,6 +956,7 @@ app.post('/api/creator/buyers', async (req, res) => {
         res.status(500).json({ success: false, message: "Gagal mengambil data pembeli." });
     }
 });
+
 // ==========================================
 // 📧 1. API KIRIM OTP PENDAFTARAN
 // ==========================================
@@ -998,7 +965,6 @@ app.post('/api/send-otp', proteksiApiInternal, async (req, res) => {
         const { email, username } = req.body;
         if (!email) return res.status(400).json({ success: false, message: "Email wajib diisi!" });
 
-        // Cek apakah Email atau Username sudah pernah dipakai
         const cekUser = await User.findOne({ 
             $or: [
                 { email: new RegExp('^' + email + '$', 'i') },
@@ -1013,15 +979,12 @@ app.post('/api/send-otp', proteksiApiInternal, async (req, res) => {
             });
         }
 
-        // Buat 6 angka acak untuk OTP
         const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
-        const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // Berlaku 5 menit
+        const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
 
-        // Hapus OTP lama (jika ada) untuk email ini, lalu simpan OTP baru
         await Otp.deleteMany({ email: email.toLowerCase() });
         await Otp.create({ email: email.toLowerCase(), otp: otpCode, expiresAt });
 
-        // Kirim Email OTP
         const mailOptions = {
             from: '"RCELLFEST Security" <' + process.env.EMAIL_USER + '>',
             to: email,
@@ -1053,9 +1016,6 @@ app.post('/api/send-otp', proteksiApiInternal, async (req, res) => {
 });
 
 // ==========================================
-// 🔐 2. API REGISTER (WAJIB LOLOS OTP)
-// ==========================================
-// ==========================================
 // 🔐 2. API REGISTER (WAJIB LOLOS OTP + EMAIL SAMBUTAN)
 // ==========================================
 app.post('/api/register', proteksiApiInternal, async (req, res) => {
@@ -1066,7 +1026,6 @@ app.post('/api/register', proteksiApiInternal, async (req, res) => {
             return res.status(400).json({ success: false, message: "Kode OTP wajib dimasukkan!" });
         }
 
-        // Cari OTP di database
         const validOtp = await Otp.findOne({ 
             email: email.toLowerCase(), 
             otp: otp.trim() 
@@ -1081,11 +1040,9 @@ app.post('/api/register', proteksiApiInternal, async (req, res) => {
             return res.status(400).json({ success: false, message: "Kode OTP sudah kadaluarsa! Silakan minta ulang." });
         }
 
-        // Cek ulang email biar super aman
         const cekEmail = await User.findOne({ email: new RegExp('^' + email + '$', 'i') });
         if (cekEmail) return res.status(400).json({ success: false, message: "Email sudah terdaftar!" });
 
-        // Simpan User Baru
         const hashedPassword = await bcrypt.hash(password, 10);
         const newUser = new User({ 
             username, 
@@ -1098,10 +1055,8 @@ app.post('/api/register', proteksiApiInternal, async (req, res) => {
         });
         await newUser.save();
 
-        // Hapus OTP karena sudah terpakai
         await Otp.deleteOne({ _id: validOtp._id });
 
-        // 👇 KIRIM EMAIL SAMBUTAN MEMBER BARU 👇
         const sapaanNama = fullName || username;
         const welcomeMailOptions = {
             from: '"No-Reply - RCELLFEST Official" <' + process.env.EMAIL_USER + '>',
@@ -1143,7 +1098,6 @@ app.post('/api/register', proteksiApiInternal, async (req, res) => {
         } catch (mailErr) {
             console.error("Gagal kirim email sambutan:", mailErr);
         }
-        // 👆 ----------------------------------- 👆
 
         res.json({ success: true, message: "Registrasi Berhasil!" });
     } catch (error) { 
@@ -1180,10 +1134,8 @@ app.post('/api/login', async (req, res) => {
             device: req.headers['user-agent'] || "Unknown Device",
             ip: req.headers['x-forwarded-for'] || req.socket.remoteAddress
         });
-                // 👇 2. TEMPATKAN FUNGSI EMAIL NOTIFIKASI DI SINI! 👇
-        // (Kita ambil nama lengkap user. Kalau kosong, pakai username-nya)
+
         await sendLoginEmail(user.email, user.fullName || user.username);
-        // 👆 
   
         res.json({ 
             success: true, 
@@ -1192,18 +1144,16 @@ app.post('/api/login', async (req, res) => {
                 id: user._id, username: user.username, email: user.email, 
                 role: user.role, fullName: user.fullName, phone: user.phone, 
                 saldo: user.saldo || 0, hasPin: !!user.pin,
-                avatar: user.avatar || "" // 👈 TAMBAHKAN INI
+                avatar: user.avatar || ""
             } 
         });
     } catch (error) { res.status(500).json({ error: error.message }); }
 });
 
-
 app.post('/api/reset-password', async (req, res) => {
     try {
         const { username, pin, newPassword } = req.body;
         
-        // 👇 PERBAIKAN: Gunakan $or untuk mencari di kolom Username ATAU Email 👇
         const user = await User.findOne({ 
             $or: [
                 { username: new RegExp('^' + username + '$', 'i') },
@@ -1238,6 +1188,7 @@ app.post('/api/my-tickets', async (req, res) => {
     try { const tickets = await Order.find({ email: req.body.email, status: { $in: ['valid', 'used'] } }).populate('eventId'); res.json(tickets); } 
     catch (error) { res.status(500).json({ error: error.message }); }
 });
+
 // ==========================================
 // 🎟️ API DETAIL 1 TIKET (Dengan Proteksi Kepemilikan)
 // ==========================================
@@ -1249,14 +1200,12 @@ app.post('/api/ticket-detail', proteksiApiInternal, async (req, res) => {
             return res.status(400).json({ success: false, message: "Kode tiket wajib disertakan!" });
         }
 
-        // Cari tiket berdasarkan kode tiket
         const ticket = await Order.findOne({ ticketCode: ticketCode.toUpperCase() }).populate('eventId');
         
         if (!ticket) {
             return res.status(404).json({ success: false, message: "Tiket tidak ditemukan di sistem." });
         }
 
-        // Validasi Kepemilikan Ganda: Cek apakah email yang sedang login cocok dengan pemilik tiket
         if (userEmail && ticket.email.toLowerCase() !== userEmail.toLowerCase()) {
             return res.status(403).json({ 
                 success: false, 
@@ -1270,6 +1219,7 @@ app.post('/api/ticket-detail', proteksiApiInternal, async (req, res) => {
         res.status(500).json({ success: false, message: "Terjadi kesalahan pada server." });
     }
 });
+
 app.post('/api/tickets/transfer', async (req, res) => {
     try {
         const { ticket_code, receiver_email, userId, pin } = req.body;
@@ -1407,6 +1357,7 @@ app.post('/api/user/set-pin', async (req, res) => {
         res.json({ success: true, message: "PIN berhasil disimpan!" });
     } catch (error) { res.status(500).json({ error: error.message }); }
 });
+
 // ==========================================
 // 🔒 API CEK KODE TIKET RAHASIA DARI DEPAN
 // ==========================================
@@ -1417,26 +1368,23 @@ app.post('/api/check-tier-code', async (req, res) => {
         if (!event) return res.json({ valid: false, message: 'Event tidak ditemukan' });
 
         const tierData = event.tickets.find(t => t.tierName === tierName);
-if (tierData && tierData.accessCode) {
-            // 👇 PECAH KODE BERDASARKAN KOMA LALU CEK 👇
+        if (tierData && tierData.accessCode) {
             const inputCode = (accessCode || '').trim().toUpperCase();
             const validCodes = tierData.accessCode.split(',').map(c => c.trim().toUpperCase());
             
             if (validCodes.includes(inputCode)) {
                 return res.json({ valid: true });
             }
-            // 👆 ----------------------------------- 👆
         }
         res.json({ valid: false, message: 'Kode rahasia salah!' });
     } catch (error) {
         res.status(500).json({ valid: false, message: 'Server error' });
     }
 });
-// 1. Bayar Pakai Saldo
+
 // 1. Bayar Pakai Saldo
 app.post('/api/buy-ticket', async (req, res) => {
     try {
-        // 👈 Tangkap Array tickets
         const { recaptchaToken, userId, eventId, pin, promoCode, buyerData, pajak = 0, diskon = 0, tickets } = req.body; 
         
         if (!recaptchaToken) return res.status(400).json({ success: false, message: "Akses ditolak. Token reCAPTCHA kosong!" });
@@ -1460,7 +1408,6 @@ app.post('/api/buy-ticket', async (req, res) => {
         const event = await Event.findById(eventId);
         if (!event) return res.status(404).json({ success: false, message: "Event tidak ditemukan" });
 
-        // Hitung subtotal dan validasi semua akses rahasia
         let subTotal = 0;
         let totalQuantity = 0;
 
@@ -1483,12 +1430,10 @@ app.post('/api/buy-ticket', async (req, res) => {
             }
         }
 
-let discountAmount = 0;
+        let discountAmount = 0;
         if (promoCode) {
             const promo = await Promo.findOne({ code: promoCode.toUpperCase() });
             if (promo && promo.quota > 0 && new Date() < promo.expiresAt) {
-                
-                // 👇 MESIN KALKULASI PERSEN VS NOMINAL SAAT BAYAR SALDO 👇
                 if (promo.type === 'persen') {
                     discountAmount = (subTotal * promo.discount) / 100;
                     if (promo.maxDiscount && discountAmount > promo.maxDiscount) {
@@ -1497,7 +1442,6 @@ let discountAmount = 0;
                 } else {
                     discountAmount = promo.discount;
                 }
-                // 👆 ------------------------------------------------ 👆
 
                 promo.quota -= 1;
                 await promo.save();
@@ -1507,14 +1451,13 @@ let discountAmount = 0;
         let finalPrice = (subTotal - discountAmount) + parseInt(pajak);
         if (finalPrice < 0) finalPrice = 0;
         
-const user = await User.findOneAndUpdate(
-    { _id: userId, saldo: { $gte: finalPrice } }, // ✅ BENAR
-    { $inc: { saldo: -finalPrice } },             // ✅ BENAR
-    { new: true }
-);
+        const user = await User.findOneAndUpdate(
+            { _id: userId, saldo: { $gte: finalPrice } },
+            { $inc: { saldo: -finalPrice } },
+            { new: true }
+        );
         if (!user) return res.status(400).json({ success: false, message: "Saldo tidak cukup!" });
 
-        // Pabrik Tiket Saldo (Looping Array)
         let kumpulanKodeTiket = [];
         const orderIdRandom = `SALDO-PAY-${Date.now()}`;
 
@@ -1529,13 +1472,13 @@ const user = await User.findOneAndUpdate(
                     eventId: eventId,
                     price: t.price,
                     tierName: t.tierName || 'General',
-                    quantity: 1, // Paksa jadi 1 per barcode
+                    quantity: 1,
                     customerName: buyerData ? buyerData.name : (user.fullName || user.username),
                     email: buyerData ? buyerData.email : user.email,
                     phone: buyerData ? buyerData.phone : user.phone,
                     nik: buyerData ? (buyerData.nik || "") : "",
-                    birthDate: buyerData ? (buyerData.birthDate || "") : "", // 👈 TAMBAHKAN INI
-                    gender: buyerData ? (buyerData.gender || "") : "",       // 👈 TAMBAHKAN INI
+                    birthDate: buyerData ? (buyerData.birthDate || "") : "",
+                    gender: buyerData ? (buyerData.gender || "") : "",
                     status: 'valid',
                     paymentMethod: 'SALDO', 
                     orderIdMidtrans: orderIdRandom 
@@ -1543,7 +1486,6 @@ const user = await User.findOneAndUpdate(
                 await newOrder.save();
             }
             
-            // Kurangi Stok Event
             event.availableSeats -= t.qty; 
             const tierIndex = event.tickets.findIndex(dt => dt.tierName === t.tierName);
             if (tierIndex !== -1) {
@@ -1552,16 +1494,15 @@ const user = await User.findOneAndUpdate(
         }
         await event.save();
 
-        // Kirim Email
         await sendTicketEmail(buyerData ? buyerData.email : user.email, {
             customerName: buyerData ? buyerData.name : (user.fullName || user.username),
             nik: buyerData ? buyerData.nik : "",
             birthDate: buyerData ? buyerData.birthDate : "",
             gender: buyerData ? buyerData.gender : "",
             eventName: event.name,
-            eventImage: event.image, // 👈 TAMBAHKAN BARIS INI
+            eventImage: event.image,
             organizer: event.organizer, 
-            tierName: tickets.map(t => `${t.tierName} (${t.qty}x)`).join(', '), // Daftar semua tipe tiket
+            tierName: tickets.map(t => `${t.tierName} (${t.qty}x)`).join(', '),
             location: event.location || 'TBA',
             eventDate: event.date ? new Date(event.date).toLocaleDateString('id-ID') : 'TBA',
             eventDateRaw: event.date,          
@@ -1579,19 +1520,19 @@ const user = await User.findOneAndUpdate(
         res.json({ success: true, message: "Pembelian berhasil!", ticketCode: kumpulanKodeTiket[0], sisaSaldo: user.saldo });
     } catch (error) { res.status(500).json({ success: false, message: error.message }); }
 });
+
 // ==========================================
 // 🔍 API RADAR: CEK STATUS MIDTRANS OTOMATIS
 // ==========================================
 app.get('/api/check-midtrans/:orderId', async (req, res) => {
     try {
-        // Cek langsung statusnya ke mesin Midtrans
         const statusResponse = await snap.transaction.status(req.params.orderId);
         res.json(statusResponse);
     } catch (error) {
         res.status(404).json({ error: "Transaksi belum dibayar atau tidak ditemukan" });
     }
 });
-// 2. Minta Token Midtrans (Jangan simpan Order dulu)
+
 // 2. Minta Token Midtrans (Jangan simpan Order dulu)
 app.post('/api/payment-token', async (req, res) => {
     try {
@@ -1615,7 +1556,6 @@ app.post('/api/payment-token', async (req, res) => {
         let subTotal = 0;
         let item_details = [];
 
-        // Rangkum semua jenis tiket untuk Midtrans
         for (const t of tickets) {
             if (event.tickets && event.tickets.length > 0) {
                 const dbTier = event.tickets.find(dt => dt.tierName === t.tierName);
@@ -1666,8 +1606,6 @@ app.post('/api/payment-token', async (req, res) => {
     }
 });
 
-
-// 3. Simpan Tiket ke DB Jika Midtrans Berhasil (VALID)
 // 3. Simpan Tiket ke DB Jika Midtrans Berhasil (VALID)
 app.post('/api/midtrans-success', async (req, res) => {
     try {
@@ -1679,7 +1617,6 @@ app.post('/api/midtrans-success', async (req, res) => {
         let kumpulanKodeTiket = [];
         let totalQuantity = 0;
 
-        // Cetak tiket sesuai array
         for (const t of tickets) {
             totalQuantity += t.qty;
 
@@ -1698,8 +1635,8 @@ app.post('/api/midtrans-success', async (req, res) => {
                     email: customerEmail,
                     phone: buyerData ? buyerData.phone : undefined,
                     nik: buyerData ? (buyerData.nik || "") : "",
-                    birthDate: buyerData ? (buyerData.birthDate || "") : "", // 👈 TAMBAHKAN INI
-                    gender: buyerData ? (buyerData.gender || "") : "",       // 👈 TAMBAHKAN INI
+                    birthDate: buyerData ? (buyerData.birthDate || "") : "",
+                    gender: buyerData ? (buyerData.gender || "") : "",
                     status: 'valid',
                     paymentMethod: 'MIDTRANS', 
                     orderIdMidtrans: orderId
@@ -1717,14 +1654,13 @@ app.post('/api/midtrans-success', async (req, res) => {
 
         let totalPaid = (parseInt(subTotal) - parseInt(diskon)) + parseInt(pajak);
 
-        // Kirim Email Midtrans
         await sendTicketEmail(customerEmail, {
             customerName: customerName,
             nik: buyerData ? buyerData.nik : "",
             birthDate: buyerData ? buyerData.birthDate : "",
             gender: buyerData ? buyerData.gender : "",
             eventName: event.name,
-            eventImage: event.image, // 👈 TAMBAHKAN BARIS INI
+            eventImage: event.image,
             organizer: event.organizer, 
             tierName: tickets.map(t => `${t.tierName} (${t.qty}x)`).join(', '),
             location: event.location || 'TBA',
@@ -1756,7 +1692,7 @@ app.post('/api/payment-notification', async (req, res) => {
         let orderId = statusResponse.order_id;
         let transactionStatus = statusResponse.transaction_status;
         let fraudStatus = statusResponse.fraud_status;
-// 👇 PENCEGAT TRANSAKSI UPGRADE 👇
+
         if (statusResponse.custom_field1 === "UPGRADE") {
             if (transactionStatus == 'capture' || transactionStatus == 'settlement'){
                 const ticketId = statusResponse.custom_field2;
@@ -1779,19 +1715,18 @@ app.post('/api/payment-notification', async (req, res) => {
                     ticket.price = tierBaru.price * qty; 
                     await ticket.save();
 
-                    // 📧 TAMBAHAN: KIRIM EMAIL TIKET BARU HASIL UPGRADE 📧
                     await sendTicketEmail(ticket.email, {
                         customerName: ticket.customerName,
                         nik: ticket.nik || "",
-            birthDate: ticket.birthDate || "",
-            gender: ticket.gender || "",
+                        birthDate: ticket.birthDate || "",
+                        gender: ticket.gender || "",
                         eventName: event.name + " (UPGRADED)",
-                        eventImage: event.image, // 👈 TAMBAHKAN BARIS INI
+                        eventImage: event.image,
                         tierName: newTierName,
                         location: event.location || 'TBA',
                         eventDate: event.date ? new Date(event.date).toLocaleDateString('id-ID') : 'TBA',
-                        eventDateRaw: event.date,          // 👈 TAMBAHKAN INI
-                        eventEndDateRaw: event.endDate,    // 👈 TAMBAHKAN INI
+                        eventDateRaw: event.date,
+                        eventEndDateRaw: event.endDate,
                         ticketCode: ticket.ticketCode,
                         secretData: event.secretData
                     });
@@ -1799,7 +1734,7 @@ app.post('/api/payment-notification', async (req, res) => {
             }
             return res.status(200).send('OK');
         }
-        // 👆 ---------------------------- 👆
+
         if (orderId.startsWith('TOPUP-')) {
             const topup = await Topup.findOne({ orderId: orderId });
             if (!topup) return res.status(404).json({ message: "Data Top Up tidak ditemukan" });
@@ -1842,7 +1777,6 @@ app.post('/api/validate', async (req, res) => {
         const ticket = await Order.findOne({ ticketCode: ticketCode.toUpperCase() }).populate('eventId');
         if (!ticket) return res.json({ valid: false, message: "TIKET TIDAK DITEMUKAN", detail: "Kode tiket tidak terdaftar di sistem kami." });
         
-// 1. LOGIKA CEK ID EVENT / GATE (Biar nggak salah masuk event)
         if (eventId && ticket.eventId && ticket.eventId._id.toString() !== eventId) {
             return res.json({ 
                 valid: false, 
@@ -1851,16 +1785,10 @@ app.post('/api/validate', async (req, res) => {
             });
         }
 
-        // AMBIL WAKTU HARI INI (WIB) DENGAN BATAS RESET JAM 05.00 PAGI
         const now = new Date();
-        // Kurangi 5 jam (5 * 60 * 60 * 1000 millisecond)
         const resetTime = new Date(now.getTime() - (5 * 60 * 60 * 1000));
         const todayStr = resetTime.toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }); 
 
-        // 2. PENCEGAT TANGGAL: Tolak kalau di-scan sebelum hari H!
-
-        // 2. PENCEGAT TANGGAL: Tolak kalau di-scan sebelum hari H!
-// 2. PENCEGAT TANGGAL SUPER CERDAS (General, Multi-Day & Day X)
         const tierNameLower = (ticket.tierName || '').toLowerCase();
         const specificDayMatch = tierNameLower.match(/day\s*([0-9]+)/);
         const multiDayMatch = tierNameLower.match(/([0-9]+)\s*day/); 
@@ -1870,7 +1798,6 @@ app.post('/api/validate', async (req, res) => {
             let isDayX = false;
             let dayNum = 1;
 
-            // Jika tiket "Day 2", "Day 3", dst.. majukan tanggal izinkannya
             if (specificDayMatch) {
                 dayNum = parseInt(specificDayMatch[1]);
                 if (dayNum > 1) {
@@ -1881,7 +1808,6 @@ app.post('/api/validate', async (req, res) => {
 
             const allowedDateStr = allowedDateObj.toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
 
-            // Tolak jika di-scan SEBELUM tanggal tiket diizinkan
             if (todayStr < allowedDateStr) {
                 return res.json({ 
                     valid: false, 
@@ -1890,7 +1816,6 @@ app.post('/api/validate', async (req, res) => {
                 });
             }
 
-            // Tolak jika tiket spesifik "DAY X" di-scan SETELAH harinya lewat
             if (isDayX && todayStr > allowedDateStr) {
                 return res.json({ 
                     valid: false, 
@@ -1899,19 +1824,16 @@ app.post('/api/validate', async (req, res) => {
                 });
             }
         }
-// 👇 PENCEGAT BATAS JAM TIKET EARLY ENTRY 👇
-        // Otomatis membaca batas jam yang diatur (contoh: "Early Entry (Max 15:00)")
+
         const earlyTimeMatch = tierNameLower.match(/\(max\s*([0-2]?[0-9])[:.]([0-5][0-9])\)/i);
         if (earlyTimeMatch) {
             const maxHour = parseInt(earlyTimeMatch[1]);
             const maxMinute = parseInt(earlyTimeMatch[2]);
 
-            // Ambil jam saat ini dalam WIB (Asia/Jakarta)
             const wibNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
             const currentTotalMinutes = (wibNow.getHours() * 60) + wibNow.getMinutes();
             const maxTotalMinutes = (maxHour * 60) + maxMinute;
 
-            // Tolak jika waktu scan sekarang melewati batas jam yang diatur!
             if (currentTotalMinutes > maxTotalMinutes) {
                 const jamBatas = `${String(maxHour).padStart(2, '0')}:${String(maxMinute).padStart(2, '0')}`;
                 return res.json({
@@ -1921,27 +1843,22 @@ app.post('/api/validate', async (req, res) => {
                 });
             }
         }
-        // 👆 ------------------------------------- 👆
-        // JIKA TIKET TERUSAN (MULTI-DAY)
+
         if (multiDayMatch) {
             const maxDays = parseInt(multiDayMatch[1]);
             
             if (!ticket.scanHistory) ticket.scanHistory = [];
 
-            // A. Cek apakah HARI INI sudah pernah masuk?
             if (ticket.scanHistory.includes(todayStr)) {
                 return res.json({ valid: false, message: "SUDAH CHECK-IN", detail: `Tiket ${ticket.tierName} ini sudah kamu pakai untuk hari ini. Silakan kembali besok!` });
             }
 
-            // B. Cek apakah JATAH HARINYA sudah habis?
             if (ticket.status === 'used' || ticket.scanHistory.length >= maxDays) {
                 return res.json({ valid: false, message: "TIKET HANGUS", detail: `Jatah ${maxDays} Hari untuk tiket ini sudah terpakai habis.` });
             }
 
-            // C. LOLOS! Catat kehadiran hari ini
             ticket.scanHistory.push(todayStr);
 
-            // Kalau hari ini adalah hari terakhir jatahnya, langsung hanguskan statusnya
             if (ticket.scanHistory.length >= maxDays) {
                 ticket.status = 'used';
             }
@@ -1956,14 +1873,11 @@ app.post('/api/validate', async (req, res) => {
                 } 
             });
         } 
-        
-        // 4. JIKA TIKET NORMAL (1 HARI / GENERAL)
         else {
             if (ticket.status === 'used') {
                 return res.json({ valid: false, message: "TIKET SUDAH DIPAKAI", detail: "Tiket ini sudah pernah di-scan sebelumnya. Akses ditolak!" });
             }
             
-            // Hanguskan langsung
             ticket.status = 'used';
             if (!ticket.scanHistory) ticket.scanHistory = [];
             ticket.scanHistory.push(todayStr);
@@ -1979,6 +1893,7 @@ app.post('/api/validate', async (req, res) => {
         res.status(500).json({ valid: false, message: "Sistem Error", detail: "Gagal memproses data." }); 
     }
 });
+
 app.post('/api/verify-ticket', async (req, res) => {
     try {
         const { ticketCode } = req.body;
@@ -2015,6 +1930,7 @@ app.post('/api/use-ticket', async (req, res) => {
         res.json({ success: true, message: 'Berhasil Check-In! Tiket hangus.' });
     } catch (error) { res.status(500).json({ success: false, message: 'Terjadi kesalahan.' }); }
 });
+
 // ==========================================
 // 🔄 API KHUSUS UPGRADE TIKET (UPDATE QTY)
 // ==========================================
@@ -2031,14 +1947,12 @@ app.post('/api/upgrade-ticket', async (req, res) => {
         const tierBaru = event.tickets.find(t => t.tierName === newTierName);
         if (!tierBaru) return res.status(400).json({ message: 'Tier tujuan tidak valid' });
 
-        // Hitung Qty dan Harga Satuan
         const qty = ticketLama.quantity || 1;
         const unitPriceLama = Math.round(ticketLama.price / qty);
 
         if (tierBaru.availableSeats < qty) return res.status(400).json({ message: 'Stok tiket tujuan tidak cukup' });
         if (tierBaru.price <= unitPriceLama) return res.status(400).json({ message: 'Upgrade hanya ke tiket yang harganya lebih tinggi' });
 
-        // Tagihan akhir Midtrans = Selisih x Qty
         const selisihHarga = (tierBaru.price - unitPriceLama) * qty;
         const orderId = `UPG-${ticketId.substring(ticketId.length - 6)}-${Date.now()}`;
 
@@ -2073,9 +1987,7 @@ app.put('/api/user/change-password', async (req, res) => {
         res.json({ success: true });
     } catch (error) { res.status(500).json({ error: error.message }); }
 });
-// ==========================================
-// 🔥 ENDPOINT UPDATE AVATAR USER 🔥
-// ==========================================
+
 // ==========================================
 // 🔥 ENDPOINT UPDATE AVATAR USER (AUTO-CLEAN SUPABASE) 🔥
 // ==========================================
@@ -2087,19 +1999,16 @@ app.put('/api/user/update-avatar', proteksiApiInternal, async (req, res) => {
             return res.status(400).json({ success: false, message: "User ID dan Avatar URL wajib dikirim!" });
         }
 
-        // 1. Cari data user lama untuk mengecek apakah ada foto lama di Supabase
         const oldUser = await User.findById(userId);
         if (!oldUser) {
             return res.status(404).json({ success: false, message: "User tidak ditemukan." });
         }
 
-        // 2. Jika foto lama berasal dari Supabase, hapus file lamanya agar hemat kuota
         if (oldUser.avatar && oldUser.avatar.includes('supabase.co')) {
             const oldFileName = oldUser.avatar.split('?')[0].split('/').pop();
             await supabase.storage.from('rcell-images').remove([oldFileName]);
         }
 
-        // 3. Simpan URL foto baru dari Supabase ke MongoDB
         oldUser.avatar = avatar;
         await oldUser.save();
 
@@ -2110,8 +2019,6 @@ app.put('/api/user/update-avatar', proteksiApiInternal, async (req, res) => {
         res.status(500).json({ success: false, message: "Terjadi kesalahan di server." });
     }
 });
-
-// 👆 -------------------------------------- 👆
 
 app.get('/api/maintenance', async (req, res) => {
     try {
@@ -2130,9 +2037,6 @@ app.post('/api/maintenance', async (req, res) => {
     } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// --- 1. CEK KODE PROMO SAAT CHECKOUT (Dilindungi Satpam) ---
-// --- 1. CEK KODE PROMO SAAT CHECKOUT ---
-// --- 1. CEK KODE PROMO SAAT CHECKOUT ---
 // --- 1. CEK KODE PROMO SAAT CHECKOUT ---
 app.post('/api/check-promo', async (req, res) => {
     try {
@@ -2158,7 +2062,6 @@ app.post('/api/check-promo', async (req, res) => {
         if (promo.startTime && jamIni < promo.startTime) return res.status(400).json({ valid: false, message: `Promo baru aktif pukul ${promo.startTime} WIB.` });
         if (promo.endTime && jamIni > promo.endTime) return res.status(400).json({ valid: false, message: `Waktu promo telah berakhir pada pukul ${promo.endTime} WIB.` });
         
-        // 👇 HITUNG SUBTOTAL & KONVERSI PERSEN KE RUPIAH 👇
         let subTotal = 0;
         if (tickets && tickets.length > 0) {
             tickets.forEach(t => subTotal += (t.price * t.qty));
@@ -2167,18 +2070,16 @@ app.post('/api/check-promo', async (req, res) => {
         let potonganRupiah = 0;
         if (promo.type === 'persen') {
             potonganRupiah = (subTotal * promo.discount) / 100;
-            // Jika ada batas maksimal potongan (Max Diskon)
             if (promo.maxDiscount && potonganRupiah > promo.maxDiscount) {
                 potonganRupiah = promo.maxDiscount;
             }
         } else {
-            // Jika tipe nominal, langsung pakai angkanya
             potonganRupiah = promo.discount;
         }
 
         res.json({ 
             valid: true, 
-            discount: potonganRupiah, // 👈 Kembalikan dalam wujud Rupiah murni agar frontend tidak bingung
+            discount: potonganRupiah,
             message: "Promo berhasil diterapkan!" 
         });
 
@@ -2188,7 +2089,7 @@ app.post('/api/check-promo', async (req, res) => {
     }
 });
 
-// --- 2. AMBIL DAFTAR PROMO UNTUK ADMIN (Dilindungi Satpam Anti-Intip) ---
+// --- 2. AMBIL DAFTAR PROMO UNTUK ADMIN ---
 app.get('/api/promos', proteksiApiInternal, async (req, res) => {
     try { 
         const promos = await Promo.find().sort({ _id: -1 }); 
@@ -2197,11 +2098,9 @@ app.get('/api/promos', proteksiApiInternal, async (req, res) => {
     catch (error) { res.status(500).json({ error: error.message }); }
 });
 
-// --- 3. SIMPAN PROMO BARU (Dilindungi Satpam) ---
 // --- 3. SIMPAN PROMO BARU ---
 app.post('/api/promos', proteksiApiInternal, async (req, res) => {
     try {
-        // 👇 TAMBAHKAN maxDiscount DI SINI 👇
         const { code, type, discount, maxDiscount, quota, eventId, eventName, tierName, validFrom, validUntil, startTime, endTime } = req.body;
         
         if (!validUntil) {
@@ -2211,14 +2110,13 @@ app.post('/api/promos', proteksiApiInternal, async (req, res) => {
             });
         }
 
-        // Gunakan validUntil untuk menentukan kapan promo hangus
         const expiresAt = new Date(validUntil + "T23:59:59");
 
         const newPromo = new Promo({ 
             code: code, 
-            type: type || 'nominal',           // 👈 Simpan tipe diskon
+            type: type || 'nominal',
             discount: discount, 
-            maxDiscount: maxDiscount || null,  // 👈 Sekarang aman, tidak akan error 'undefined'
+            maxDiscount: maxDiscount || null,
             quota: quota, 
             expiresAt: expiresAt, 
             eventId: eventId,      
@@ -2238,7 +2136,7 @@ app.post('/api/promos', proteksiApiInternal, async (req, res) => {
     }
 });
 
-// --- 4. HAPUS PROMO (Dilindungi Satpam) ---
+// --- 4. HAPUS PROMO ---
 app.delete('/api/promos/:id', proteksiApiInternal, async (req, res) => {
     try { 
         await Promo.findByIdAndDelete(req.params.id); 
@@ -2246,11 +2144,10 @@ app.delete('/api/promos/:id', proteksiApiInternal, async (req, res) => {
     } 
     catch (error) { res.status(500).json({ error: error.message }); }
 });
+
 // ==========================================
 // ⏳ API MANAJEMEN RUNDOWN EVENT
 // ==========================================
-
-// 1. Ambil 1 Rundown berdasarkan nama link/slug (Publik)
 app.get('/api/rundown/:slug', proteksiApiInternal, async (req, res) => {
     try {
         const slug = req.params.slug.toLowerCase();
@@ -2262,8 +2159,6 @@ app.get('/api/rundown/:slug', proteksiApiInternal, async (req, res) => {
     }
 });
 
-// 2. Ambil Semua Daftar Rundown (Untuk Tabel Admin)
-// 2. Ambil Daftar Rundown (Bisa semua untuk Admin/Publik, atau khusus 1 EO)
 app.get('/api/rundowns', proteksiApiInternal, async (req, res) => {
     try {
         const filter = req.query.creatorId ? { creatorId: req.query.creatorId } : {};
@@ -2274,7 +2169,6 @@ app.get('/api/rundowns', proteksiApiInternal, async (req, res) => {
     }
 });
 
-// 3. Simpan / Update Rundown (Dari Admin maupun EO)
 app.post('/api/rundowns', proteksiApiInternal, async (req, res) => {
     try {
         const { slug, eventName, eventDate, startDate, endDate, schedules, creatorId } = req.body;
@@ -2307,7 +2201,6 @@ app.post('/api/rundowns', proteksiApiInternal, async (req, res) => {
     }
 });
 
-// 4. Hapus Rundown + Bersihkan Foto Artis di Supabase
 app.delete('/api/rundowns/:id', proteksiApiInternal, async (req, res) => {
     try {
         const rd = await Rundown.findById(req.params.id);
@@ -2326,6 +2219,89 @@ app.delete('/api/rundowns/:id', proteksiApiInternal, async (req, res) => {
         res.status(500).json({ success: false, message: err.message });
     }
 });
+
+// ==========================================
+// 🔗 URL SHORTENER (REDIRECT & API CRUD)
+// ==========================================
+
+// 1. Route Redirect Publik: https://rcellfest.my.id/s/kode-singkat
+app.get('/s/:slug', async (req, res) => {
+    try {
+        await connectDB(); // Wajib karena rute ini tidak diawali /api
+        const slug = req.params.slug.toLowerCase().trim();
+        const link = await ShortLink.findOneAndUpdate(
+            { slug },
+            { $inc: { clicks: 1 } },
+            { new: true }
+        );
+
+        if (!link) {
+            return res.status(404).sendFile(path.join(process.cwd(), 'public', '404.html'));
+        }
+        return res.redirect(302, link.targetUrl);
+    } catch (err) {
+        console.error('Shortlink redirect error:', err);
+        return res.redirect('/');
+    }
+});
+
+// 2. Ambil daftar URL singkat (Admin lihat semua, Creator lihat miliknya)
+app.get('/api/shortlinks', proteksiApiInternal, async (req, res) => {
+    try {
+        const filter = req.query.creatorId ? { creatorId: req.query.creatorId } : {};
+        const list = await ShortLink.find(filter).sort({ createdAt: -1 });
+        res.json({ success: true, data: list });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+});
+
+// 3. Buat URL Singkat Baru
+app.post('/api/shortlinks', proteksiApiInternal, async (req, res) => {
+    try {
+        let { slug, targetUrl, title, creatorId } = req.body;
+
+        if (!targetUrl || !/^https?:\/\//i.test(targetUrl.trim())) {
+            return res.status(400).json({ success: false, message: 'URL tujuan wajib diawali http:// atau https://' });
+        }
+
+        if (!slug || !slug.trim()) {
+            slug = Math.random().toString(36).substring(2, 8);
+        }
+
+        const cleanSlug = slug.toLowerCase().trim().replace(/[^a-z0-9-_]/g, '-').replace(/-+/g, '-');
+        if (!cleanSlug) {
+            return res.status(400).json({ success: false, message: 'Nama link singkat tidak valid.' });
+        }
+
+        const exist = await ShortLink.findOne({ slug: cleanSlug });
+        if (exist) {
+            return res.status(400).json({ success: false, message: 'Nama link singkat sudah dipakai, gunakan nama lain.' });
+        }
+
+        const created = await ShortLink.create({
+            slug: cleanSlug,
+            targetUrl: targetUrl.trim(),
+            title: (title || '').trim(),
+            creatorId: creatorId || 'admin-pusat'
+        });
+
+        res.json({ success: true, message: 'Link singkat berhasil dibuat!', data: created });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+});
+
+// 4. Hapus URL Singkat
+app.delete('/api/shortlinks/:id', proteksiApiInternal, async (req, res) => {
+    try {
+        await ShortLink.findByIdAndDelete(req.params.id);
+        res.json({ success: true, message: 'Link singkat dihapus!' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+});
+
 app.post('/api/chat', async (req, res) => {
     try {
         const { message } = req.body;
@@ -2441,18 +2417,16 @@ app.get('/api/admin/users', async (req, res) => {
         res.json({ success: true, data: users });
     } catch (error) { res.status(500).json({ success: false, message: "Gagal mengambil data user." }); }
 });
-// 👇 TAMBAHAN API UNTUK UPDATE ROLE ANGGOTA 👇
+
 app.put('/api/admin/users/:id/role', async (req, res) => {
     try {
         const { role } = req.body;
-        // Cari user dan update field 'role'-nya
         await User.findByIdAndUpdate(req.params.id, { role: role });
         res.json({ success: true, message: 'Jabatan berhasil diupdate' });
     } catch (error) { 
         res.status(500).json({ success: false, message: error.message }); 
     }
 });
-// 👆 ---------------------------------------- 👆
 
 // ROUTE HANDLER TERAKHIR
 app.get('*', (req, res) => {
