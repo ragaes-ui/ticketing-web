@@ -147,8 +147,22 @@ const eventSchema = new mongoose.Schema({
     status: {
         type: String,
         default: 'active'
-    }
+    },
     // 👆 -------------------------------------------------------- 👆
+    // 👇 --- TAMBAHAN WAITING ROOM (ANTREAN 1 PINTU) --- 👇
+    waitingRoomEnabled: {
+        type: Boolean,
+        default: false
+    },
+    waitingRoomMaxActive: {
+        type: Number,
+        default: 50
+    },
+    waitingRoomSessionMinutes: {
+        type: Number,
+        default: 10
+    }
+    // 👆 ------------------------------------------------ 👆
     // ---------------------------
     
 }, { timestamps: true });
