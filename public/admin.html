@@ -532,6 +532,11 @@
                     <i class="bi bi-calendar2-range"></i> Rundown Event
                 </button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link text-nowrap" id="shortlink-tab" data-bs-toggle="pill" data-bs-target="#shortlink-pane" type="button" role="tab" onclick="loadAdminShortlinks()">
+                    <i class="bi bi-link-45deg"></i> URL Shortener
+                </button>
+            </li>
         </ul>
 
         <!-- ISI DARI SETIAP TAB -->
@@ -956,6 +961,56 @@
                     <div id="activeRundownsList" class="row g-3"></div>
                 </div>
             </div>
+
+            <!-- ===================== TAB 7: URL SHORTENER ===================== -->
+            <div class="tab-pane fade" id="shortlink-pane" role="tabpanel">
+                <div class="glass-card mb-0">
+                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                        <div>
+                            <h6 class="fw-bold m-0"><i class="bi bi-link-45deg me-2 text-primary"></i>URL Shortener</h6>
+                            <small class="text-white-50">Persingkat URL panjang menjadi rcellfest.my.id/s/nama-singkat.</small>
+                        </div>
+                        <button type="button" class="btn btn-outline-light btn-sm" onclick="loadAdminShortlinks()">
+                            <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                        </button>
+                    </div>
+
+                    <form id="formAdminShortlink" class="section-box mb-4">
+                        <div class="mb-3">
+                            <label class="small text-white-50 fw-semibold mb-1"><i class="bi bi-lightning-charge text-warning me-1"></i> Isi Otomatis dari Event (Opsional)</label>
+                            <select id="admSlSelectEvent" class="form-select" onchange="autoFillAdminShortlinkEvent(this)">
+                                <option value="">-- Pilih Event untuk Mengisi URL Otomatis --</option>
+                            </select>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="small text-white-50 fw-semibold mb-1">URL Asli (Tujuan)</label>
+                                <input type="url" id="admSlTarget" class="form-control" placeholder="https://rcellfest.my.id/detail?..." required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="small text-white-50 fw-semibold mb-1">Custom Slug (Opsional)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text small">/s/</span>
+                                    <input type="text" id="admSlSlug" class="form-control" placeholder="promo-agustus">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="small text-white-50 fw-semibold mb-1">Label / Catatan</label>
+                                <input type="text" id="admSlTitle" class="form-control" placeholder="Cth: IG Story">
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100 py-2" id="btnSaveAdmSl">
+                                    <i class="bi bi-magic me-1"></i> Buat Link Singkat
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <h6 class="fw-bold text-white-50 small text-uppercase mb-3" style="letter-spacing: 0.5px;">Semua Link Singkat</h6>
+                    <div id="adminShortlinkList" class="row g-3"></div>
+                </div>
+            </div>
         </div> <!-- END TAB CONTENT -->
     </div>
 
@@ -963,7 +1018,6 @@
     <div id="printGelangArea"></div>
 
     <!-- MODAL EDIT PRODUK -->
-<!-- MODAL EDIT PRODUK -->
     <div class="modal fade" id="editModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <div class="modal-content">
@@ -2118,6 +2172,117 @@
             await fetch(`/api/rundowns/${id}`, { method: 'DELETE' });
             loadRundownsAdmin();
         }
+
+        // ==========================================
+        // URL SHORTENER (ADMIN)
+        // ==========================================
+        function autoFillAdminShortlinkEvent(selectEl) {
+            const ev = eventsData.find(e => e._id === selectEl.value);
+            if (!ev) return;
+            const slug = (ev.name || 'event').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+            document.getElementById('admSlTarget').value = `https://rcellfest.my.id/detail?event=${slug}&id=${ev._id}`;
+            document.getElementById('admSlSlug').value = slug;
+            document.getElementById('admSlTitle').value = ev.name;
+        }
+
+        function copyAdminShortlink(url) {
+            navigator.clipboard.writeText(url);
+            Swal.fire({
+                toast: true, position: 'top-end', icon: 'success',
+                title: 'Link singkat disalin!', showConfirmButton: false, timer: 1800,
+                background: '#121215', color: '#fafafa'
+            });
+        }
+
+        async function loadAdminShortlinks() {
+            const selectEl = document.getElementById('admSlSelectEvent');
+            if (selectEl && eventsData.length > 0) {
+                let opts = '<option value="">-- Pilih Event untuk Mengisi URL Otomatis --</option>';
+                eventsData.forEach(ev => { opts += `<option value="${ev._id}">${ev.name}</option>`; });
+                selectEl.innerHTML = opts;
+            }
+
+            const listEl = document.getElementById('adminShortlinkList');
+            if (!listEl) return;
+            listEl.innerHTML = `<div class="col-12 text-white-50 small">Memuat link...</div>`;
+
+            try {
+                const res = await fetch('/api/shortlinks');
+                const result = await res.json();
+                if (!result.success || result.data.length === 0) {
+                    listEl.innerHTML = `<div class="col-12 text-white-50 small">Belum ada link singkat yang dibuat.</div>`;
+                    return;
+                }
+                listEl.innerHTML = result.data.map(item => {
+                    const shortUrl = `https://rcellfest.my.id/s/${item.slug}`;
+                    return `
+                    <div class="col-md-6">
+                        <div class="promo-ticket m-0 h-100 flex-column">
+                            <div class="w-100 d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <div class="text-truncate">
+                                    <a href="${shortUrl}" target="_blank" class="fw-bold text-primary text-decoration-none">${shortUrl}</a>
+                                    ${item.title ? `<small class="fw-semibold text-white d-block mt-1">${item.title}</small>` : ''}
+                                    <small class="text-white-50 d-block text-truncate" style="max-width: 280px;" title="${item.targetUrl}">&rarr; ${item.targetUrl}</small>
+                                </div>
+                                <button onclick="deleteAdminShortlink('${item._id}')" class="btn btn-sm btn-outline-danger flex-shrink-0" title="Hapus"><i class="bi bi-trash"></i></button>
+                            </div>
+                            <div class="w-100 pt-2 border-top d-flex justify-content-between align-items-center" style="border-color: #27272a !important;">
+                                <small class="text-white-50"><i class="bi bi-cursor me-1"></i>Klik: <b class="text-white">${item.clicks || 0}</b></small>
+                                <button type="button" onclick="copyAdminShortlink('${shortUrl}')" class="btn btn-sm btn-primary py-1 px-3">
+                                    <i class="bi bi-clipboard me-1"></i> Salin
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            } catch (e) {
+                listEl.innerHTML = `<div class="col-12 text-danger small">Gagal memuat data link singkat.</div>`;
+            }
+        }
+
+        document.getElementById('formAdminShortlink')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSaveAdmSl');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...`;
+            try {
+                const res = await fetch('/api/shortlinks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        targetUrl: document.getElementById('admSlTarget').value.trim(),
+                        slug: document.getElementById('admSlSlug').value.trim(),
+                        title: document.getElementById('admSlTitle').value.trim(),
+                        creatorId: 'admin-pusat'
+                    })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    e.target.reset();
+                    loadAdminShortlinks();
+                    Swal.fire({
+                        toast: true, position: 'top-end', icon: 'success',
+                        title: 'Link singkat berhasil dibuat!', showConfirmButton: false, timer: 2000,
+                        background: '#121215', color: '#fafafa'
+                    });
+                } else {
+                    Swal.fire('Gagal', data.message || 'Gagal membuat link singkat.', 'error');
+                }
+            } catch (err) {
+                Swal.fire('Error', 'Gagal terhubung ke server.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
+        });
+
+        async function deleteAdminShortlink(id) {
+            if (!confirm('Hapus link singkat ini?')) return;
+            await fetch(`/api/shortlinks/${id}`, { method: 'DELETE' });
+            loadAdminShortlinks();
+        }
+
         // --- INIT ---
         addTierRow('addTiers');
         loadLaporan(); 
