@@ -648,6 +648,7 @@
             <li class="nav-item-side" onclick="switchMenu('promo')"><i class="bi bi-ticket-perforated"></i> <span data-i18n="menu_promo">Kelola Promo</span></li>
             <li class="nav-item-side" onclick="switchMenu('scanner')"><i class="bi bi-qr-code-scan"></i> <span data-i18n="menu_scan">Scan Tiket</span></li>
             <li class="nav-item-side" onclick="switchMenu('rundown')"><i class="bi bi-calendar2-range"></i> <span data-i18n="menu_rundown">Kelola Rundown</span></li>
+            <li class="nav-item-side" onclick="switchMenu('shortlink')"><i class="bi bi-link-45deg"></i> <span data-i18n="menu_shortlink">Persingkat URL</span></li>
         </ul>
 
         <div class="sidebar-footer">
@@ -1136,6 +1137,58 @@
                 <div id="eoActiveRundownsList" class="row g-3"></div>
             </div>
         </div>
+
+        <!-- ==============================================
+             AREA 8: PERSINGKAT URL (URL SHORTENER)
+             ============================================== -->
+        <div class="content-area d-none" id="shortlinkArea">
+            <div class="card-custom">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                    <div>
+                        <h6 class="fw-bold m-0"><i class="bi bi-link-45deg text-primary me-2"></i>URL Shortener</h6>
+                        <small class="text-muted">Buat link pendek yang rapi (rcellfest.my.id/s/...) untuk bio Instagram, TikTok, atau WhatsApp.</small>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="loadCreatorShortlinks()">
+                        <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                    </button>
+                </div>
+
+                <form id="formCreatorShortlink" class="section-box mb-4">
+                    <div class="mb-3">
+                        <label class="form-label"><i class="bi bi-lightning-charge text-warning me-1"></i> Isi Otomatis dari Event Saya (Opsional)</label>
+                        <select id="eoSlSelectEvent" class="form-select" onchange="autoFillShortlinkEvent(this)">
+                            <option value="">-- Pilih Event untuk Mengisi URL Otomatis --</option>
+                        </select>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">URL Asli (Tujuan)</label>
+                            <input type="url" id="eoSlTarget" class="form-control" placeholder="https://rcellfest.my.id/detail?..." required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Custom Slug (Opsional)</label>
+                            <div class="input-group">
+                                <span class="input-group-text small">/s/</span>
+                                <input type="text" id="eoSlSlug" class="form-control" placeholder="konser26">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Label / Catatan</label>
+                            <input type="text" id="eoSlTitle" class="form-control" placeholder="Cth: Bio IG">
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary w-100 py-2" id="btnSaveEoSl">
+                                <i class="bi bi-magic me-1"></i> Buat Link Singkat
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <h6 class="fw-bold text-muted small text-uppercase mb-3" style="letter-spacing: 0.5px;">Daftar Link Singkat Anda</h6>
+                <div id="creatorShortlinkList" class="row g-3"></div>
+            </div>
+        </div>
     </div> <!-- PENUTUP .main-content -->
 
     <!-- AREA INVISIBLE UNTUK CETAK GELANG -->
@@ -1321,7 +1374,7 @@
         // ==========================================
         const translations = {
             id: {
-                menu_rundown: "Kelola Rundown",
+                menu_rundown: "Kelola Rundown", menu_shortlink: "Persingkat URL",
                 menu_dash: "Ringkasan Dasbor", menu_create: "Buat Event Baru", menu_events: "Event Saya", menu_promo: "Kelola Promo", menu_scan: "Scan Tiket", menu_buyers: "Pesanan & Tiket",
                 btn_settings: "Pengaturan", btn_logout: "Keluar", txt_verified: "Verified Organizer", dash_hello: "Halo,", dash_desc: "Selamat datang di pusat kendali penjualan event Anda.",
                 stat_rev: "TOTAL PENDAPATAN", stat_sold: "TIKET TERJUAL", stat_total: "TOTAL EVENT ANDA", chart_title: "Grafik Pendapatan (7 Hari)", recent_trx: "Transaksi Terakhir", txt_no_trx: "Belum ada transaksi",
@@ -1335,7 +1388,7 @@
                 th_date_buy: "Tgl. Pembelian", th_buyer: "Pembeli", th_event_ticket: "Event & Tiket", th_total: "Total Bayar", th_status_act: "Status / Aksi", txt_empty_buyer: "Tidak ada data transaksi.", lbl_total_trx: "Total Transaksi"
             },
             en: {
-                menu_rundown: "Manage Rundown",
+                menu_rundown: "Manage Rundown", menu_shortlink: "URL Shortener",
                 menu_dash: "Dashboard Overview", menu_create: "Create New Event", menu_events: "My Events", menu_promo: "Manage Promo", menu_scan: "Scan Tickets", menu_buyers: "Orders & Tickets",
                 btn_settings: "Settings", btn_logout: "Logout", txt_verified: "Verified Organizer", dash_hello: "Hello,", dash_desc: "Welcome to your event sales control center.",
                 stat_rev: "TOTAL REVENUE", stat_sold: "TICKETS SOLD", stat_total: "YOUR TOTAL EVENTS", chart_title: "Revenue Chart (7 Days)", recent_trx: "Recent Transactions", txt_no_trx: "No transactions yet",
@@ -1491,7 +1544,7 @@
             setTimeout(() => {
                 localStorage.setItem('lastCreatorMenu', menuName);
                 document.querySelectorAll('.nav-item-side').forEach(el => el.classList.remove('active'));
-                ['dashboardArea', 'createEventArea', 'myEventsArea', 'buyersArea', 'promoArea', 'scannerArea', 'rundownArea'].forEach(id => {
+                ['dashboardArea', 'createEventArea', 'myEventsArea', 'buyersArea', 'promoArea', 'scannerArea', 'rundownArea', 'shortlinkArea'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.classList.add('d-none');
                 });
@@ -1504,6 +1557,7 @@
                 else if (menuName === 'promo') { document.querySelectorAll('.nav-item-side')[4].classList.add('active'); document.getElementById('promoArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_promo; loadPromos(); } 
                 else if (menuName === 'scanner') { document.querySelectorAll('.nav-item-side')[5].classList.add('active'); document.getElementById('scannerArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_scan; setTimeout(() => document.getElementById('scanInputData').focus(), 400); }
                 else if (menuName === 'rundown') { document.querySelectorAll('.nav-item-side')[6].classList.add('active'); document.getElementById('rundownArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_rundown; loadCreatorRundowns(); }
+                else if (menuName === 'shortlink') { document.querySelectorAll('.nav-item-side')[7].classList.add('active'); document.getElementById('shortlinkArea').classList.remove('d-none'); document.getElementById('pageTitle').innerText = t.menu_shortlink; loadCreatorShortlinks(); }
                 
                 if (window.innerWidth <= 768) { toggleMobileSidebar(false); }
                 loader.classList.remove('show');
@@ -2725,6 +2779,119 @@
             if (!confirm('Hapus rundown event ini?')) return;
             await fetch(`/api/rundowns/${id}`, { method: 'DELETE' });
             loadCreatorRundowns();
+        }
+
+        // ==========================================
+        // URL SHORTENER KHUSUS EO
+        // ==========================================
+        function autoFillShortlinkEvent(selectEl) {
+            const ev = myEventsData.find(e => e._id === selectEl.value);
+            if (!ev) return;
+            const slug = (ev.name || 'event').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+            document.getElementById('eoSlTarget').value = `https://rcellfest.my.id/detail?event=${slug}&id=${ev._id}`;
+            document.getElementById('eoSlSlug').value = slug;
+            document.getElementById('eoSlTitle').value = ev.name;
+        }
+
+        function copyCreatorShortlink(url) {
+            navigator.clipboard.writeText(url);
+            Swal.fire({
+                toast: true, position: 'top-end', icon: 'success',
+                title: 'Link singkat disalin!', showConfirmButton: false, timer: 1800,
+                background: 'var(--bg-card)', color: 'var(--text-main)'
+            });
+        }
+
+        async function loadCreatorShortlinks() {
+            if (!organizerInfo || !organizerInfo.id) return;
+            if (myEventsData.length === 0) await loadMyEvents();
+
+            const selectEl = document.getElementById('eoSlSelectEvent');
+            if (selectEl) {
+                let opts = '<option value="">-- Pilih Event untuk Mengisi URL Otomatis --</option>';
+                myEventsData.forEach(ev => { opts += `<option value="${ev._id}">${ev.name}</option>`; });
+                selectEl.innerHTML = opts;
+            }
+
+            const listEl = document.getElementById('creatorShortlinkList');
+            if (!listEl) return;
+            listEl.innerHTML = `<div class="col-12 text-muted small">Memuat link...</div>`;
+
+            try {
+                const res = await fetch(`/api/shortlinks?creatorId=${organizerInfo.id}`);
+                const result = await res.json();
+                if (!result.success || result.data.length === 0) {
+                    listEl.innerHTML = `<div class="col-12 text-muted small">Belum ada link singkat yang dibuat.</div>`;
+                    return;
+                }
+                listEl.innerHTML = result.data.map(item => {
+                    const shortUrl = `https://rcellfest.my.id/s/${item.slug}`;
+                    return `
+                    <div class="col-md-6">
+                        <div class="promo-ticket m-0 h-100 flex-column">
+                            <div class="w-100 d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <div class="text-truncate">
+                                    <a href="${shortUrl}" target="_blank" class="fw-bold text-primary text-decoration-none">${shortUrl}</a>
+                                    ${item.title ? `<small class="fw-semibold d-block mt-1">${item.title}</small>` : ''}
+                                    <small class="text-muted d-block text-truncate" style="max-width: 280px;" title="${item.targetUrl}">&rarr; ${item.targetUrl}</small>
+                                </div>
+                                <button onclick="deleteCreatorShortlink('${item._id}')" class="btn btn-sm btn-outline-danger flex-shrink-0" title="Hapus"><i class="bi bi-trash"></i></button>
+                            </div>
+                            <div class="w-100 pt-2 border-top d-flex justify-content-between align-items-center" style="border-color: var(--border-color) !important;">
+                                <small class="text-muted"><i class="bi bi-cursor me-1"></i>Klik: <b style="color: var(--text-main);">${item.clicks || 0}</b></small>
+                                <button type="button" onclick="copyCreatorShortlink('${shortUrl}')" class="btn btn-sm btn-primary py-1 px-3">
+                                    <i class="bi bi-clipboard me-1"></i> Salin
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            } catch (e) {
+                listEl.innerHTML = `<div class="col-12 text-danger small">Gagal memuat data link singkat.</div>`;
+            }
+        }
+
+        document.getElementById('formCreatorShortlink')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSaveEoSl');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...`;
+            try {
+                const res = await fetch('/api/shortlinks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        targetUrl: document.getElementById('eoSlTarget').value.trim(),
+                        slug: document.getElementById('eoSlSlug').value.trim(),
+                        title: document.getElementById('eoSlTitle').value.trim(),
+                        creatorId: organizerInfo.id
+                    })
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    e.target.reset();
+                    loadCreatorShortlinks();
+                    Swal.fire({
+                        toast: true, position: 'top-end', icon: 'success',
+                        title: 'Link singkat berhasil dibuat!', showConfirmButton: false, timer: 2000,
+                        background: 'var(--bg-card)', color: 'var(--text-main)'
+                    });
+                } else {
+                    Swal.fire('Gagal', data.message || 'Gagal membuat link singkat.', 'error');
+                }
+            } catch (err) {
+                Swal.fire('Error', 'Gagal terhubung ke server.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
+        });
+
+        async function deleteCreatorShortlink(id) {
+            if (!confirm('Hapus link singkat ini?')) return;
+            await fetch(`/api/shortlinks/${id}`, { method: 'DELETE' });
+            loadCreatorShortlinks();
         }
     </script>
 </body>
