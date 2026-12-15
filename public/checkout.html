@@ -478,7 +478,38 @@
         .rc-toast-bar { position: absolute; left: 0; bottom: 0; height: 2.5px; width: 100%; transform-origin: left center; animation: rcToastProgress linear forwards; }
         .rc-side-toast:hover .rc-toast-bar { animation-play-state: paused; }
         @keyframes rcToastProgress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-
+        .checkout-timer-banner {
+            background: var(--primary-light);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.86rem;
+        }
+        .checkout-timer-banner .timer-pill {
+            font-family: ui-monospace, monospace;
+            font-weight: 800;
+            font-size: 0.98rem;
+            color: var(--primary);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 4px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+        .checkout-timer-banner.urgent {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+        .checkout-timer-banner.urgent .timer-pill {
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.35);
+        }
         @media (max-width: 576px) {
             .page-title { font-size: 1.3rem; }
             .glass-panel { padding: 18px; }
@@ -511,7 +542,14 @@
     <div class="container checkout-container pb-5 mt-4">
         <h1 class="page-title">Selesaikan Pembayaran</h1>
         <p class="page-subtitle">Pastikan data diri sesuai identitas untuk kelancaran penukaran e-ticket di lokasi.</p>
-        
+        <!-- BANNER BATAS WAKTU CHECKOUT -->
+        <div class="checkout-timer-banner" id="checkoutTimerBanner">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-stopwatch-fill text-primary fs-5" id="checkoutTimerIcon"></i>
+                <span>Selesaikan pengisian data & pembayaran sebelum waktu habis.</span>
+            </div>
+            <div class="timer-pill" id="checkoutTimerVal">10:00</div>
+        </div>
         <div class="row g-4">
             <!-- Kiri: Data Pemesan & Pembayaran -->
             <div class="col-lg-7">
@@ -663,7 +701,65 @@
         let totalQtySemuaTiket = 0;
         let kodePromoAktif = ""; 
         let diskonPromo = 0;
+        const CHECKOUT_LIMIT_MINUTES = 10; // Ubah angka ini jika mau 5 atau 15 menit
+        let checkoutTimerInterval = null;
 
+        function startCheckoutCountdown() {
+            const expKey = `rc_chk_exp_${checkoutData.eventId}`;
+            let expiresAt = parseInt(localStorage.getItem(expKey), 10);
+
+            if (!expiresAt || isNaN(expiresAt)) {
+                expiresAt = Date.now() + (CHECKOUT_LIMIT_MINUTES * 60 * 1000);
+                localStorage.setItem(expKey, String(expiresAt));
+            }
+
+            const banner = document.getElementById('checkoutTimerBanner');
+            const valEl = document.getElementById('checkoutTimerVal');
+            const iconEl = document.getElementById('checkoutTimerIcon');
+
+            const tick = () => {
+                const diff = expiresAt - Date.now();
+                if (diff <= 0) {
+                    clearInterval(checkoutTimerInterval);
+                    if (valEl) valEl.innerText = '00:00';
+                    localStorage.removeItem(expKey);
+                    localStorage.removeItem('checkoutData');
+                    if (window.snap && typeof window.snap.hide === 'function') {
+                        try { window.snap.hide(); } catch (e) {}
+                    }
+
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Waktu Checkout Habis',
+                        text: 'Batas waktu pemesanan telah berakhir. Silakan pilih tiket kembali.',
+                        confirmButtonText: 'Pilih Tiket Lagi',
+                        confirmButtonColor: '#1d4ed8',
+                        allowOutsideClick: false,
+                        background: 'var(--bg-card)',
+                        color: 'var(--text-main)'
+                    }).then(() => {
+                        window.location.replace(`/detail?id=${checkoutData.eventId}`);
+                    });
+                    return;
+                }
+
+                const m = Math.floor(diff / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                if (valEl) valEl.innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+                // Berubah merah jika sisa waktu di bawah 1 menit
+                if (diff <= 60000 && banner) {
+                    banner.classList.add('urgent');
+                    if (iconEl) {
+                        iconEl.classList.remove('text-primary');
+                        iconEl.classList.add('text-danger');
+                    }
+                }
+            };
+
+            tick();
+            checkoutTimerInterval = setInterval(tick, 1000);
+        }
         function showSideAlert(title, message, type = 'warning', duration = 3500) {
             let container = document.getElementById('rc-toast-container');
             if (!container) {
@@ -879,7 +975,7 @@
             }
 
             hitungTotal();
-
+            startCheckoutCountdown();
             const breadcrumbContainer = document.getElementById('breadcrumb-container');
             if (breadcrumbContainer && checkoutData) {
                 breadcrumbContainer.innerHTML = `
@@ -1064,6 +1160,8 @@
                         localStorage.removeItem('checkoutData'); 
                         localStorage.removeItem(`rc_queue_${checkoutData.eventId}`);
                         localStorage.removeItem(`rc_queue_${checkoutData.eventId}_exp`);
+                        clearInterval(checkoutTimerInterval);
+                        localStorage.removeItem(`rc_chk_exp_${checkoutData.eventId}`);
                         showSideAlert('Pembayaran Berhasil', 'Tiket berhasil diterbitkan! Mengalihkan ke dashboard...', 'success', 2000);
                         setTimeout(() => { window.location.href = '/dashboard'; }, 1800);
                     } else { 
@@ -1135,6 +1233,9 @@
                                     localStorage.removeItem('checkoutData');
                                     localStorage.removeItem(`rc_queue_${checkoutData.eventId}`);
                                     localStorage.removeItem(`rc_queue_${checkoutData.eventId}_exp`);
+                                    // 👇 TEMPEL DI SINI 👇
+                                    clearInterval(checkoutTimerInterval);
+                                    localStorage.removeItem(`rc_chk_exp_${checkoutData.eventId}`);
                                     showSideAlert('Pembayaran Sukses', 'Tiket berhasil terbit! Mengalihkan ke dashboard...', 'success', 2000);
                                     setTimeout(() => { window.location.href = '/dashboard'; }, 1800);
                                 } else {
