@@ -160,7 +160,7 @@ const eventSchema = new mongoose.Schema({
     },
     waitingRoomSessionMinutes: {
         type: Number,
-        default: 10
+        default: 5
     }
     // 👆 ------------------------------------------------ 👆
     // ---------------------------
