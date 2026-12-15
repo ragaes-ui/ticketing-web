@@ -524,7 +524,7 @@
     <!-- NAVBAR -->
     <nav class="navbar fixed-top">
         <div class="container checkout-container">
-            <a class="navbar-brand text-decoration-none" href="javascript:history.back()">
+<a class="navbar-brand text-decoration-none" id="btnBackDetail" href="/">
                 <i class="bi bi-arrow-left"></i>
                 <span>Kembali</span>
             </a>
@@ -727,7 +727,6 @@
                     if (window.snap && typeof window.snap.hide === 'function') {
                         try { window.snap.hide(); } catch (e) {}
                     }
-
                     Swal.fire({
                         icon: 'warning',
                         title: 'Waktu Checkout Habis',
@@ -915,6 +914,9 @@
                 window.location.replace('/');
                 return;
             }
+            // 👇 PINDAHKAN KE SINI 👇
+            const btnBack = document.getElementById('btnBackDetail');
+            if (btnBack && checkoutData.eventId) btnBack.href = `/detail?id=${checkoutData.eventId}`;
             // 👇 TEMPEL DI SINI (CEK ANTREAN & TAMPILKAN BAR WAKTU BELANJA) 👇
             if (typeof window.checkWaitingRoomAccess === 'function') {
                 const bolehMasuk = await window.checkWaitingRoomAccess(checkoutData.eventId);
