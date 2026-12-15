@@ -28,7 +28,7 @@ window.checkWaitingRoomAccess = async function(eventId) {
         localStorage.setItem(`${storageKey}_exp`, data.expiresAt || '');
 
         if (data.expiresAt) {
-            renderQueueSessionBar(eventId, new Date(data.expiresAt).getTime());
+            renderQueueSessionBar(eventId, data.queueToken, new Date(data.expiresAt).getTime());
         }
         return true;
     } catch (err) {
@@ -36,7 +36,7 @@ window.checkWaitingRoomAccess = async function(eventId) {
     }
 };
 
-function renderQueueSessionBar(eventId, expiresAtMs) {
+function renderQueueSessionBar(eventId, queueToken, expiresAtMs) {
     if (document.getElementById('rcQueueTimerBar')) return;
 
     const bar = document.createElement('div');
@@ -56,11 +56,21 @@ function renderQueueSessionBar(eventId, expiresAtMs) {
     `;
     document.body.appendChild(bar);
 
+    // Heartbeat: lapor aktif ke server tiap 10 detik selama halaman masih dibuka
+    const heartbeat = setInterval(() => {
+        fetch('/api/queue/join', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ eventId, queueToken })
+        }).catch(() => {});
+    }, 10000);
+
     const timer = setInterval(() => {
         const diff = expiresAtMs - Date.now();
         const valEl = document.getElementById('rcQueueTimerVal');
         if (diff <= 0) {
             clearInterval(timer);
+            clearInterval(heartbeat);
             localStorage.removeItem(`rc_queue_${eventId}`);
             localStorage.removeItem(`rc_queue_${eventId}_exp`);
             window.location.replace(`/waiting-room?id=${eventId}`);
