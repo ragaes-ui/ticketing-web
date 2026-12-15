@@ -22,6 +22,7 @@
         }
     </script>
     <script src="/maintenance-guard.js"></script>
+    <script src="/waiting-room-guard.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -798,7 +799,7 @@
             return true;
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
 
@@ -818,7 +819,12 @@
                 window.location.replace('/');
                 return;
             }
-
+            // 👇 TEMPEL DI SINI (CEK ANTREAN & TAMPILKAN BAR WAKTU BELANJA) 👇
+            if (typeof window.checkWaitingRoomAccess === 'function') {
+                const bolehMasuk = await window.checkWaitingRoomAccess(checkoutData.eventId);
+                if (!bolehMasuk) return;
+            }
+            // 👆 ------------------------------------------------------------ 👆
             document.getElementById('chkName').value = userData.fullName || userData.username || '';
             document.getElementById('chkEmail').value = userData.email || '';
             document.getElementById('chkPhone').value = userData.phone || '';
@@ -1009,7 +1015,7 @@
                 birthDate: birthDate,
                 gender: gender
             };
-
+            const queueToken = localStorage.getItem(`rc_queue_${checkoutData.eventId}`) || '';
             if (selectedPayment === 'saldo') {
                 if (userData.saldo < totalTagihanAkhir) {
                     return showSideAlert('Saldo Kurang', 'Saldo RCPAY kamu tidak mencukupi untuk transaksi ini.', 'error');
@@ -1044,7 +1050,8 @@
                             buyerData: buyerPayload,
                             recaptchaToken: recaptchaToken, 
                             pajak: window.pajakAktif || 0,
-                            accessCode: checkoutData.accessCode || checkoutData.tierAccessCode
+                            accessCode: checkoutData.accessCode || checkoutData.tierAccessCode,
+                            queueToken: queueToken
                         })
                     });
                     
@@ -1055,6 +1062,8 @@
                         userData.saldo = data.sisaSaldo; 
                         localStorage.setItem('userData', JSON.stringify(userData)); 
                         localStorage.removeItem('checkoutData'); 
+                        localStorage.removeItem(`rc_queue_${checkoutData.eventId}`);
+                        localStorage.removeItem(`rc_queue_${checkoutData.eventId}_exp`);
                         showSideAlert('Pembayaran Berhasil', 'Tiket berhasil diterbitkan! Mengalihkan ke dashboard...', 'success', 2000);
                         setTimeout(() => { window.location.href = '/dashboard'; }, 1800);
                     } else { 
@@ -1085,7 +1094,8 @@
                             customerPhone: phone, 
                             userId: userData.id,
                             recaptchaToken: recaptchaToken,
-                            accessCode: checkoutData.accessCode || checkoutData.tierAccessCode
+                            accessCode: checkoutData.accessCode || checkoutData.tierAccessCode,
+                            queueToken: queueToken
                         }) 
                     });
                     
@@ -1113,7 +1123,8 @@
                                         diskon: diskonPromo,
                                         subTotal: subTotalTagihanAwal,
                                         pajak: window.pajakAktif || 0,
-                                        accessCode: checkoutData.accessCode || checkoutData.tierAccessCode
+                                        accessCode: checkoutData.accessCode || checkoutData.tierAccessCode,
+                                        queueToken: queueToken
                                     }) 
                                 });
                                 
@@ -1121,7 +1132,9 @@
                                 Swal.close();
                                 
                                 if(saveData.success) { 
-                                    localStorage.removeItem('checkoutData'); 
+                                    localStorage.removeItem('checkoutData');
+                                    localStorage.removeItem(`rc_queue_${checkoutData.eventId}`);
+                                    localStorage.removeItem(`rc_queue_${checkoutData.eventId}_exp`);
                                     showSideAlert('Pembayaran Sukses', 'Tiket berhasil terbit! Mengalihkan ke dashboard...', 'success', 2000);
                                     setTimeout(() => { window.location.href = '/dashboard'; }, 1800);
                                 } else {
