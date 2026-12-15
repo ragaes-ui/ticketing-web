@@ -867,6 +867,24 @@
                     </div>
                     
                     <div class="mb-3"><label class="form-label" data-i18n="lbl_open_date">Waktu Buka Tiket</label><input type="datetime-local" id="salesOpenDate" class="form-control"></div>
+                    <!-- 👇 TEMPEL DI SINI (WAITING ROOM) 👇 -->
+                    <div class="section-box mb-3">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="waitingRoomEnabled">
+                            <label class="form-check-label small fw-bold" for="waitingRoomEnabled">Aktifkan Waiting Room (Antrean 1 Pintu)</label>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="small text-muted mb-1">Maks. Orang Bersamaan</label>
+                                <input type="number" id="waitingRoomMaxActive" class="form-control form-control-sm" value="50" min="1">
+                            </div>
+                            <div class="col-6">
+                                <label class="small text-muted mb-1">Waktu Belanja (Menit)</label>
+                                <input type="number" id="waitingRoomSessionMinutes" class="form-control form-control-sm" value="10" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 👆 ---------------------------- 👆 -->
                     <div class="mb-3"><label class="form-label" data-i18n="lbl_desc">Deskripsi Event</label><textarea id="description" class="form-control" rows="3"></textarea></div>
                     
                     <div class="mb-3" id="streamingAccountBox" style="display: none;">
@@ -1335,6 +1353,24 @@
                         <div class="col-6"><label class="form-label" data-i18n="lbl_end_time">Jam Selesai</label><input type="time" id="editEndTime" class="form-control"></div>
                     </div>
                     <div class="mb-3"><label class="form-label" data-i18n="lbl_open_date">Waktu Buka Tiket</label><input type="datetime-local" id="editSalesOpenDate" class="form-control"></div>
+                    <!-- 👇 TEMPEL DI SINI (EDIT WAITING ROOM) 👇 -->
+                    <div class="section-box mb-3">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="editWaitingRoomEnabled">
+                            <label class="form-check-label small fw-bold" for="editWaitingRoomEnabled">Aktifkan Waiting Room (Antrean 1 Pintu)</label>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="small text-muted mb-1">Maks. Orang Bersamaan</label>
+                                <input type="number" id="editWaitingRoomMaxActive" class="form-control form-control-sm" value="50" min="1">
+                            </div>
+                            <div class="col-6">
+                                <label class="small text-muted mb-1">Waktu Belanja (Menit)</label>
+                                <input type="number" id="editWaitingRoomSessionMinutes" class="form-control form-control-sm" value="10" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 👆 --------------------------------- 👆 -->
                     <div class="mb-3"><label class="form-label" data-i18n="lbl_desc">Deskripsi</label><textarea id="editDescription" class="form-control" rows="2"></textarea></div>
                     <div class="mb-3"><label class="form-label text-danger" data-i18n="lbl_secret">Data Rahasia</label><textarea id="editSecretData" class="form-control border-danger" rows="2"></textarea></div>
                     
@@ -2226,7 +2262,11 @@
                     image: bannerUrl, secretData: document.getElementById('secretData') ? document.getElementById('secretData').value : '', 
                     price: tiers[0]?.price || 0, capacity: tiers.reduce((a,b)=>a+b.totalSeats,0), availableSeats: tiers.reduce((a,b)=>a+b.totalSeats,0), 
                     tickets: tiers, lineupImages: lineupUrls, 
-                    taxRate: document.getElementById('taxRate') ? (parseInt(document.getElementById('taxRate').value) || 0) : 0 
+                    taxRate: document.getElementById('taxRate') ? (parseInt(document.getElementById('taxRate').value) || 0) : 0,
+                    // 👇 TAMBAHKAN 3 BARIS INI 👇
+                    waitingRoomEnabled: document.getElementById('waitingRoomEnabled').checked,
+                    waitingRoomMaxActive: parseInt(document.getElementById('waitingRoomMaxActive').value) || 50,
+                    waitingRoomSessionMinutes: parseInt(document.getElementById('waitingRoomSessionMinutes').value) || 10
                 }; 
 
                 const res = await fetch('/api/events', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) }); 
@@ -2334,6 +2374,10 @@
                 if(ev.lineupImages) ev.lineupImages.forEach(url => addLineupRow('editLineups', url)); 
                 document.getElementById('editTiers').innerHTML = ''; 
                 if(ev.tickets) { ev.tickets.forEach(t => { let openDateFormatted = ''; if(t.salesOpenDate) { const d = new Date(t.salesOpenDate); openDateFormatted = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; } addTierRow('editTiers', t.tierName, t.price, t.availableSeats, t.minQty || 1, openDateFormatted, t.isLocked, t.accessCode); }); } 
+                // 👇 TAMBAHKAN 3 BARIS INI 👇
+                document.getElementById('editWaitingRoomEnabled').checked = Boolean(ev.waitingRoomEnabled);
+                document.getElementById('editWaitingRoomMaxActive').value = ev.waitingRoomMaxActive || 50;
+                document.getElementById('editWaitingRoomSessionMinutes').value = ev.waitingRoomSessionMinutes || 10;
                 editModal.show(); 
             } 
         }
@@ -2495,7 +2539,10 @@
                     website: document.getElementById('editWebsite').value.trim(),
                     price: tiers[0]?.price || 0, availableSeats: tiers.reduce((a,b)=>a+b.totalSeats,0), tickets: tiers, 
                     lineupImages: finalLineupUrls, taxRate: document.getElementById('editTaxRate') ? (parseInt(document.getElementById('editTaxRate').value) || 0) : 0, 
-                    creatorId: organizerInfo.id, organizer: organizerInfo.organizerName 
+                    creatorId: organizerInfo.id, organizer: organizerInfo.organizerName,
+                    waitingRoomEnabled: document.getElementById('editWaitingRoomEnabled').checked,
+                    waitingRoomMaxActive: parseInt(document.getElementById('editWaitingRoomMaxActive').value) || 50,
+                    waitingRoomSessionMinutes: parseInt(document.getElementById('editWaitingRoomSessionMinutes').value) || 10
                 }; 
 
                 await fetch(`/api/events/${id}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) }); 
