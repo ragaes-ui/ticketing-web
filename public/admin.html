@@ -706,6 +706,24 @@
                                     <input type="datetime-local" id="salesOpenDate" class="form-control">
                                     <small class="text-white-50" style="font-size: 0.72rem;">*Kosongkan jika tiket ingin langsung dijual sekarang.</small>
                                 </div>
+                                <!-- 👇 TEMPEL DI SINI (WAITING ROOM) 👇 -->
+                                <div class="section-box mb-3">
+                                    <div class="form-check form-switch mb-2">
+                                        <input class="form-check-input" type="checkbox" id="waitingRoomEnabled">
+                                        <label class="form-check-label small fw-bold" for="waitingRoomEnabled">Aktifkan Waiting Room (Antrean 1 Pintu)</label>
+                                    </div>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="small text-white-50 mb-1">Maks. Orang Bersamaan</label>
+                                            <input type="number" id="waitingRoomMaxActive" class="form-control form-control-sm" value="50" min="1">
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="small text-white-50 mb-1">Waktu Belanja (Menit)</label>
+                                            <input type="number" id="waitingRoomSessionMinutes" class="form-control form-control-sm" value="10" min="1">
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 👆 ---------------------------- 👆 -->
                                 <div class="mb-3">
                                     <textarea id="description" class="form-control" rows="2" placeholder="Deskripsi"></textarea>
                                 </div>
@@ -1100,6 +1118,24 @@
                     </div>
                     <label class="small text-white-50 fw-semibold mb-1">Waktu Buka Tiket (Opsional)</label>
                     <div class="mb-3"><input type="datetime-local" id="editSalesOpenDate" class="form-control"></div>
+                    <!-- 👇 TEMPEL DI SINI (EDIT WAITING ROOM) 👇 -->
+                    <div class="section-box mb-3">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="editWaitingRoomEnabled">
+                            <label class="form-check-label small fw-bold" for="editWaitingRoomEnabled">Aktifkan Waiting Room (Antrean 1 Pintu)</label>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label class="small text-white-50 mb-1">Maks. Orang Bersamaan</label>
+                                <input type="number" id="editWaitingRoomMaxActive" class="form-control form-control-sm" value="50" min="1">
+                            </div>
+                            <div class="col-6">
+                                <label class="small text-white-50 mb-1">Waktu Belanja (Menit)</label>
+                                <input type="number" id="editWaitingRoomSessionMinutes" class="form-control form-control-sm" value="10" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 👆 --------------------------------- 👆 -->
                     <label class="small text-white-50 fw-semibold mb-1" data-i18n="lbl_desc">Deskripsi</label>
                     <div class="mb-3"><textarea id="editDescription" class="form-control" rows="2"></textarea></div>
 
@@ -1463,7 +1499,11 @@
                 secretData: secretEl ? secretEl.value : '', price: tiers[0]?.price || 0, 
                 capacity: tiers.reduce((a,b)=>a+b.totalSeats,0), availableSeats: tiers.reduce((a,b)=>a+b.totalSeats,0), tickets: tiers,
                 lineupImages: lineupImagesAdd,
-                taxRate: taxRateValue 
+                taxRate: taxRateValue,
+                // 👇 TAMBAHKAN 3 BARIS INI 👇
+                waitingRoomEnabled: document.getElementById('waitingRoomEnabled').checked,
+                waitingRoomMaxActive: parseInt(document.getElementById('waitingRoomMaxActive').value) || 50,
+                waitingRoomSessionMinutes: parseInt(document.getElementById('waitingRoomSessionMinutes').value) || 10
             };
             try {
                 await fetch('/api/events', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
@@ -1525,6 +1565,10 @@
                 } else { document.getElementById('editSalesOpenDate').value = ''; }
                 document.getElementById('editLineups').innerHTML = ''; 
                 if(ev.lineupImages) ev.lineupImages.forEach(url => addLineupRow('editLineups', url));
+                // 👇 TAMBAHKAN 3 BARIS INI 👇
+                document.getElementById('editWaitingRoomEnabled').checked = Boolean(ev.waitingRoomEnabled);
+                document.getElementById('editWaitingRoomMaxActive').value = ev.waitingRoomMaxActive || 50;
+                document.getElementById('editWaitingRoomSessionMinutes').value = ev.waitingRoomSessionMinutes || 10;
                 eModal.show();
             }
         }
