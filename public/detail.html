@@ -1293,6 +1293,7 @@
             };
 
             localStorage.setItem('checkoutData', JSON.stringify(checkoutData));
+            localStorage.removeItem(`rc_chk_exp_${currentEvent._id}`); // 👈 Tambahkan baris ini
             window.location.href = `/checkout?id=${currentEvent._id}`;
         }
 
