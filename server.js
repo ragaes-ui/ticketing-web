@@ -119,11 +119,19 @@ async function syncEventQueue(event) {
     const now = new Date();
     const eventId = event._id.toString();
 
-    // 1. Keluarkan sesi belanja yang waktunya sudah habis
-    await QueueEntry.deleteMany({ eventId, status: 'active', expiresAt: { $lte: now } });
+    // 1. Keluarkan sesi 'active' yang waktunya habis ATAU sudah tutup tab > 30 detik
+    const activeGhostLimit = new Date(now.getTime() - 30000);
+    await QueueEntry.deleteMany({
+        eventId,
+        status: 'active',
+        $or: [
+            { expiresAt: { $lte: now } },
+            { lastPingAt: { $lte: activeGhostLimit } }
+        ]
+    });
 
-    // 2. Keluarkan pengunjung yang menutup tab lebih dari 60 detik
-    const ghostLimit = new Date(now.getTime() - 60000);
+    // 2. Keluarkan pengunjung 'waiting' yang menutup tab lebih dari 45 detik
+    const ghostLimit = new Date(now.getTime() - 45000);
     await QueueEntry.deleteMany({ eventId, status: 'waiting', lastPingAt: { $lte: ghostLimit } });
 
     // 3. Jika belum masuk jam buka tiket (Pre-Queue), tahan dulu semua antrean
