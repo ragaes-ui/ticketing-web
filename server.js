@@ -5,8 +5,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const bcrypt = require('bcryptjs');
 const midtransClient = require('midtrans-client');
-const nodemailer = require('nodemailer'); // Pastikan ini ada
-// 👇 1. TAMBAHKAN 2 BARIS INI 👇
+const nodemailer = require('nodemailer');
 const { createClient } = require('@supabase/supabase-js');
 const multer = require('multer');
 
@@ -77,16 +76,16 @@ const rundownSchema = new mongoose.Schema({
     slug: { type: String, required: true, unique: true, lowercase: true },
     eventName: { type: String, required: true },
     eventDate: { type: String, default: '' },
-    startDate: { type: String, default: '' }, // 👈 Tanggal Mulai (YYYY-MM-DD)
-    endDate: { type: String, default: '' },   // 👈 Tanggal Selesai (YYYY-MM-DD)
+    startDate: { type: String, default: '' },
+    endDate: { type: String, default: '' },
     creatorId: { type: String, default: 'admin-pusat' },
     schedules: [{
-        date: String,       // 👈 Tanggal tampil sesi ini (YYYY-MM-DD)
-        time: String,       // 👈 Otomatis berformat "18:30 - 19:30 WIB"
+        date: String,
+        time: String,
         title: String,
         stage: String,
         description: String,
-        image: { type: String, default: '' } // 👈 Tambahan foto kecil artis
+        image: { type: String, default: '' }
     }],
     updatedAt: { type: Date, default: Date.now }
 });
@@ -103,42 +102,84 @@ const shortLinkSchema = new mongoose.Schema({
 });
 const ShortLink = mongoose.models.ShortLink || mongoose.model('ShortLink', shortLinkSchema);
 
+// --- MODEL: WAITING ROOM / ANTREAN VIRTUAL ---
+const queueSchema = new mongoose.Schema({
+    eventId: { type: String, required: true, index: true },
+    queueToken: { type: String, required: true, unique: true },
+    status: { type: String, enum: ['waiting', 'active'], default: 'waiting' },
+    joinedAt: { type: Date, default: Date.now },
+    activatedAt: { type: Date, default: null },
+    expiresAt: { type: Date, default: null },
+    lastPingAt: { type: Date, default: Date.now }
+});
+queueSchema.index({ joinedAt: 1 }, { expireAfterSeconds: 86400 }); // Auto-hapus setelah 24 jam
+const QueueEntry = mongoose.models.QueueEntry || mongoose.model('QueueEntry', queueSchema);
+
+async function syncEventQueue(event) {
+    const now = new Date();
+    const eventId = event._id.toString();
+
+    // 1. Keluarkan sesi belanja yang waktunya sudah habis
+    await QueueEntry.deleteMany({ eventId, status: 'active', expiresAt: { $lte: now } });
+
+    // 2. Keluarkan pengunjung yang menutup tab lebih dari 60 detik
+    const ghostLimit = new Date(now.getTime() - 60000);
+    await QueueEntry.deleteMany({ eventId, status: 'waiting', lastPingAt: { $lte: ghostLimit } });
+
+    // 3. Jika belum masuk jam buka tiket (Pre-Queue), tahan dulu semua antrean
+    if (event.salesOpenDate && now < new Date(event.salesOpenDate)) return;
+
+    // 4. Promosikan antrean terdepan sesuai slot kosong
+    const maxActive = event.waitingRoomMaxActive || 50;
+    const sessionMins = event.waitingRoomSessionMinutes || 10;
+    const activeCount = await QueueEntry.countDocuments({ eventId, status: 'active' });
+    const openSlots = maxActive - activeCount;
+
+    if (openSlots > 0) {
+        const nextUsers = await QueueEntry.find({ eventId, status: 'waiting' })
+            .sort({ joinedAt: 1 })
+            .limit(openSlots);
+
+        const expiry = new Date(now.getTime() + sessionMins * 60 * 1000);
+        for (const u of nextUsers) {
+            u.status = 'active';
+            u.activatedAt = now;
+            u.expiresAt = expiry;
+            u.lastPingAt = now;
+            await u.save();
+        }
+    }
+}
+
 const app = express();
 app.set('trust proxy', true);
 app.use(cors());
 app.use(express.json({ limit: '20mb' }));
 app.use(express.urlencoded({ limit: '20mb', extended: true }));
 
-// 👇 2. TAMBAHKAN SETUP SUPABASE & MULTER DI SINI 👇
+// Setup Supabase & Multer
 const supabaseUrl = process.env.SUPABASE_URL || ''; 
 const supabaseKey = process.env.SUPABASE_KEY || '';
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-// Multer dengan memoryStorage agar kompatibel dengan Serverless Vercel
 const upload = multer({ storage: multer.memoryStorage() });
-// 👆 -------------------------------------------- 👆
 
 // ==========================================
-// POLISI LALU LINTAS SUBDOMAIN (RCM)
+// POLISI LALU LINTAS SUBDOMAIN (RCM & RUNDOWN)
 // ==========================================
 app.use((req, res, next) => {
     const host = req.get('host'); 
     
     if (host && host.includes('rcm.rcellfest.my.id')) {
-        
         if (req.path === '/') {
-            // Arahkan dengan benar ke dalam folder public
             return res.sendFile(path.join(process.cwd(), 'public', 'creator-auth.html')); 
         }
-        
         if (req.path === '/dashboard') {
-            // Arahkan dengan benar ke dalam folder public
             return res.sendFile(path.join(process.cwd(), 'public', 'creator-dashboard.html'));
         }
     }
-    // 👇 2. SUBDOMAIN RUNDOWN (rundown.rcellfest.my.id/namaevent) 👇
+
     if (host && host.includes('rundown.rcellfest.my.id')) {
-        // Biarkan lewat jika sedang memanggil API atau file gambar/css
         if (!req.path.startsWith('/api') && !req.path.includes('.')) {
             return res.sendFile(path.join(process.cwd(), 'public', 'rundown.html'));
         }
@@ -168,7 +209,7 @@ async function connectDB() {
             socketTimeoutMS: 45000,
             maxPoolSize: 10,
             minPoolSize: 1,
-            family: 4 // 👈 Paksa jalur IPv4 agar DNS Vercel ke Atlas langsung tembus
+            family: 4
         };
         const MONGO_URI = "mongodb+srv://konser_db:raga151204@cluster0.rutgg.mongodb.net/konser_db?retryWrites=true&w=majority";
         
@@ -193,7 +234,6 @@ async function connectDB() {
 const session = require('express-session');
 const Keycloak = require('keycloak-connect');
 
-// Gunakan MemoryStore bawaan Express (Anti-Timeout & Tidak Membebani MongoDB)
 const memoryStore = new session.MemoryStore();
 
 app.use(session({
@@ -240,7 +280,7 @@ app.get('/logout', (req, res) => {
     }
 });
 
-// 👇 FOLDER PUBLIC (Di bawah pelindung admin)
+// Folder public (di bawah pelindung admin)
 app.use(express.static(path.join(process.cwd(), 'public'), {
     extensions: ['html']
 }));
@@ -273,10 +313,8 @@ const transporter = nodemailer.createTransport({
 });
 
 const sendTicketEmail = async (customerEmail, ticketData) => {
-    // 👇 AMBIL GAMBAR POSTER EVENT 👇
     const eventImage = ticketData.eventImage || 'https://i.ibb.co/W4LQdgGQ/IMG-1283.png';
 
-    // 👇 1. LOGIKA TANGGAL MASA BERLAKU 👇
     let eventDateStr = ticketData.eventDate || "Tanggal TBA";
     if (ticketData.eventDateRaw) {
         const dStart = new Date(ticketData.eventDateRaw);
@@ -305,7 +343,6 @@ const sendTicketEmail = async (customerEmail, ticketData) => {
         }
     }
 
-    // 👇 FORMAT TANGGAL LAHIR PEMEGANG TIKET 👇
     let birthDateFormatted = "-";
     if (ticketData.birthDate) {
         const dBirth = new Date(ticketData.birthDate);
@@ -314,7 +351,6 @@ const sendTicketEmail = async (customerEmail, ticketData) => {
             : ticketData.birthDate;
     }
 
-    // 🔥 Looping pembuatan banyak QR Code (Mendukung array ticketCodes maupun 1 ticketCode saat upgrade) 🔥
     const codesList = ticketData.ticketCodes && ticketData.ticketCodes.length > 0
         ? ticketData.ticketCodes
         : (ticketData.ticketCode ? [ticketData.ticketCode] : []);
@@ -368,7 +404,6 @@ const sendTicketEmail = async (customerEmail, ticketData) => {
                     <h2 style="margin: 0; letter-spacing: 2px;">RCELLFEST E-TICKET</h2>
                 </div>
 
-                <!-- 🖼️ BANNER GAMBAR EVENT -->
                 <div style="width: 100%; background-color: #0f172a;">
                     <img src="${eventImage}" alt="${ticketData.eventName}" style="width: 100%; max-height: 240px; object-fit: cover; display: block; border: 0;">
                 </div>
@@ -470,9 +505,6 @@ const cekApiKeyPublic = (req, res, next) => {
     next();
 };
 
-// ==========================================
-// 🌐 PUBLIC API: AMBIL DETAIL 1 EVENT UNTUK WEBSITE LAIN
-// ==========================================
 app.get('/api/v1/public/events/:id', cekApiKeyPublic, async (req, res) => {
     try {
         const eventId = req.params.id;
@@ -563,7 +595,7 @@ app.get('/api/image-base64', async (req, res) => {
     }
 });
 
-// --- API BACA SEMUA EVENT (Dilindungi Satpam) ---
+// --- API BACA SEMUA EVENT ---
 app.get('/api/events', proteksiApiInternal, async (req, res) => {
     try { 
         const events = await Event.find(); 
@@ -589,7 +621,7 @@ app.get('/api/events', proteksiApiInternal, async (req, res) => {
     catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// --- API BACA 1 EVENT DETAIL (Dilindungi Satpam) ---
+// --- API BACA 1 EVENT DETAIL ---
 app.get('/api/events/:id', proteksiApiInternal, async (req, res) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -652,7 +684,10 @@ app.post('/api/events', async (req, res) => {
             lineupImages: lineupImages || [],
             taxRate: taxRate || 0,
             creatorId: creatorId || "admin-pusat",
-            image: image || ""
+            image: image || "",
+            waitingRoomEnabled: Boolean(req.body.waitingRoomEnabled),
+            waitingRoomMaxActive: parseInt(req.body.waitingRoomMaxActive) || 50,
+            waitingRoomSessionMinutes: parseInt(req.body.waitingRoomSessionMinutes) || 10
         });
         
         await newEvent.save();
@@ -661,7 +696,7 @@ app.post('/api/events', async (req, res) => {
 });
 
 // ==========================================
-// 📸 API UPLOAD GAMBAR KE SUPABASE (VERSI BASE64 ANTI-VERCEL BUG)
+// 📸 API UPLOAD GAMBAR KE SUPABASE
 // ==========================================
 app.post('/api/upload-image', async (req, res) => {
     try {
@@ -1408,6 +1443,23 @@ app.post('/api/buy-ticket', async (req, res) => {
         const event = await Event.findById(eventId);
         if (!event) return res.status(404).json({ success: false, message: "Event tidak ditemukan" });
 
+        // Proteksi Waiting Room (Anti-Bypass)
+        if (event.waitingRoomEnabled) {
+            const qToken = req.body.queueToken;
+            const activeQ = qToken ? await QueueEntry.findOne({
+                eventId: event._id.toString(),
+                queueToken: qToken,
+                status: 'active',
+                expiresAt: { $gt: new Date() }
+            }) : null;
+            if (!activeQ) {
+                return res.status(403).json({
+                    success: false,
+                    message: 'Sesi antrean tidak valid atau waktu belanja sudah habis. Silakan masuk antrean kembali.'
+                });
+            }
+        }
+
         let subTotal = 0;
         let totalQuantity = 0;
 
@@ -1517,6 +1569,12 @@ app.post('/api/buy-ticket', async (req, res) => {
             totalPaid: finalPrice
         });
 
+        // Bebaskan slot Waiting Room agar antrean berikutnya langsung masuk
+        if (req.body.queueToken) {
+            await QueueEntry.deleteOne({ eventId: event._id.toString(), queueToken: req.body.queueToken });
+            await syncEventQueue(event);
+        }
+
         res.json({ success: true, message: "Pembelian berhasil!", ticketCode: kumpulanKodeTiket[0], sisaSaldo: user.saldo });
     } catch (error) { res.status(500).json({ success: false, message: error.message }); }
 });
@@ -1552,6 +1610,23 @@ app.post('/api/payment-token', async (req, res) => {
         
         const event = await Event.findById(eventId);
         if (!event) return res.status(404).json({ message: 'Event tidak ditemukan' });
+
+        // Proteksi Waiting Room (Anti-Bypass)
+        if (event.waitingRoomEnabled) {
+            const qToken = req.body.queueToken;
+            const activeQ = qToken ? await QueueEntry.findOne({
+                eventId: event._id.toString(),
+                queueToken: qToken,
+                status: 'active',
+                expiresAt: { $gt: new Date() }
+            }) : null;
+            if (!activeQ) {
+                return res.status(403).json({
+                    success: false,
+                    message: 'Sesi antrean tidak valid atau waktu belanja sudah habis. Silakan masuk antrean kembali.'
+                });
+            }
+        }
 
         let subTotal = 0;
         let item_details = [];
@@ -1676,6 +1751,12 @@ app.post('/api/midtrans-success', async (req, res) => {
             tax: parseInt(pajak) || 0,
             totalPaid: totalPaid 
         });
+
+        // Bebaskan slot Waiting Room agar antrean berikutnya langsung masuk
+        if (req.body.queueToken) {
+            await QueueEntry.deleteOne({ eventId: event._id.toString(), queueToken: req.body.queueToken });
+            await syncEventQueue(event);
+        }
 
         res.json({ success: true, ticketCode: kumpulanKodeTiket[0] });
     } catch (error) { 
@@ -2223,11 +2304,9 @@ app.delete('/api/rundowns/:id', proteksiApiInternal, async (req, res) => {
 // ==========================================
 // 🔗 URL SHORTENER (REDIRECT & API CRUD)
 // ==========================================
-
-// 1. Route Redirect Publik: https://rcellfest.my.id/s/kode-singkat
 app.get('/s/:slug', async (req, res) => {
     try {
-        await connectDB(); // Wajib karena rute ini tidak diawali /api
+        await connectDB();
         const slug = req.params.slug.toLowerCase().trim();
         const link = await ShortLink.findOneAndUpdate(
             { slug },
@@ -2245,7 +2324,6 @@ app.get('/s/:slug', async (req, res) => {
     }
 });
 
-// 2. Ambil daftar URL singkat (Admin lihat semua, Creator lihat miliknya)
 app.get('/api/shortlinks', proteksiApiInternal, async (req, res) => {
     try {
         const filter = req.query.creatorId ? { creatorId: req.query.creatorId } : {};
@@ -2256,7 +2334,6 @@ app.get('/api/shortlinks', proteksiApiInternal, async (req, res) => {
     }
 });
 
-// 3. Buat URL Singkat Baru
 app.post('/api/shortlinks', proteksiApiInternal, async (req, res) => {
     try {
         let { slug, targetUrl, title, creatorId } = req.body;
@@ -2292,13 +2369,93 @@ app.post('/api/shortlinks', proteksiApiInternal, async (req, res) => {
     }
 });
 
-// 4. Hapus URL Singkat
 app.delete('/api/shortlinks/:id', proteksiApiInternal, async (req, res) => {
     try {
         await ShortLink.findByIdAndDelete(req.params.id);
         res.json({ success: true, message: 'Link singkat dihapus!' });
     } catch (err) {
         res.status(500).json({ success: false, message: err.message });
+    }
+});
+
+// ==========================================
+// ⏳ API WAITING ROOM (1 PINTU PER EVENT)
+// ==========================================
+app.post('/api/queue/join', async (req, res) => {
+    try {
+        const { eventId, queueToken } = req.body;
+        if (!mongoose.Types.ObjectId.isValid(eventId)) {
+            return res.status(400).json({ success: false, message: 'ID Event tidak valid.' });
+        }
+
+        const event = await Event.findById(eventId);
+        if (!event) return res.status(404).json({ success: false, message: 'Event tidak ditemukan.' });
+
+        if (!event.waitingRoomEnabled) {
+            return res.json({ success: true, enabled: false, status: 'active' });
+        }
+
+        let entry = queueToken ? await QueueEntry.findOne({ eventId, queueToken }) : null;
+
+        if (!entry) {
+            const newToken = `Q-${Date.now()}-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+            entry = await QueueEntry.create({
+                eventId,
+                queueToken: newToken,
+                status: 'waiting',
+                lastPingAt: new Date()
+            });
+        } else {
+            entry.lastPingAt = new Date();
+            await entry.save();
+        }
+
+        await syncEventQueue(event);
+        entry = await QueueEntry.findById(entry._id);
+
+        if (!entry) {
+            return res.json({ success: true, enabled: true, status: 'expired' });
+        }
+
+        let position = 0;
+        let totalWaiting = 0;
+        if (entry.status === 'waiting') {
+            position = await QueueEntry.countDocuments({
+                eventId,
+                status: 'waiting',
+                joinedAt: { $lte: entry.joinedAt }
+            });
+            totalWaiting = await QueueEntry.countDocuments({ eventId, status: 'waiting' });
+        }
+
+        res.json({
+            success: true,
+            enabled: true,
+            queueToken: entry.queueToken,
+            status: entry.status,
+            position,
+            totalWaiting,
+            expiresAt: entry.expiresAt,
+            salesOpenDate: event.salesOpenDate || null,
+            eventName: event.name,
+            eventImage: event.image || ''
+        });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+});
+
+app.post('/api/queue/complete', async (req, res) => {
+    try {
+        const { eventId, queueToken } = req.body;
+        if (eventId && queueToken) {
+            await QueueEntry.deleteOne({ eventId, queueToken });
+            const event = await Event.findById(eventId);
+            if (event) await syncEventQueue(event);
+        }
+        res.json({ success: true });
+    } catch (err) {
+        res.status(500).json({ success: false });
     }
 });
 
@@ -2440,7 +2597,6 @@ app.use((req, res) => {
 
 module.exports = app;
 
-// Cegah app.listen berjalan di Vercel, hanya jalan kalau Mas Raga test di laptop (lokal)
 if (process.env.NODE_ENV !== 'production') {
     const PORT = process.env.PORT || 5000;
     app.listen(PORT, () => console.log(`🚀 Server jalan di port ${PORT}`));
