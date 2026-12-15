@@ -139,7 +139,7 @@ async function syncEventQueue(event) {
 
     // 4. Promosikan antrean terdepan sesuai slot kosong
     const maxActive = event.waitingRoomMaxActive || 50;
-    const sessionMins = event.waitingRoomSessionMinutes || 10;
+    const sessionMins = event.waitingRoomSessionMinutes || 5;
     const activeCount = await QueueEntry.countDocuments({ eventId, status: 'active' });
     const openSlots = maxActive - activeCount;
 
@@ -695,7 +695,7 @@ app.post('/api/events', async (req, res) => {
             image: image || "",
             waitingRoomEnabled: Boolean(req.body.waitingRoomEnabled),
             waitingRoomMaxActive: parseInt(req.body.waitingRoomMaxActive) || 50,
-            waitingRoomSessionMinutes: parseInt(req.body.waitingRoomSessionMinutes) || 10
+            waitingRoomSessionMinutes: parseInt(req.body.waitingRoomSessionMinutes) || 5
         });
         
         await newEvent.save();
