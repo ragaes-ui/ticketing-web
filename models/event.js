@@ -135,6 +135,7 @@ const eventSchema = new mongoose.Schema({
         availableSeats: { type: Number, required: true }, // Sisa tiket kategori ini
         minQty: { type: Number, default: 1 },
         salesOpenDate: { type: Date, default: null },
+        salesEndDate: { type: Date, default: null },     // <--- TAMBAHKAN DI SINI
         isLocked: { type: Boolean, default: false }, // Penanda tiket digembok
         accessCode: { type: String, default: "" }    // Kode rahasianya
     }],
