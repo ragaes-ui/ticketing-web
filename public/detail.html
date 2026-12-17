@@ -1278,7 +1278,7 @@ function mulaiHitungMundurAkhirTier(tierIndex, targetDateStr) {
                 const detik = Math.floor((selisih % (1000 * 60)) / 1000);
 
                 if (tempatNampilin) {
-                    let teksTimer = '<i class="bi bi-hourglass-split me-1"></i> Ditutup dlm: ';
+                    let teksTimer = '<i class="bi bi-hourglass-split me-1"></i> Penjualan Berakhir dlm: ';
                     if (hari > 0) teksTimer += `${hari}h `;
                     teksTimer += `${jam.toString().padStart(2, '0')}:${menit.toString().padStart(2, '0')}:${detik.toString().padStart(2, '0')}`;
                     tempatNampilin.innerHTML = teksTimer;
