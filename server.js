@@ -1471,12 +1471,19 @@ app.post('/api/buy-ticket', async (req, res) => {
         let subTotal = 0;
         let totalQuantity = 0;
 
+const nowCheck = new Date();
         for (const t of tickets) {
             subTotal += (t.price * t.qty);
             totalQuantity += t.qty;
 
             if (event.tickets && event.tickets.length > 0) {
                 const dbTier = event.tickets.find(dt => dt.tierName === t.tierName);
+                if (dbTier && dbTier.salesOpenDate && nowCheck < new Date(dbTier.salesOpenDate)) {
+                    return res.status(400).json({ success: false, message: `Penjualan tiket ${t.tierName} belum dibuka!` });
+                }
+                if (dbTier && dbTier.salesEndDate && nowCheck > new Date(dbTier.salesEndDate)) {
+                    return res.status(400).json({ success: false, message: `Penjualan tiket ${t.tierName} sudah berakhir!` });
+                }
                 if (dbTier && dbTier.accessCode) {
                     const inputCode = (t.accessCode || '').trim().toUpperCase();
                     const validCodes = dbTier.accessCode.split(',').map(c => c.trim().toUpperCase());
@@ -1639,9 +1646,16 @@ app.post('/api/payment-token', async (req, res) => {
         let subTotal = 0;
         let item_details = [];
 
+const nowCheck = new Date();
         for (const t of tickets) {
             if (event.tickets && event.tickets.length > 0) {
                 const dbTier = event.tickets.find(dt => dt.tierName === t.tierName);
+                if (dbTier && dbTier.salesOpenDate && nowCheck < new Date(dbTier.salesOpenDate)) {
+                    return res.status(400).json({ message: `Penjualan tiket ${t.tierName} belum dibuka!` });
+                }
+                if (dbTier && dbTier.salesEndDate && nowCheck > new Date(dbTier.salesEndDate)) {
+                    return res.status(400).json({ message: `Penjualan tiket ${t.tierName} sudah berakhir!` });
+                }
                 if (dbTier && dbTier.accessCode) {
                     const inputCode = (t.accessCode || '').trim().toUpperCase();
                     const validCodes = dbTier.accessCode.split(',').map(c => c.trim().toUpperCase());
@@ -1649,6 +1663,10 @@ app.post('/api/payment-token', async (req, res) => {
                         return res.status(403).json({ message: `Akses Ditolak: Kode rahasia untuk ${t.tierName} salah!` });
                     }
                 }
+                // 👇 Taruh di sini (di luar blok accessCode)
+                if (dbTier && dbTier.availableSeats < t.qty) {
+                    return res.status(400).json({ message: `Stok tiket ${t.tierName} tidak mencukupi!` });
+                    }
             }
 
             subTotal += (t.price * t.qty);
