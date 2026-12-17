@@ -31,6 +31,7 @@ const eventSchema = new mongoose.Schema({
         type: Date, 
         default: null 
     },
+    salesEndDate: { type: Date, default: null }, //
     // -----------------------------
     
     // Harga (Rupiah)
