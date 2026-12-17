@@ -602,14 +602,36 @@ app.get('/api/image-base64', async (req, res) => {
         res.status(500).json({ error: 'Gagal konversi gambar' });
     }
 });
+async function autoMarkEventEnded(ev) {
+    if (!ev || ev.availableSeats === -1 || ev.availableSeats === -2) return ev;
 
+    const baseDate = ev.endDate || ev.date;
+    if (!baseDate) return ev;
+
+    const dateStr = new Date(baseDate).toISOString().split('T')[0]; // YYYY-MM-DD
+    const timeStr = (ev.endTime && /^\d{2}:\d{2}$/.test(ev.endTime)) ? ev.endTime : '23:59';
+    const endDateTime = new Date(`${dateStr}T${timeStr}:00+07:00`);
+
+    if (new Date() > endDateTime) {
+        ev.availableSeats = -1;
+        ev.status = 'ended';
+        await Event.findByIdAndUpdate(ev._id, {
+            $set: { availableSeats: -1, status: 'ended' }
+        });
+    }
+    return ev;
+}
 // --- API BACA SEMUA EVENT ---
 app.get('/api/events', proteksiApiInternal, async (req, res) => {
     try { 
         const events = await Event.find(); 
+        for (const ev of events) {
+            await autoMarkEventEnded(ev);
+        }
         const publicEvents = events.map(ev => {
             const eventObj = ev.toObject();
             delete eventObj.secretData;
+            // ... sisa kode kamu tetap sama
 
             if (eventObj.category === 'Streaming') {
                 eventObj.description = "🔒 Detail akun (Email/Pass) akan muncul otomatis di menu Tiket Saya setelah pembayaran sukses.";
@@ -637,6 +659,7 @@ app.get('/api/events/:id', proteksiApiInternal, async (req, res) => {
         }
         const event = await Event.findById(req.params.id);
         if (!event) return res.status(404).json({ message: "Event tidak ditemukan" });
+        await autoMarkEventEnded(event); // ✅ PINDAHKAN KE SINI
         
         const eventObj = event.toObject();
         delete eventObj.secretData;
@@ -809,6 +832,7 @@ app.delete('/api/events/:id', async (req, res) => {
     try { 
         const event = await Event.findById(req.params.id);
         if (!event) return res.status(404).json({ message: "Event tidak ditemukan!" });
+        
 
         let urlsToDelete = [];
         if (event.image && event.image.includes('supabase.co')) {
@@ -1450,7 +1474,11 @@ app.post('/api/buy-ticket', async (req, res) => {
 
         const event = await Event.findById(eventId);
         if (!event) return res.status(404).json({ success: false, message: "Event tidak ditemukan" });
-
+        // ✅ OPSIONAL: Proteksi anti-checkout jika event sudah berakhir
+await autoMarkEventEnded(event);
+if (event.availableSeats === -1 || event.status === 'ended') {
+    return res.status(400).json({ success: false, message: "Event sudah berakhir!" });
+}
         // Proteksi Waiting Room (Anti-Bypass)
         if (event.waitingRoomEnabled) {
             const qToken = req.body.queueToken;
@@ -1625,7 +1653,11 @@ app.post('/api/payment-token', async (req, res) => {
         
         const event = await Event.findById(eventId);
         if (!event) return res.status(404).json({ message: 'Event tidak ditemukan' });
-
+        // ✅ OPSIONAL: Proteksi anti-checkout jika event sudah berakhir
+await autoMarkEventEnded(event);
+if (event.availableSeats === -1 || event.status === 'ended') {
+    return res.status(400).json({ message: "Event sudah berakhir!" });
+}
         // Proteksi Waiting Room (Anti-Bypass)
         if (event.waitingRoomEnabled) {
             const qToken = req.body.queueToken;
