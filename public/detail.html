@@ -1022,9 +1022,10 @@
 
             if (subTabTiket) subTabTiket.innerText = `${tickets.length} Kategori`;
 
-            tickets.sort((a, b) => {
-                const aHabis = a.availableSeats <= 0; 
-                const bHabis = b.availableSeats <= 0;
+tickets.sort((a, b) => {
+                const nowSort = new Date();
+                const aHabis = a.availableSeats <= 0 || (a.salesEndDate && nowSort > new Date(a.salesEndDate));
+                const bHabis = b.availableSeats <= 0 || (b.salesEndDate && nowSort > new Date(b.salesEndDate));
                 if (aHabis && !bHabis) return 1;  
                 if (!aHabis && bHabis) return -1; 
                 return 0;
@@ -1033,17 +1034,25 @@
             tickets.forEach((tier, index) => {
                 cartQty[index] = 0; 
 
-                const isSoldOut = tier.availableSeats <= 0;
+const isSoldOut = tier.availableSeats <= 0;
                 let isTierNotOpenYet = false;
+                let isTierEnded = false;
                 let tierTimerHtml = '';
+                const nowTier = new Date();
 
-                if (tier.salesOpenDate && new Date(tier.salesOpenDate) > new Date()) {
+                if (tier.salesOpenDate && new Date(tier.salesOpenDate) > nowTier) {
                     isTierNotOpenYet = true;
                     tierTimerHtml = `<div id="tier-timer-${index}" class="text-primary fw-semibold mt-1" style="font-size: 0.74rem;"><i class="bi bi-clock"></i> Menghitung...</div>`;
                     setTimeout(() => { mulaiHitungMundurTier(index, tier.salesOpenDate); }, 100);
+                } else if (tier.salesEndDate && nowTier > new Date(tier.salesEndDate)) {
+                    isTierEnded = true;
+                    tierTimerHtml = `<div class="text-danger fw-semibold mt-1" style="font-size: 0.74rem;"><i class="bi bi-x-circle me-1"></i> Penjualan berakhir</div>`;
+                } else if (tier.salesEndDate && new Date(tier.salesEndDate) > nowTier) {
+                    tierTimerHtml = `<div id="tier-end-timer-${index}" class="text-warning fw-semibold mt-1" style="font-size: 0.74rem;"><i class="bi bi-hourglass-split"></i> Menghitung...</div>`;
+                    setTimeout(() => { mulaiHitungMundurAkhirTier(index, tier.salesEndDate); }, 100);
                 }
 
-                const isDisabled = isSoldOut || isTierNotOpenYet;
+                const isDisabled = isSoldOut || isTierNotOpenYet || isTierEnded;
                 const statusClass = isDisabled ? 'tier-sold-out' : '';
                 const isLocked = tier.isLocked;
 
@@ -1056,7 +1065,7 @@
                             </div>
                             <div class="fw-bold my-1" style="color: var(--primary); font-size: 0.98rem;">Rp ${tier.price.toLocaleString('id-ID')}</div>
                             <div class="d-flex flex-wrap align-items-center gap-2">
-                                <small style="color: var(--text-muted); font-size: 0.78rem;">${isSoldOut ? 'Habis Terjual' : `Sisa ${tier.availableSeats} tiket`}</small>
+                                <small style="color: var(--text-muted); font-size: 0.78rem;">${isSoldOut ? 'Habis Terjual' : (isTierEnded ? 'Ditutup' : `Sisa ${tier.availableSeats} tiket`)}</small>
                                 ${tier.minQty > 1 ? `<span class="badge bg-light text-dark border" style="font-size: 0.68rem;">Min. ${tier.minQty} tiket</span>` : ''}
                             </div>
                             ${tierTimerHtml}
@@ -1249,7 +1258,33 @@
                 }
             }, 1000);
         }
+function mulaiHitungMundurAkhirTier(tierIndex, targetDateStr) {
+            const targetWaktu = new Date(targetDateStr).getTime();
+            const timerId = `tier-end-timer-${tierIndex}`;
 
+            const intervalTimer = setInterval(function() {
+                const selisih = targetWaktu - new Date().getTime();
+                const tempatNampilin = document.getElementById(timerId);
+
+                if (selisih < 0) {
+                    clearInterval(intervalTimer);
+                    if (tempatNampilin) window.location.reload();
+                    return;
+                }
+
+                const hari = Math.floor(selisih / (1000 * 60 * 60 * 24));
+                const jam = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const menit = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
+                const detik = Math.floor((selisih % (1000 * 60)) / 1000);
+
+                if (tempatNampilin) {
+                    let teksTimer = '<i class="bi bi-hourglass-split me-1"></i> Ditutup dlm: ';
+                    if (hari > 0) teksTimer += `${hari}h `;
+                    teksTimer += `${jam.toString().padStart(2, '0')}:${menit.toString().padStart(2, '0')}:${detik.toString().padStart(2, '0')}`;
+                    tempatNampilin.innerHTML = teksTimer;
+                }
+            }, 1000);
+        }
         function startCheckout() {
             const userRaw = localStorage.getItem('userData');
             
