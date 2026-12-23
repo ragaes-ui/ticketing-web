@@ -650,6 +650,31 @@
         min-width: 56px;
     }
 }
+.ticket-desc {
+    text-align: left;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    width: 100%;
+    white-space: pre-line;
+}
+
+.ticket-desc ol {
+    margin: 0;
+    padding-left: 18px;
+    white-space: normal;
+}
+
+.ticket-desc ol li {
+    margin-bottom: 3px;
+}
+
+.ticket-desc ol li:last-child {
+    margin-bottom: 0;
+}
     </style>
 </head>
 <body>
@@ -967,7 +992,7 @@
                 
                 document.getElementById('elDate').innerText = dateStr;
                 document.getElementById('elTime').innerText = timeStr; 
-
+                
                 renderTickets();
                 initEventCountdown(currentEvent);
                 const lineupGrid = document.getElementById('lineupGrid');
@@ -1050,7 +1075,7 @@
                 socialContainer.innerHTML = items.map(item => `
                     <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="social-link-card">
                         <i class="bi ${item.icon} fs-5" style="color: ${item.color};"></i>
-                        <div class="min-w-0">
+                        <div class="min-w-0 flex-grow-1">
                             <div>${item.label}</div>
                             <small class="text-muted fw-normal d-block text-truncate" style="max-width: 240px;">${item.url}</small>
                         </div>
@@ -1065,7 +1090,19 @@
             document.getElementById('mainContainer').style.display = 'none';
             document.getElementById('errorContainer').style.display = 'block';
         }
+function formatTicketDesc(text) {
+            if (!text) return '';
+            const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+            const isNumbered = lines.length > 0 && lines.every(l => /^\d+[\.\)]\s+/.test(l));
 
+            if (isNumbered) {
+                const items = lines
+                    .map(l => `<li>${l.replace(/^\d+[\.\)]\s+/, '')}</li>`)
+                    .join('');
+                return `<ol>${items}</ol>`;
+            }
+            return text.trim();
+        }
         function renderTickets() {
             const container = document.getElementById('ticketTierSelection');
             const subTabTiket = document.getElementById('subTabTiket');
@@ -1148,8 +1185,8 @@ const isSoldOut = tier.availableSeats <= 0;
                 const isLocked = tier.isLocked;
 
                 container.innerHTML += `
-                    <div class="tier-label justify-content-between align-items-center gap-3 ${statusClass}" id="lblTier${index}">
-                        <div class="min-w-0">
+<div class="tier-label justify-content-between align-items-center gap-3 ${statusClass}" id="lblTier${index}">
+    <div class="min-w-0 flex-grow-1">
                             <div class="fw-bold d-flex align-items-center gap-2" style="font-size: 0.96rem; color: var(--text-main);">
                                 ${isLocked ? `<i class="bi bi-lock-fill text-danger" id="lockIcon${index}"></i>` : ''}
                                 <span>${tier.tierName}</span>
@@ -1159,11 +1196,11 @@ const isSoldOut = tier.availableSeats <= 0;
                                 <small style="color: var(--text-muted); font-size: 0.78rem;">${isSoldOut ? 'Habis Terjual' : (isTierEnded ? 'Ditutup' : `Sisa ${tier.availableSeats} tiket`)}</small>
                                 ${tier.minQty > 1 ? `<span class="badge bg-light text-dark border" style="font-size: 0.68rem;">Min. ${tier.minQty} tiket</span>` : ''}
                             </div>
-                            ${tier.description ? `
-                                <div class="mt-2 pt-2 border-top" style="font-size: 0.78rem; color: var(--text-secondary); white-space: pre-line; line-height: 1.45; border-color: var(--border-color) !important;">
-                                    ${tier.description}
-                                </div>
-                            ` : ''}
+${tier.description ? `
+    <div class="ticket-desc">
+        ${formatTicketDesc(tier.description)}
+    </div>
+` : ''}
                             ${tierTimerHtml}
                         </div>
                         
