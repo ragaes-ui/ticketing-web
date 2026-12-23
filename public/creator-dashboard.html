@@ -2125,7 +2125,7 @@
         // ==========================================
         // PENGATURAN TIKET & EARLY ENTRY
         // ==========================================
-function addTierRow(id, n='', p='', s='', m='1', o='', isLocked=false, accessCode='', c='') { 
+function addTierRow(id, n='', p='', s='', m='1', o='', isLocked=false, accessCode='', c='', desc='') { 
             let formatP = p ? new Intl.NumberFormat('id-ID').format(p) : ''; 
             const eeMatch = n.match(/\(Max\s*([0-2][0-9]:[0-5][0-9])\)/i);
             const isEarly = !!eeMatch;
@@ -2139,6 +2139,9 @@ function addTierRow(id, n='', p='', s='', m='1', o='', isLocked=false, accessCod
                         <div class="col-12">
                             <input type="text" class="form-control form-control-sm tier-name" value="${cleanName}" placeholder="Nama Tiket (cth: Early Entry / VIP)" required>
                         </div>
+                        <div class="col-12">
+                    <textarea class="form-control form-control-sm tier-desc" rows="2" placeholder="Deskripsi / Benefit tiket (opsional, misal: Termasuk lanyard, drink, akses depan panggung)">${desc || ''}</textarea>
+                </div>
                         <div class="col-6">
                             <label class="small text-muted mb-1" style="font-size: 0.7rem;">Waktu Buka Tiket</label>
                             <input type="datetime-local" class="form-control form-control-sm tier-open" value="${o}" title="Waktu Buka Tiket">
@@ -2215,6 +2218,7 @@ function getTiers(id) {
 
                 return { 
                     tierName: nameVal, 
+                    description: r.querySelector('.tier-desc')?.value.trim() || '', // <-- TAMBAHKAN INI
                     price: parseInt(r.querySelector('.tier-price').value.replace(/\./g, '')) || 0, 
                     availableSeats: parseInt(r.querySelector('.tier-stock').value), 
                     totalSeats: parseInt(r.querySelector('.tier-stock').value), 
@@ -2399,7 +2403,7 @@ function getTiers(id) {
                             const d2 = new Date(t.salesEndDate);
                             closeDateFormatted = `${d2.getFullYear()}-${String(d2.getMonth() + 1).padStart(2, '0')}-${String(d2.getDate()).padStart(2, '0')}T${String(d2.getHours()).padStart(2, '0')}:${String(d2.getMinutes()).padStart(2, '0')}`;
                         }
-                        addTierRow('editTiers', t.tierName, t.price, t.availableSeats, t.minQty || 1, openDateFormatted, t.isLocked, t.accessCode, closeDateFormatted);
+                        addTierRow('editTiers', t.tierName, t.price, t.availableSeats, t.minQty || 1, openDateFormatted, t.isLocked, t.accessCode, closeDateFormatted, t.description);
                     });
                 } 
                 // 👇 TAMBAHKAN 3 BARIS INI 👇
