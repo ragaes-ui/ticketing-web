@@ -990,6 +990,9 @@
                     <li class="nav-item"><a class="nav-link" href="#" data-i18n="nav_explore">Jelajah</a></li>
                     <li class="nav-item"><a class="nav-link" href="/about" data-i18n="nav_about">Tentang Kami</a></li>
                     <li class="nav-item"><a class="nav-link" href="/guide" data-i18n="nav_guide">Panduan & Bantuan</a></li>
+                    <li class="nav-item">
+    <a class="nav-link" href="javascript:void(0)" onclick="openValidateEventModal()" data-i18n="nav_validate">Validasi URL</a>
+</li>
                 </ul>
             </div>
             
@@ -997,7 +1000,9 @@
                 <button class="btn nav-icon-btn rounded-circle d-flex align-items-center justify-content-center" id="theme-btn" onclick="toggleTheme()" style="width: 36px; height: 36px; padding: 0;">
                     <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
                 </button>                
-                
+                <button class="btn nav-icon-btn rounded-circle d-flex d-lg-none align-items-center justify-content-center" onclick="openValidateEventModal()" title="Validasi URL Event" style="width: 34px; height: 34px; padding: 0;">
+    <i class="bi bi-link-45deg fs-5"></i>
+</button>
                 <div class="dropdown">
                     <button class="btn nav-icon-btn rounded-pill d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="height: 36px; padding: 0 12px;" id="btnLang">
                         <img src="https://flagcdn.com/w20/id.png" id="langFlag" style="width: 16px; height: 16px; object-fit: cover; border-radius: 50%;">
@@ -1314,7 +1319,8 @@
                 section_hot: "Pilihan Hari Ini", link_view_all: "Lihat Semua", loading_text: "Memuat event...",
                 partner_title: "Partner Pembayaran Resmi", footer_about: "Tentang", footer_organizer: "Penyelenggara", footer_career: "Karir", footer_create: "Buat Event", footer_guide: "Panduan", footer_follow: "Ikuti Kami",
                 modal_desc_title: "Deskripsi & Info", modal_price_label: "Harga", btn_buy_ticket: "Beli Tiket", btn_buy_account: "Beli Akun", btn_sold_out: "HABIS", btn_buy_short: "BELI",
-                txt_tba: "Lokasi TBA", txt_date_tba: "Tanggal TBA", alert_login_title: "Login Dulu", alert_login_text: "Silakan login member untuk membeli.", alert_confirm_title: "Konfirmasi"
+                txt_tba: "Lokasi TBA", txt_date_tba: "Tanggal TBA", alert_login_title: "Login Dulu", alert_login_text: "Silakan login member untuk membeli.", alert_confirm_title: "Konfirmasi",
+                nav_validate: "Validasi URL"
             },
             en: {
                 page_title_index: "Home | RCELLFEST", 
@@ -1325,7 +1331,8 @@
                 section_hot: "Today's Picks", link_view_all: "View All", loading_text: "Loading events...",
                 partner_title: "Official Payment Partners", footer_about: "About", footer_organizer: "Organizer", footer_career: "Career", footer_create: "Create Event", footer_guide: "Guide", footer_follow: "Follow Us",
                 modal_desc_title: "Description & Info", modal_price_label: "Price", btn_buy_ticket: "Buy Ticket", btn_buy_account: "Buy Account", btn_sold_out: "SOLD OUT", btn_buy_short: "BUY",
-                txt_tba: "Venue TBA", txt_date_tba: "Date TBA", alert_login_title: "Login Required", alert_login_text: "Please login to purchase.", alert_confirm_title: "Confirm"
+                txt_tba: "Venue TBA", txt_date_tba: "Date TBA", alert_login_title: "Login Required", alert_login_text: "Please login to purchase.", alert_confirm_title: "Confirm",
+                nav_validate: "Validate URL"
             }
         };
 
@@ -2158,6 +2165,95 @@ let lastScrollTop = 0;
             }
             lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
         }, { passive: true });
+        async function openValidateEventModal() {
+    const lang = localStorage.getItem('lang') || 'id';
+    const { value: rawInput } = await Swal.fire({
+        title: lang === 'id' ? 'Validasi URL Event' : 'Validate Event URL',
+        input: 'text',
+        inputLabel: lang === 'id' ? 'Tempel tautan event atau Event ID' : 'Paste event link or Event ID',
+        inputPlaceholder: 'Contoh: https://rcellfest.my.id/detail?event=...&id=67abc...',
+        showCancelButton: true,
+        confirmButtonText: lang === 'id' ? 'Validasi' : 'Validate',
+        cancelButtonText: lang === 'id' ? 'Batal' : 'Cancel',
+        confirmButtonColor: '#1d4ed8',
+        background: 'var(--bg-card)',
+        color: 'var(--text-main)',
+        inputValidator: (value) => {
+            if (!value || !value.trim()) {
+                return lang === 'id' ? 'URL atau Event ID tidak boleh kosong!' : 'URL or Event ID cannot be empty!';
+            }
+        }
+    });
+
+    if (!rawInput) return;
+
+    // Ekstrak ?id=... jika user memasukkan URL penuh
+    let eventId = rawInput.trim();
+    try {
+        const parsed = new URL(eventId);
+        eventId = parsed.searchParams.get('id') || parsed.pathname.split('/').filter(Boolean).pop();
+    } catch {
+        // Bukan URL penuh, anggap langsung Event ID
+    }
+
+    Swal.fire({
+        title: lang === 'id' ? 'Memeriksa Event...' : 'Checking Event...',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading(),
+        background: 'var(--bg-card)',
+        color: 'var(--text-main)'
+    });
+
+    try {
+        // Cek ke array allEvents dulu biar cepat, kalau tidak ada baru fetch API
+        let ev = allEvents.find(e => e._id === eventId);
+        if (!ev) {
+            const res = await fetch(`/api/events/${encodeURIComponent(eventId)}`);
+            if (!res.ok) throw new Error('Event tidak ditemukan');
+            ev = await res.json();
+        }
+
+        const tgl = ev.date
+            ? new Date(ev.date).toLocaleDateString(lang === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
+            : 'Tanggal TBA';
+
+        const namaAman = ev.name || 'event';
+        const eventSlug = namaAman.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+        const linkDetail = `/detail?event=${eventSlug}&id=${encodeURIComponent(ev._id || eventId)}`;
+
+        const result = await Swal.fire({
+            icon: 'success',
+            title: lang === 'id' ? 'URL Event Valid!' : 'Valid Event URL!',
+            html: `
+                <div class="text-start small" style="line-height: 1.75; color: var(--text-main);">
+                    <div><strong>Event:</strong> ${ev.name}</div>
+                    <div><strong>${lang === 'id' ? 'Tanggal' : 'Date'}:</strong> ${tgl}</div>
+                    <div><strong>${lang === 'id' ? 'Lokasi' : 'Venue'}:</strong> ${ev.location || 'Lokasi TBA'}</div>
+                    <div><strong>${lang === 'id' ? 'Penyelenggara' : 'Organizer'}:</strong> ${ev.organizer || 'RCELLFEST'}</div>
+                </div>
+            `,
+            showCancelButton: true,
+            confirmButtonText: lang === 'id' ? 'Buka Event' : 'Open Event',
+            cancelButtonText: lang === 'id' ? 'Tutup' : 'Close',
+            confirmButtonColor: '#1d4ed8',
+            background: 'var(--bg-card)',
+            color: 'var(--text-main)'
+        });
+
+        if (result.isConfirmed) {
+            window.location.href = linkDetail;
+        }
+    } catch (err) {
+        Swal.fire({
+            icon: 'error',
+            title: lang === 'id' ? 'URL Tidak Valid' : 'Invalid URL',
+            text: lang === 'id' ? 'Event tidak ditemukan atau tautan salah.' : 'Event not found or invalid link.',
+            confirmButtonColor: '#1d4ed8',
+            background: 'var(--bg-card)',
+            color: 'var(--text-main)'
+        });
+    }
+}
     </script>
 </body>
 </html>
