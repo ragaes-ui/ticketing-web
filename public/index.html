@@ -2165,13 +2165,13 @@ let lastScrollTop = 0;
             }
             lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
         }, { passive: true });
-        async function openValidateEventModal() {
+async function openValidateEventModal() {
     const lang = localStorage.getItem('lang') || 'id';
     const { value: rawInput } = await Swal.fire({
         title: lang === 'id' ? 'Validasi URL Event' : 'Validate Event URL',
         input: 'text',
-        inputLabel: lang === 'id' ? 'Tempel tautan event atau Event ID' : 'Paste event link or Event ID',
-        inputPlaceholder: 'Contoh: https://rcellfest.my.id/detail?event=...&id=67abc...',
+        inputLabel: lang === 'id' ? 'Tempel tautan event, shortlink (/s/...), atau Event ID' : 'Paste event link, shortlink (/s/...), or Event ID',
+        inputPlaceholder: 'Contoh: https://rcellfest.my.id/s/... atau https://rcellfest.my.id/detail?id=...',
         showCancelButton: true,
         confirmButtonText: lang === 'id' ? 'Validasi' : 'Validate',
         cancelButtonText: lang === 'id' ? 'Batal' : 'Cancel',
@@ -2187,15 +2187,6 @@ let lastScrollTop = 0;
 
     if (!rawInput) return;
 
-    // Ekstrak ?id=... jika user memasukkan URL penuh
-    let eventId = rawInput.trim();
-    try {
-        const parsed = new URL(eventId);
-        eventId = parsed.searchParams.get('id') || parsed.pathname.split('/').filter(Boolean).pop();
-    } catch {
-        // Bukan URL penuh, anggap langsung Event ID
-    }
-
     Swal.fire({
         title: lang === 'id' ? 'Memeriksa Event...' : 'Checking Event...',
         allowOutsideClick: false,
@@ -2204,8 +2195,35 @@ let lastScrollTop = 0;
         color: 'var(--text-main)'
     });
 
+    let targetUrl = rawInput.trim();
+    let eventId = targetUrl;
+
     try {
-        // Cek ke array allEvents dulu biar cepat, kalau tidak ada baru fetch API
+        // Jika user ketik tanpa https:// (misal: rcellfest.my.id/s/abc)
+        if (/^(www\.)?rcellfest\.my\.id\/s\//i.test(targetUrl)) {
+            targetUrl = 'https://' + targetUrl;
+        }
+
+        const parsedInitial = new URL(targetUrl);
+        const directId = parsedInitial.searchParams.get('id');
+
+        // Jika termasuk shortener (/s/...) atau tidak punya parameter ?id=
+        if (parsedInitial.pathname.startsWith('/s/') || !directId) {
+            const resolveRes = await fetch(`/api/resolve-url?url=${encodeURIComponent(targetUrl)}`);
+            if (!resolveRes.ok) throw new Error('Shortlink tidak valid');
+            const resolved = await resolveRes.json();
+            if (resolved.finalUrl) {
+                targetUrl = resolved.finalUrl;
+            }
+        }
+
+        const parsedFinal = new URL(targetUrl);
+        eventId = parsedFinal.searchParams.get('id') || parsedFinal.pathname.split('/').filter(Boolean).pop();
+    } catch {
+        // Bukan URL penuh, anggap langsung Event ID
+    }
+
+    try {
         let ev = allEvents.find(e => e._id === eventId);
         if (!ev) {
             const res = await fetch(`/api/events/${encodeURIComponent(eventId)}`);
@@ -2246,7 +2264,7 @@ let lastScrollTop = 0;
     } catch (err) {
         Swal.fire({
             icon: 'error',
-            title: lang === 'id' ? 'URL Tidak Valid' : 'Invalid URL',
+            title: lang === 'id' ? 'URL Tidak Ditemukan' : 'URL Not Found',
             text: lang === 'id' ? 'Event tidak ditemukan atau tautan salah.' : 'Event not found or invalid link.',
             confirmButtonColor: '#1d4ed8',
             background: 'var(--bg-card)',
