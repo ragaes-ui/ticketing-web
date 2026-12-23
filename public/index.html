@@ -2167,11 +2167,27 @@ let lastScrollTop = 0;
         }, { passive: true });
 async function openValidateEventModal() {
     const lang = localStorage.getItem('lang') || 'id';
+
+    // Daftar domain resmi milikmu (bisa tambah/kurang kapan saja)
+    const officialDomains = [
+        'rcellfest.my.id',
+        'rcellfest.shop',
+        'rcellfestival.my.id',
+        'rundown.rcellfest.my.id',
+        'rcm.rcellfest.my.id',
+        'rcellfest.vercel.app'
+    ];
+
+    const isOfficialHost = (hostname) => {
+        const clean = hostname.toLowerCase().replace(/^www\./, '');
+        return officialDomains.some(d => clean === d || clean.endsWith('.' + d));
+    };
+
     const { value: rawInput } = await Swal.fire({
-        title: lang === 'id' ? 'Validasi URL Event' : 'Validate Event URL',
+        title: lang === 'id' ? 'Validasi URL Resmi' : 'Validate Official URL',
         input: 'text',
-        inputLabel: lang === 'id' ? 'Tempel tautan event, shortlink (/s/...), atau Event ID' : 'Paste event link, shortlink (/s/...), or Event ID',
-        inputPlaceholder: 'Contoh: https://rcellfest.my.id/s/... atau https://rcellfest.my.id/detail?id=...',
+        inputLabel: lang === 'id' ? 'Tempel tautan website, event, shortlink (/s/...), atau Event ID' : 'Paste website link, event link, shortlink (/s/...), or Event ID',
+        inputPlaceholder: 'Contoh: https://rcellfest.my.id/... atau https://rcm.rcellfest.my.id',
         showCancelButton: true,
         confirmButtonText: lang === 'id' ? 'Validasi' : 'Validate',
         cancelButtonText: lang === 'id' ? 'Batal' : 'Cancel',
@@ -2188,7 +2204,7 @@ async function openValidateEventModal() {
     if (!rawInput) return;
 
     Swal.fire({
-        title: lang === 'id' ? 'Memeriksa Event...' : 'Checking Event...',
+        title: lang === 'id' ? 'Memeriksa Tautan...' : 'Checking Link...',
         allowOutsideClick: false,
         didOpen: () => Swal.showLoading(),
         background: 'var(--bg-card)',
@@ -2197,28 +2213,87 @@ async function openValidateEventModal() {
 
     let targetUrl = rawInput.trim();
     let eventId = targetUrl;
+    let parsedInitial = null;
+
+    // Jika user ketik domain resmi tanpa https://
+    if (/^(www\.)?([a-z0-9-]+\.)*(rcellfest\.my\.id|rcellfest\.shop|rcellfestival\.my\.id|temankonserfestival\.my\.id|ragaes\.site|ragaes\.my\.id|rcellfest\.vercel\.app)/i.test(targetUrl) && !/^https?:\/\//i.test(targetUrl)) {
+        targetUrl = 'https://' + targetUrl;
+    }
 
     try {
-        // Jika user ketik tanpa https:// (misal: rcellfest.my.id/s/abc)
-        if (/^(www\.)?rcellfest\.my\.id\/s\//i.test(targetUrl)) {
-            targetUrl = 'https://' + targetUrl;
+        parsedInitial = new URL(targetUrl);
+
+        // Jika bukan domain resmi milikmu, langsung tolak (bisa jadi phishing/link palsu)
+        if (!isOfficialHost(parsedInitial.hostname)) {
+            Swal.close();
+            return Swal.fire({
+                icon: 'error',
+                title: lang === 'id' ? 'URL Tidak Resmi!' : 'Unofficial URL!',
+                text: lang === 'id'
+                    ? 'Tautan ini bukan berasal dari jaringan website resmi RCELLFEST.'
+                    : 'This link does not belong to the official RCELLFEST network.',
+                confirmButtonColor: '#1d4ed8',
+                background: 'var(--bg-card)',
+                color: 'var(--text-main)',
+                didOpen: () => Swal.hideLoading()
+            });
         }
 
-        const parsedInitial = new URL(targetUrl);
         const directId = parsedInitial.searchParams.get('id');
 
-        // Jika termasuk shortener (/s/...) atau tidak punya parameter ?id=
-        if (parsedInitial.pathname.startsWith('/s/') || !directId) {
+        // Jika shortlink (/s/...), resolve dulu lewat backend
+        if (parsedInitial.pathname.startsWith('/s/')) {
             const resolveRes = await fetch(`/api/resolve-url?url=${encodeURIComponent(targetUrl)}`);
             if (!resolveRes.ok) throw new Error('Shortlink tidak valid');
             const resolved = await resolveRes.json();
             if (resolved.finalUrl) {
                 targetUrl = resolved.finalUrl;
             }
-        }
+            const parsedFinal = new URL(targetUrl);
+            eventId = parsedFinal.searchParams.get('id') || parsedFinal.pathname.split('/').filter(Boolean).pop();
+        } else if (directId) {
+            eventId = directId;
+        } else {
+            // URL halaman website resmi (bukan halaman detail event)
+            Swal.close();
+            const resultWeb = await Swal.fire({
+                html: `
+                    <div style="text-align: left; font-family: 'Plus Jakarta Sans', sans-serif;">
+                        <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; font-size: 0.72rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;">
+                            <i class="bi bi-patch-check-fill"></i> ${lang === 'id' ? 'Website Resmi Terverifikasi' : 'Verified Official Website'}
+                        </div>
+                        <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; font-size: 0.85rem;">
+                            <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; margin-bottom: 4px;">Domain</div>
+                            <div style="color: var(--text-main); font-weight: 700; margin-bottom: 10px;">${parsedInitial.hostname}</div>
+                            <div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700; margin-bottom: 4px;">URL</div>
+                            <div style="color: var(--primary); font-weight: 600; word-break: break-all;">${targetUrl}</div>
+                        </div>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: `<i class="bi bi-box-arrow-up-right me-1"></i> ${lang === 'id' ? 'Buka Halaman' : 'Open Page'}`,
+                cancelButtonText: lang === 'id' ? 'Tutup' : 'Close',
+                confirmButtonColor: '#1d4ed8',
+                cancelButtonColor: '#3f3f46',
+                reverseButtons: true,
+                width: '420px',
+                padding: '18px',
+                background: 'var(--bg-card)',
+                color: 'var(--text-main)',
+                showCloseButton: true,
+                didOpen: () => Swal.hideLoading(),
+                customClass: {
+                    popup: 'rounded-4 shadow-lg border',
+                    confirmButton: 'rounded-pill px-4 fw-semibold',
+                    cancelButton: 'rounded-pill px-3 fw-semibold'
+                }
+            });
 
-        const parsedFinal = new URL(targetUrl);
-        eventId = parsedFinal.searchParams.get('id') || parsedFinal.pathname.split('/').filter(Boolean).pop();
+            if (resultWeb.isConfirmed) {
+                window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            }
+            return;
+        }
     } catch {
         // Bukan URL penuh, anggap langsung Event ID
     }
@@ -2239,7 +2314,6 @@ async function openValidateEventModal() {
         const eventSlug = namaAman.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
         const linkDetail = `/detail?event=${eventSlug}&id=${encodeURIComponent(ev._id || eventId)}`;
 
-// Tutup loading spinner sebelumnya biar tombol Open Event tidak nyangkut
         Swal.close();
 
         const imageUrl = getEventImage(ev);
@@ -2252,7 +2326,6 @@ async function openValidateEventModal() {
         const result = await Swal.fire({
             html: `
                 <div style="text-align: left; font-family: 'Plus Jakarta Sans', sans-serif;">
-                    <!-- Banner Preview Event -->
                     <div style="position: relative; height: 145px; border-radius: 12px; overflow: hidden; margin-bottom: 14px; border: 1px solid var(--border-color);">
                         <img src="${imageUrl}" alt="${ev.name}" style="width: 100%; height: 100%; object-fit: cover;">
                         <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,0.85) 0%, rgba(9,9,11,0.15) 60%, transparent 100%);"></div>
@@ -2269,7 +2342,6 @@ async function openValidateEventModal() {
                         </div>
                     </div>
 
-                    <!-- Detail Info dalam Kartu Mini -->
                     <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 0.84rem;">
                         <div style="display: flex; align-items: center; gap: 10px;">
                             <div style="width: 30px; height: 30px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -2312,9 +2384,7 @@ async function openValidateEventModal() {
             background: 'var(--bg-card)',
             color: 'var(--text-main)',
             showCloseButton: true,
-            didOpen: () => {
-                Swal.hideLoading();
-            },
+            didOpen: () => Swal.hideLoading(),
             customClass: {
                 popup: 'rounded-4 shadow-lg border',
                 confirmButton: 'rounded-pill px-4 fw-semibold',
@@ -2326,13 +2396,15 @@ async function openValidateEventModal() {
             window.location.href = linkDetail;
         }
     } catch (err) {
+        Swal.close();
         Swal.fire({
             icon: 'error',
             title: lang === 'id' ? 'URL Tidak Ditemukan' : 'URL Not Found',
             text: lang === 'id' ? 'Event tidak ditemukan atau tautan salah.' : 'Event not found or invalid link.',
             confirmButtonColor: '#1d4ed8',
             background: 'var(--bg-card)',
-            color: 'var(--text-main)'
+            color: 'var(--text-main)',
+            didOpen: () => Swal.hideLoading()
         });
     }
 }
