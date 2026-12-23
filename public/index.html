@@ -2239,23 +2239,87 @@ async function openValidateEventModal() {
         const eventSlug = namaAman.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
         const linkDetail = `/detail?event=${eventSlug}&id=${encodeURIComponent(ev._id || eventId)}`;
 
+// Tutup loading spinner sebelumnya biar tombol Open Event tidak nyangkut
+        Swal.close();
+
+        const imageUrl = getEventImage(ev);
+        const categoryName = ev.category || 'General';
+        const priceFormatted = new Intl.NumberFormat('id-ID').format(ev.price || 0);
+        const priceLabel = ev.tickets && ev.tickets.length > 1
+            ? `${lang === 'id' ? 'Mulai' : 'From'} Rp ${priceFormatted}`
+            : `Rp ${priceFormatted}`;
+
         const result = await Swal.fire({
-            icon: 'success',
-            title: lang === 'id' ? 'URL Event Valid!' : 'Valid Event URL!',
             html: `
-                <div class="text-start small" style="line-height: 1.75; color: var(--text-main);">
-                    <div><strong>Event:</strong> ${ev.name}</div>
-                    <div><strong>${lang === 'id' ? 'Tanggal' : 'Date'}:</strong> ${tgl}</div>
-                    <div><strong>${lang === 'id' ? 'Lokasi' : 'Venue'}:</strong> ${ev.location || 'Lokasi TBA'}</div>
-                    <div><strong>${lang === 'id' ? 'Penyelenggara' : 'Organizer'}:</strong> ${ev.organizer || 'RCELLFEST'}</div>
+                <div style="text-align: left; font-family: 'Plus Jakarta Sans', sans-serif;">
+                    <!-- Banner Preview Event -->
+                    <div style="position: relative; height: 145px; border-radius: 12px; overflow: hidden; margin-bottom: 14px; border: 1px solid var(--border-color);">
+                        <img src="${imageUrl}" alt="${ev.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,9,11,0.85) 0%, rgba(9,9,11,0.15) 60%, transparent 100%);"></div>
+                        <span style="position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 5px; background: rgba(16, 185, 129, 0.2); backdrop-filter: blur(8px); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;">
+                            <i class="bi bi-patch-check-fill"></i> ${lang === 'id' ? 'URL Resmi Terverifikasi' : 'Verified Official URL'}
+                        </span>
+                        <span style="position: absolute; top: 10px; right: 10px; background: rgba(17, 24, 39, 0.75); backdrop-filter: blur(6px); color: #fff; font-size: 0.68rem; font-weight: 600; padding: 4px 9px; border-radius: 6px;">
+                            ${categoryName}
+                        </span>
+                        <div style="position: absolute; bottom: 10px; left: 12px; right: 12px;">
+                            <div style="font-size: 1.05rem; font-weight: 800; color: #fff; line-height: 1.25; text-shadow: 0 1px 4px rgba(0,0,0,0.6);">
+                                ${ev.name}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detail Info dalam Kartu Mini -->
+                    <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; font-size: 0.84rem;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 30px; height: 30px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700;">${lang === 'id' ? 'Tanggal' : 'Date'}</div>
+                                <div style="color: var(--text-main); font-weight: 600;">${tgl}</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 30px; height: 30px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 700;">${lang === 'id' ? 'Lokasi' : 'Venue'}</div>
+                                <div style="color: var(--text-main); font-weight: 600;">${ev.location || 'Lokasi TBA'}</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--border-color);">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <i class="bi bi-building text-secondary"></i>
+                                <span style="color: var(--text-secondary); font-weight: 600; font-size: 0.8rem;">${ev.organizer || 'RCELLFEST'}</span>
+                            </div>
+                            <div style="color: var(--primary); font-weight: 800; font-size: 0.9rem;">${priceLabel}</div>
+                        </div>
+                    </div>
                 </div>
             `,
             showCancelButton: true,
-            confirmButtonText: lang === 'id' ? 'Buka Event' : 'Open Event',
+            confirmButtonText: `<i class="bi bi-box-arrow-up-right me-1"></i> ${lang === 'id' ? 'Buka Event' : 'Open Event'}`,
             cancelButtonText: lang === 'id' ? 'Tutup' : 'Close',
             confirmButtonColor: '#1d4ed8',
+            cancelButtonColor: '#3f3f46',
+            reverseButtons: true,
+            width: '420px',
+            padding: '18px',
             background: 'var(--bg-card)',
-            color: 'var(--text-main)'
+            color: 'var(--text-main)',
+            showCloseButton: true,
+            didOpen: () => {
+                Swal.hideLoading();
+            },
+            customClass: {
+                popup: 'rounded-4 shadow-lg border',
+                confirmButton: 'rounded-pill px-4 fw-semibold',
+                cancelButton: 'rounded-pill px-3 fw-semibold'
+            }
         });
 
         if (result.isConfirmed) {
