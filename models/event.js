@@ -137,7 +137,8 @@ const eventSchema = new mongoose.Schema({
         salesOpenDate: { type: Date, default: null },
         salesEndDate: { type: Date, default: null },     // <--- TAMBAHKAN DI SINI
         isLocked: { type: Boolean, default: false }, // Penanda tiket digembok
-        accessCode: { type: String, default: "" }    // Kode rahasianya
+        accessCode: { type: String, default: "" },    // Kode rahasianya
+        description: { type: String, default: '' } // <-- TAMBAHKAN INI
     }],
     // ----------------------------------------------------
     isPinned: { type: Boolean, default: false },
