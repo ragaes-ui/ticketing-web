@@ -546,7 +546,8 @@ app.get('/api/v1/public/events/:id', cekApiKeyPublic, async (req, res) => {
                 price: t.price,
                 availableSeats: t.availableSeats,
                 minQty: t.minQty || 1,
-                isLocked: !!t.accessCode
+                isLocked: !!t.accessCode,
+                description: t.description || ''
             }))
         };
 
