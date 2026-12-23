@@ -1159,6 +1159,11 @@ const isSoldOut = tier.availableSeats <= 0;
                                 <small style="color: var(--text-muted); font-size: 0.78rem;">${isSoldOut ? 'Habis Terjual' : (isTierEnded ? 'Ditutup' : `Sisa ${tier.availableSeats} tiket`)}</small>
                                 ${tier.minQty > 1 ? `<span class="badge bg-light text-dark border" style="font-size: 0.68rem;">Min. ${tier.minQty} tiket</span>` : ''}
                             </div>
+                            ${tier.description ? `
+                                <div class="mt-2 pt-2 border-top" style="font-size: 0.78rem; color: var(--text-secondary); white-space: pre-line; line-height: 1.45; border-color: var(--border-color) !important;">
+                                    ${tier.description}
+                                </div>
+                            ` : ''}
                             ${tierTimerHtml}
                         </div>
                         
