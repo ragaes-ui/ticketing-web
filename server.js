@@ -651,7 +651,32 @@ app.get('/api/events', proteksiApiInternal, async (req, res) => {
     } 
     catch (err) { res.status(500).json({ error: err.message }); }
 });
+// 👇 TEMPEL DI SINI (di atas app.listen & di atas app.get('*')) 👇
+app.get('/api/resolve-url', async (req, res) => {
+    const { url } = req.query;
+    if (!url || !/^https?:\/\//i.test(url)) {
+        return res.status(400).json({ error: 'URL tidak valid' });
+    }
 
+    try {
+        const response = await fetch(url, {
+            method: 'HEAD',
+            redirect: 'follow'
+        });
+
+        if (!response.ok) {
+            const getRes = await fetch(url, {
+                method: 'GET',
+                redirect: 'follow'
+            });
+            return res.json({ finalUrl: getRes.url });
+        }
+
+        return res.json({ finalUrl: response.url });
+    } catch (err) {
+        return res.status(500).json({ error: 'Gagal membuka shortlink' });
+    }
+});
 // --- API BACA 1 EVENT DETAIL ---
 app.get('/api/events/:id', proteksiApiInternal, async (req, res) => {
     try {
