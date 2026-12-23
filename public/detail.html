@@ -583,6 +583,73 @@
             bottom: auto !important;
             top: 78px !important;
         }
+        /* =========================================
+   EVENT COUNTDOWN BOX
+   ========================================= */
+.event-countdown-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cd-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.cd-grid {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cd-box {
+    background-color: var(--bg-section);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 6px 10px;
+    min-width: 52px;
+    text-align: center;
+}
+
+.cd-num {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+}
+
+.cd-unit {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+@media (max-width: 576px) {
+    .event-countdown-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 14px 12px;
+    }
+    .cd-box {
+        min-width: 56px;
+    }
+}
     </style>
 </head>
 <body>
@@ -632,7 +699,31 @@
                 </div>
             </div>
         </div>
-
+        <!-- HITUNG MUNDUR EVENT DIMULAI -->
+        <div class="event-countdown-card" id="eventCountdownBox" style="display: none;">
+            <p class="cd-label" id="eventCountdownLabel">
+                <i class="bi bi-hourglass-split text-primary"></i>
+                <span>Event Dimulai Dalam</span>
+            </p>
+            <div class="cd-grid" id="eventCountdownGrid">
+                <div class="cd-box">
+                    <div class="cd-num" id="cdDays">00</div>
+                    <div class="cd-unit">Hari</div>
+                </div>
+                <div class="cd-box">
+                    <div class="cd-num" id="cdHours">00</div>
+                    <div class="cd-unit">Jam</div>
+                </div>
+                <div class="cd-box">
+                    <div class="cd-num" id="cdMinutes">00</div>
+                    <div class="cd-unit">Menit</div>
+                </div>
+                <div class="cd-box">
+                    <div class="cd-num" id="cdSeconds">00</div>
+                    <div class="cd-unit">Detik</div>
+                </div>
+            </div>
+        </div>
         <!-- 3 KOTAK MENU PEMISAH (LINEUP | TIKET | PENYELENGGARA) -->
         <div class="detail-box-tabs">
             <!-- Kotak 1: Lineup -->
@@ -878,7 +969,7 @@
                 document.getElementById('elTime').innerText = timeStr; 
 
                 renderTickets();
-                
+                initEventCountdown(currentEvent);
                 const lineupGrid = document.getElementById('lineupGrid');
                 const subTabLineup = document.getElementById('subTabLineup');
 
@@ -1051,7 +1142,7 @@ const isSoldOut = tier.availableSeats <= 0;
                     tierTimerHtml = `<div id="tier-end-timer-${index}" class="text-warning fw-semibold mt-1" style="font-size: 0.74rem;"><i class="bi bi-hourglass-split"></i> Menghitung...</div>`;
                     setTimeout(() => { mulaiHitungMundurAkhirTier(index, tier.salesEndDate); }, 100);
                 }
-
+                
                 const isDisabled = isSoldOut || isTierNotOpenYet || isTierEnded;
                 const statusClass = isDisabled ? 'tier-sold-out' : '';
                 const isLocked = tier.isLocked;
@@ -1284,6 +1375,60 @@ function mulaiHitungMundurAkhirTier(tierIndex, targetDateStr) {
                     tempatNampilin.innerHTML = teksTimer;
                 }
             }, 1000);
+        }
+        let eventCountdownTimer = null;
+
+        function initEventCountdown(event) {
+            const box = document.getElementById('eventCountdownBox');
+            const label = document.getElementById('eventCountdownLabel');
+            const grid = document.getElementById('eventCountdownGrid');
+            if (!box || !event || !event.date) return;
+
+            if (eventCountdownTimer) clearInterval(eventCountdownTimer);
+
+            const startDateStr = new Date(event.date).toISOString().split('T')[0];
+            const startTimeStr = (event.startTime && /^\d{2}:\d{2}$/.test(event.startTime)) ? event.startTime : '00:00';
+            const startDateTime = new Date(`${startDateStr}T${startTimeStr}:00+07:00`).getTime();
+
+            const endBaseDate = event.endDate || event.date;
+            const endDateStr = new Date(endBaseDate).toISOString().split('T')[0];
+            const endTimeStr = (event.endTime && /^\d{2}:\d{2}$/.test(event.endTime)) ? event.endTime : '23:59';
+            const endDateTime = new Date(`${endDateStr}T${endTimeStr}:00+07:00`).getTime();
+
+            box.style.display = 'flex';
+
+            const update = () => {
+                const now = Date.now();
+
+                if (event.availableSeats === -1 || event.status === 'ended' || now > endDateTime) {
+                    label.innerHTML = `<i class="bi bi-x-circle-fill text-danger"></i><span class="text-danger">Event Telah Berakhir</span>`;
+                    grid.style.display = 'none';
+                    clearInterval(eventCountdownTimer);
+                    return;
+                }
+
+                if (now >= startDateTime && now <= endDateTime) {
+                    label.innerHTML = `<i class="bi bi-broadcast text-success"></i><span class="text-success">Event Sedang Berlangsung!</span>`;
+                    grid.style.display = 'none';
+                    clearInterval(eventCountdownTimer);
+                    return;
+                }
+
+                grid.style.display = 'flex';
+                const diff = startDateTime - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('cdDays').innerText = String(days).padStart(2, '0');
+                document.getElementById('cdHours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('cdMinutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('cdSeconds').innerText = String(seconds).padStart(2, '0');
+            };
+
+            update();
+            eventCountdownTimer = setInterval(update, 1000);
         }
         function startCheckout() {
             const userRaw = localStorage.getItem('userData');
